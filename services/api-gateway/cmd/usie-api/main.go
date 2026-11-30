@@ -10,6 +10,7 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/ammarkarimi/usie/internal/billing"
 	"github.com/ammarkarimi/usie/internal/pipeline"
 	"github.com/ammarkarimi/usie/internal/platform/blob"
 	"github.com/ammarkarimi/usie/internal/platform/config"
@@ -56,6 +57,16 @@ func main() {
 		Cfg: cfg, Store: st, Queue: orchestrator.NewQueue(pool), Graph: graph.NewPostgres(pool), Blobs: blobs,
 		Log: log, Version: runtime.Version, WebDir: os.Getenv("USIE_WEB_DIR"), GitHub: gh, Secrets: secrets,
 	}
+	if cfg.BillingEnabled() {
+		server.Billing = &billing.Service{
+			Store: st, Stripe: &billing.Stripe{SecretKey: cfg.StripeSecretKey, APIURL: cfg.StripeAPIURL},
+			WebhookSecret: cfg.StripeWebhookSecret, PublicURL: cfg.PublicURL, Log: log,
+			Prices: map[string]string{"team": cfg.StripePriceTeam, "business": cfg.StripePriceBusiness},
+		}
+		log.Info("billing enabled: plan limits apply", "stripe", cfg.StripeAPIURL)
+	} else {
+		log.Info("billing disabled: no plan limits")
+	}
 	if cfg.AIProvider != "none" {
 		var provider ai.Provider
 		var err error
@@ -82,6 +93,10 @@ func main() {
 		}
 		if err := server.Changes.FailStale(ctx); err != nil {
 			log.Warn("could not clean up interrupted change proposals", "error", err.Error())
+		}
+		if server.Billing != nil {
+			server.AI.PlanBudget = server.Billing.AIBudget
+			server.Changes.PlanBudget = server.Billing.AIBudget
 		}
 		log.Info("AI answers enabled", "provider", provider.Name(), "model", provider.Model(), "effort", cfg.AIEffort)
 	} else {

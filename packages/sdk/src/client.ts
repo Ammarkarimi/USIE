@@ -1,7 +1,7 @@
 import type {
   AIConversation, AIStatus, ApiToken, CreatedInvitation, Invitation, InvitationPreview, Member, Organization, Role, AuditEvent, Branch, Commit, Confidence, Dependency, DirEntry, Enqueued, CodeChange, FileDetail, GraphDiff, GraphNode, Impact, ImpactRequest, SandboxCapability, VerificationProfile, VerificationRun,
   GraphStats, Job, JobStatus, Reference, Repository, Session, SourceFile, SourceKind, Subgraph, SystemInfo, Version,
-  Worker, Workspace, GitHubRepository, GitHubStatus, RepositorySettings, Finding, FindingQuery, FindingStatus, GateCondition, GateMetric, QualityGate, QualityRule, QualitySummary,
+  Worker, Workspace, GitHubRepository, GitHubStatus, RepositorySettings, Billing, Finding, FindingQuery, FindingStatus, GateCondition, GateMetric, QualityGate, QualityRule, QualitySummary,
 } from "./types";
 
 /** An error returned by the API, carrying its stable code and request id. */
@@ -148,6 +148,13 @@ export class UsieClient {
   setCredential = (id: string, credential: { username?: string; token: string }) =>
     this.request<void>("PUT", `/repositories/${id}/credential`, { body: credential });
   deleteCredential = (id: string) => this.request<void>("DELETE", `/repositories/${id}/credential`);
+
+  // ---- billing ----
+  billing = () => this.request<Billing>("GET", "/billing");
+  /** Returns the Stripe Checkout URL for a plan; the plan changes once Stripe confirms the subscription. */
+  billingCheckout = (plan: "team" | "business") => this.request<{ url: string }>("POST", "/billing/checkout", { body: { plan } });
+  /** Returns the Stripe customer portal URL. */
+  billingPortal = () => this.request<{ url: string }>("POST", "/billing/portal");
 
   // ---- GitHub App ----
   githubStatus = () => this.request<GitHubStatus>("GET", "/integrations/github");

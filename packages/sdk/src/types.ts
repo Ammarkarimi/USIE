@@ -204,6 +204,37 @@ export interface GitHubRepository {
   usie_repository_id?: string;
 }
 
+export type PlanID = "free" | "team" | "business" | "self_hosted";
+
+/** A subscription plan. Limits of 0 mean unlimited. */
+export interface Plan {
+  id: PlanID;
+  name: string;
+  description: string;
+  members: number;
+  repositories: number;
+  /** Daily AI token budget of the plan; 0 means the plan sets none. */
+  ai_tokens_per_day: number;
+  pull_request_checks: boolean;
+  /** Whether a Stripe price is configured, so the plan can be subscribed to. */
+  price_configured: boolean;
+}
+
+export interface Billing {
+  /** False when Stripe is not configured: the plan is self_hosted, with no limits. */
+  enabled: boolean;
+  plan: Plan;
+  plans: Plan[];
+  subscription: {
+    plan: string;
+    /** Stripe subscription status (active, trialing, past_due, canceled, ...); empty without one. */
+    status: string;
+    current_period_end: string | null;
+    cancel_at_period_end: boolean;
+  };
+  usage: { members: number; open_invitations: number; repositories: number; ai_tokens_today: number };
+}
+
 export interface RepositorySettings {
   analysis_schedule: "none" | "daily" | "weekly";
   analyze_on_push: boolean;

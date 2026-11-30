@@ -3,6 +3,16 @@
 # The web app is served by Vercel, which proxies /api to this app.
 #
 #   fly deploy --remote-only
+#
+# Secrets (fly secrets set …; see docs/operations/deploy-vercel-fly.md):
+#   USIE_SECRET_KEY                     private repositories and GitHub
+#   USIE_PUBLIC_URL                     links in emails, checks and Checkout
+#   OPENAI_API_KEY                      AI answers and fixes (optional)
+#   USIE_GITHUB_APP_ID, _APP_SLUG, _APP_PRIVATE_KEY, _WEBHOOK_SECRET,
+#   USIE_GITHUB_CLIENT_ID, _CLIENT_SECRET          GitHub App (optional)
+#   USIE_STRIPE_SECRET_KEY, _WEBHOOK_SECRET,
+#   USIE_STRIPE_PRICE_TEAM, _PRICE_BUSINESS        subscriptions (optional)
+#   USIE_SMTP_ADDR, _FROM, _USERNAME, _PASSWORD    email (optional)
 
 app = "usie-f52a60d5"
 primary_region = "iad"

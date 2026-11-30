@@ -53,6 +53,8 @@ this. PostgreSQL row-level security is a planned second layer.
 | — analysis trigger | `repository_versions.trigger`, `baseline_version_id` | manual, push, schedule or pull request; pull requests compare with the latest analysis of the base branch |
 | — webhook deliveries | `github_deliveries` | processed delivery ids, kept 7 days |
 | — pull request reports | `pull_request_reports` | check run and comment posted for a pull request analysis |
+| — subscription | `organizations` columns (migration 0009) | `plan` (free, team, business), Stripe customer and subscription ids, `subscription_status`, `current_period_end`, `cancel_at_period_end`; only set by verified Stripe webhooks |
+| — Stripe events | `stripe_events` | processed event ids, kept 30 days |
 | BuildArtifact | — | not stored: sandbox work trees are deleted after each run |
 
 ## Graph tables
@@ -77,6 +79,7 @@ comparable across versions (`Store.Diff`).
 
 Recorded: registration, login (success and failure), logout, token creation
 and revocation, workspace and repository creation and deletion, analysis
-requests, job cancellation, and authorization denials. Events are only ever
+requests, job cancellation, authorization denials, checkouts started, and
+subscription changes applied from Stripe (actor kind `stripe`). Events are only ever
 inserted. Audit write failures are logged as errors and do not undo the
 action that was being audited.

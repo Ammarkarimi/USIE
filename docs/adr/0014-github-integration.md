@@ -22,7 +22,8 @@ requests; a tool that does not show up there is not used.
   30-minute token bound to the organization and person who started it. An
   installation belongs to exactly one organization.
 - **Webhooks** are verified with the webhook secret over the raw body in
-  constant time and processed once per delivery id. `push` to a linked
+  constant time and processed once per delivery id (a delivery whose
+  processing failed is processed again when GitHub redelivers it). `push` to a linked
   repository's tracked branch starts an analysis of that commit;
   `pull_request` (opened, synchronize, reopened, ready for review) starts an
   analysis of the head commit and a check run in progress; installation

@@ -136,6 +136,9 @@ func (s *Server) createRepository(w http.ResponseWriter, r *http.Request, p *sto
 	} else if !store.ValidID(in.WorkspaceID) {
 		return errBadRequest("workspace_id is not valid")
 	}
+	if err := s.Billing.CheckRepositories(r.Context(), p.OrgID); err != nil {
+		return billingError(err)
+	}
 	var repo store.Repository
 	var err error
 	if in.SourceKind == "github" {

@@ -9,9 +9,10 @@ import { useDocumentTitle } from "../components/shared";
 import { useSearchParams } from "react-router-dom";
 import { Account, Team } from "./Team";
 import { Integrations } from "./Integrations";
+import { Billing } from "./Billing";
 
-type Tab = "capabilities" | "team" | "account" | "integrations" | "tokens" | "audit";
-const TABS: Tab[] = ["capabilities", "team", "account", "integrations", "tokens", "audit"];
+type Tab = "capabilities" | "team" | "account" | "integrations" | "billing" | "tokens" | "audit";
+const TABS: Tab[] = ["capabilities", "team", "account", "integrations", "billing", "tokens", "audit"];
 
 export function Settings() {
   useDocumentTitle("Settings");
@@ -32,6 +33,7 @@ export function Settings() {
             { value: "team", label: "Team" },
             { value: "account", label: "Account" },
             { value: "integrations", label: "Integrations" },
+            { value: "billing", label: "Billing" },
             { value: "tokens", label: "API tokens" },
             ...(isAdmin ? [{ value: "audit" as const, label: "Audit log" }] : []),
           ]}
@@ -40,6 +42,7 @@ export function Settings() {
         {tab === "team" && <Team />}
         {tab === "account" && <Account />}
         {tab === "integrations" && <Integrations />}
+        {tab === "billing" && <Billing />}
         {tab === "tokens" && <Tokens />}
         {tab === "audit" && isAdmin && <Audit />}
       </div>

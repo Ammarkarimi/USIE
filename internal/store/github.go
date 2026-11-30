@@ -134,6 +134,13 @@ func (s *Store) RecordDelivery(ctx context.Context, id, event string) (bool, err
 	return tag.RowsAffected() == 1, nil
 }
 
+// ForgetDelivery removes a delivery whose processing failed, so that a
+// redelivery is processed again.
+func (s *Store) ForgetDelivery(ctx context.Context, id string) error {
+	_, err := s.Pool.Exec(ctx, `DELETE FROM github_deliveries WHERE id = $1`, id)
+	return err
+}
+
 // SetRepositoryCredential stores (or, with "", removes) the sealed access
 // token of a repository.
 func (s *Store) SetRepositoryCredential(ctx context.Context, orgID, repoID, sealed string) error {

@@ -52,9 +52,12 @@ type Service struct {
 	// Checker re-runs the quality rules on a changed file for fixes of
 	// findings; nil skips the re-check.
 	Checker FileChecker
-	Log     *slog.Logger
-	Cfg     Config
-	Limits  Limits
+	// PlanBudget returns the organization plan's daily token budget (0 for
+	// none); nil when billing is not configured.
+	PlanBudget func(ctx context.Context, orgID string) (int64, error)
+	Log        *slog.Logger
+	Cfg        Config
+	Limits     Limits
 
 	once    sync.Once
 	slots   chan struct{}
@@ -208,12 +211,16 @@ func (s *Service) Propose(ctx context.Context, in ProposeInput) (Change, error) 
 }
 
 func (s *Service) checkLimits(ctx context.Context, orgID, userID string) error {
-	if s.Cfg.DailyTokenBudget > 0 {
+	budget, err := s.budget(ctx, orgID)
+	if err != nil {
+		return err
+	}
+	if budget > 0 {
 		used, err := ai.UsedToday(ctx, s.Pool, orgID)
 		if err != nil {
 			return err
 		}
-		if used >= s.Cfg.DailyTokenBudget {
+		if used >= budget {
 			return ErrBudget
 		}
 	}
@@ -479,4 +486,21 @@ func (s *Service) Discard(ctx context.Context, orgID, id, userID string, isAdmin
 		return c, ErrNotPending
 	}
 	return scanChange(s.Pool.QueryRow(ctx, `UPDATE code_changes SET status = 'discarded' WHERE organization_id = $1 AND id = $2 RETURNING `+changeColumns, orgID, id))
+}
+
+// budget is the organization's daily token budget: the installation's
+// limit, lowered by the organization's plan when billing applies one.
+func (s *Service) budget(ctx context.Context, orgID string) (int64, error) {
+	b := s.Cfg.DailyTokenBudget
+	if s.PlanBudget == nil {
+		return b, nil
+	}
+	plan, err := s.PlanBudget(ctx, orgID)
+	if err != nil {
+		return 0, err
+	}
+	if plan > 0 && (b == 0 || plan < b) {
+		b = plan
+	}
+	return b, nil
 }

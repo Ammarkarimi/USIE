@@ -784,6 +784,12 @@ paths:
             "application/json":
               schema:
                 $ref: "#/components/schemas/Error"
+        "402":
+          description: "The plan allows no more members; open invitations count (code plan_limit; only with billing enabled)."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Error"
         "429":
           description: "Rate limit exceeded."
           content:
@@ -949,6 +955,12 @@ paths:
             "application/json":
               schema:
                 $ref: "#/components/schemas/Session"
+        "402":
+          description: "The organization's plan allows no more members (code plan_limit; only with billing enabled)."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Error"
         "429":
           description: "Rate limit exceeded."
           content:
@@ -1970,6 +1982,12 @@ paths:
             "application/json":
               schema:
                 $ref: "#/components/schemas/Error"
+        "402":
+          description: "The plan does not include pull request checks (code plan_limit; only with billing enabled)."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Error"
         "429":
           description: "Rate limit exceeded."
           content:
@@ -2151,6 +2169,314 @@ paths:
         - session: []
         - token: []
       x-min-role: "admin"
+  "/billing":
+    get:
+      tags:
+        - "Billing"
+      summary: "Plan, usage and subscription."
+      description: "The organization's plan with its limits, what counts against them, and the subscription state. With billing disabled the plan is self_hosted (no limits) and plans is empty."
+      operationId: "get_billing"
+      responses:
+        "200":
+          description: "Billing."
+          content:
+            "application/json":
+              schema:
+                type: "object"
+                properties:
+                  enabled:
+                    type: "boolean"
+                  plan:
+                    type: "object"
+                    properties:
+                      id:
+                        type: "string"
+                        enum:
+                          - "free"
+                          - "team"
+                          - "business"
+                          - "self_hosted"
+                      name:
+                        type: "string"
+                      description:
+                        type: "string"
+                      members:
+                        type: "integer"
+                        description: "Limit; 0 means unlimited."
+                      repositories:
+                        type: "integer"
+                        description: "Limit; 0 means unlimited."
+                      ai_tokens_per_day:
+                        type: "integer"
+                        description: "Daily AI token budget of the plan; 0 means the plan sets none (the installation budget applies)."
+                      pull_request_checks:
+                        type: "boolean"
+                      price_configured:
+                        type: "boolean"
+                        description: "Whether a Stripe price is configured, so the plan can be subscribed to."
+                    additionalProperties: false
+                  plans:
+                    type: "array"
+                    items:
+                      type: "object"
+                      properties:
+                        id:
+                          type: "string"
+                          enum:
+                            - "free"
+                            - "team"
+                            - "business"
+                            - "self_hosted"
+                        name:
+                          type: "string"
+                        description:
+                          type: "string"
+                        members:
+                          type: "integer"
+                          description: "Limit; 0 means unlimited."
+                        repositories:
+                          type: "integer"
+                          description: "Limit; 0 means unlimited."
+                        ai_tokens_per_day:
+                          type: "integer"
+                          description: "Daily AI token budget of the plan; 0 means the plan sets none (the installation budget applies)."
+                        pull_request_checks:
+                          type: "boolean"
+                        price_configured:
+                          type: "boolean"
+                          description: "Whether a Stripe price is configured, so the plan can be subscribed to."
+                      additionalProperties: false
+                  subscription:
+                    type: "object"
+                    properties:
+                      plan:
+                        type: "string"
+                      status:
+                        type: "string"
+                        description: "Stripe subscription status (active, trialing, past_due, canceled, ...); empty without a subscription."
+                      current_period_end:
+                        type: "string"
+                        format: "date-time"
+                        nullable: true
+                      cancel_at_period_end:
+                        type: "boolean"
+                    additionalProperties: false
+                  usage:
+                    type: "object"
+                    properties:
+                      members:
+                        type: "integer"
+                      open_invitations:
+                        type: "integer"
+                      repositories:
+                        type: "integer"
+                      ai_tokens_today:
+                        type: "integer"
+                    additionalProperties: false
+                additionalProperties: false
+        "429":
+          description: "Rate limit exceeded."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: "Authentication required."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: "Role does not permit this action, or the CSRF token is missing."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Error"
+      security:
+        - session: []
+        - token: []
+      x-min-role: "viewer"
+  "/billing/checkout":
+    post:
+      tags:
+        - "Billing"
+      summary: "Start a subscription."
+      description: "Returns the URL of a Stripe Checkout page for the plan. The plan changes when Stripe confirms the subscription by webhook, not when this is called. Audited."
+      operationId: "post_billing_checkout"
+      responses:
+        "200":
+          description: "Checkout URL."
+          content:
+            "application/json":
+              schema:
+                type: "object"
+                properties:
+                  url:
+                    type: "string"
+                additionalProperties: false
+        "400":
+          description: "Invalid request."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: "Rate limit exceeded."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: "Authentication required."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: "Role does not permit this action, or the CSRF token is missing."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: "The organization already has a subscription (code has_subscription); change it in the portal."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Error"
+        "502":
+          description: "Stripe answered with an error."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: "Billing is not enabled on this installation (code billing_disabled)."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Error"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: "object"
+              properties:
+                plan:
+                  type: "string"
+                  enum:
+                    - "team"
+                    - "business"
+              additionalProperties: false
+              required:
+                - "plan"
+      security:
+        - session: []
+        - token: []
+      x-min-role: "owner"
+  "/billing/portal":
+    post:
+      tags:
+        - "Billing"
+      summary: "Open the billing portal."
+      description: "Returns the URL of the Stripe customer portal, where an owner changes the plan or payment method, sees invoices and cancels."
+      operationId: "post_billing_portal"
+      responses:
+        "200":
+          description: "Portal URL."
+          content:
+            "application/json":
+              schema:
+                type: "object"
+                properties:
+                  url:
+                    type: "string"
+                additionalProperties: false
+        "429":
+          description: "Rate limit exceeded."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: "Authentication required."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: "Role does not permit this action, or the CSRF token is missing."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: "The organization has no subscription yet (code no_customer)."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Error"
+        "502":
+          description: "Stripe answered with an error."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: "Billing is not enabled on this installation (code billing_disabled)."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Error"
+      security:
+        - session: []
+        - token: []
+      x-min-role: "owner"
+  "/billing/webhook":
+    post:
+      tags:
+        - "Billing"
+      summary: "Stripe webhook receiver."
+      description: "Public endpoint for Stripe events. Requests must carry a Stripe-Signature over the raw body, made within five minutes. Each event is applied once; an event whose processing failed is processed again when Stripe retries it. checkout.session.completed links the Stripe customer; customer.subscription.created and updated apply the subscription as Stripe reports it at that moment (fetched again, so events arriving out of order do not apply a stale state); customer.subscription.deleted returns the organization to Free."
+      operationId: "post_billing_webhook"
+      responses:
+        "200":
+          description: "Processed."
+          content:
+            "application/json":
+              schema:
+                type: "object"
+                properties:
+                  status:
+                    type: "string"
+                additionalProperties: false
+        "400":
+          description: "Invalid signature."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: "Billing is not enabled."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Error"
+        "413":
+          description: "Payload too large."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Error"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: "object"
+              additionalProperties: true
+      security: []
   "/tokens":
     get:
       tags:
@@ -2466,6 +2792,12 @@ paths:
             "application/json":
               schema:
                 $ref: "#/components/schemas/Repository"
+        "402":
+          description: "The plan allows no more repositories (code plan_limit; only with billing enabled)."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Error"
         "429":
           description: "Rate limit exceeded."
           content:

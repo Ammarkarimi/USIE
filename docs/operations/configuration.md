@@ -43,7 +43,11 @@ values stop the process at startup with a message naming the variable.
 | `USIE_GITHUB_WEBHOOK_SECRET` | — | The app's webhook secret; every webhook must be signed with it. |
 | `USIE_GITHUB_CLIENT_ID`, `USIE_GITHUB_CLIENT_SECRET` | — | The app's OAuth credentials, used to confirm that the person installing the app can access the installation. |
 | `USIE_GITHUB_API_URL`, `USIE_GITHUB_WEB_URL` | `https://api.github.com`, `https://github.com` | For GitHub Enterprise Server. |
-| `USIE_PUBLIC_URL` | — | Public `https://` address of the web app, used in emailed links and in the links of pull request checks and comments (for example `https://usie.example.com`). Required for email. |
+| `USIE_STRIPE_SECRET_KEY` | — | Stripe secret key (`sk_live_…`, or `sk_test_…` for test mode). Billing is on only when this, `USIE_STRIPE_WEBHOOK_SECRET`, at least one price and `USIE_PUBLIC_URL` are set; a partial configuration stops the API from starting. Without billing no plan limits apply. API process only. |
+| `USIE_STRIPE_WEBHOOK_SECRET` | — | Signing secret (`whsec_…`) of the Stripe webhook endpoint `https://<api>/api/v1/billing/webhook`. |
+| `USIE_STRIPE_PRICE_TEAM`, `USIE_STRIPE_PRICE_BUSINESS` | — | Stripe price ids (`price_…`) of recurring prices for the Team and Business plans. A plan without a price is shown but cannot be subscribed to. |
+| `USIE_STRIPE_API_URL` | `https://api.stripe.com` | For tests. |
+| `USIE_PUBLIC_URL` | — | Public `https://` address of the web app, used in emailed links and in the links of pull request checks and comments (for example `https://usie.example.com`). Required for email and billing (Checkout returns there). |
 | `USIE_SMTP_ADDR` | — | SMTP submission server as `host:port` (for example `smtp.example.com:587`). Email is on only when this, `USIE_SMTP_FROM` and `USIE_PUBLIC_URL` are set. |
 | `USIE_SMTP_FROM` | — | Sender address, for example `USIE <usie@example.com>`. |
 | `USIE_SMTP_USERNAME` / `USIE_SMTP_PASSWORD` | — | Submission credentials. Store the password as a secret. They are only sent after STARTTLS; a server that does not offer it is refused. Without email, invitation and reset links are shown to administrators to share. |

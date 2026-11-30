@@ -42,6 +42,9 @@ type Service struct {
 	Log      *slog.Logger
 	Cfg      Config
 	Limits   RetrievalLimits
+	// PlanBudget returns the organization plan's daily token budget (0 for
+	// none); nil when billing is not configured.
+	PlanBudget func(ctx context.Context, orgID string) (int64, error)
 
 	once    sync.Once
 	slots   chan struct{}
@@ -92,7 +95,11 @@ type Status struct {
 }
 
 func (s *Service) Status(ctx context.Context, orgID string) (Status, error) {
-	st := Status{Enabled: s.Enabled(), DailyTokenBudget: s.Cfg.DailyTokenBudget}
+	budget, err := s.budget(ctx, orgID)
+	if err != nil {
+		return Status{}, err
+	}
+	st := Status{Enabled: s.Enabled(), DailyTokenBudget: budget}
 	if !st.Enabled {
 		st.DataNotice = "AI answers are disabled on this installation: no AI provider is configured."
 		return st, nil
@@ -250,12 +257,16 @@ func (s *Service) Ask(ctx context.Context, in AskInput) (Conversation, error) {
 }
 
 func (s *Service) checkLimits(ctx context.Context, orgID, userID string) error {
-	if s.Cfg.DailyTokenBudget > 0 {
+	budget, err := s.budget(ctx, orgID)
+	if err != nil {
+		return err
+	}
+	if budget > 0 {
 		used, err := s.usedToday(ctx, orgID)
 		if err != nil {
 			return err
 		}
-		if used >= s.Cfg.DailyTokenBudget {
+		if used >= budget {
 			return ErrBudget
 		}
 	}
@@ -470,4 +481,21 @@ func (s *Service) Delete(ctx context.Context, orgID, id, userID string, isAdmin 
 		return ErrNotFound
 	}
 	return nil
+}
+
+// budget is the organization's daily token budget: the installation's
+// limit, lowered by the organization's plan when billing applies one.
+func (s *Service) budget(ctx context.Context, orgID string) (int64, error) {
+	b := s.Cfg.DailyTokenBudget
+	if s.PlanBudget == nil {
+		return b, nil
+	}
+	plan, err := s.PlanBudget(ctx, orgID)
+	if err != nil {
+		return 0, err
+	}
+	if plan > 0 && (b == 0 || plan < b) {
+		b = plan
+	}
+	return b, nil
 }

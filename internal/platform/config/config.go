@@ -53,6 +53,13 @@ type Config struct {
 	GitHubClientSecret  string
 	GitHubAPIURL        string
 	GitHubWebURL        string
+	// Stripe billing: all of the secret key, webhook secret and at least
+	// one price, plus USIE_PUBLIC_URL; or none (no plan limits).
+	StripeSecretKey     string
+	StripeWebhookSecret string
+	StripePriceTeam     string
+	StripePriceBusiness string
+	StripeAPIURL        string
 	// VulnSource is "osv" (check dependency versions against api.osv.dev)
 	// or "off". OSVURL points at OSV or a compatible mirror.
 	VulnSource    string
@@ -219,6 +226,16 @@ func Load() (Config, error) {
 	if set, all := c.githubSettings(); set > 0 && set < all {
 		fail("USIE_GITHUB_*", fmt.Errorf("set all of USIE_GITHUB_APP_ID, USIE_GITHUB_APP_SLUG, USIE_GITHUB_APP_PRIVATE_KEY, USIE_GITHUB_WEBHOOK_SECRET, USIE_GITHUB_CLIENT_ID and USIE_GITHUB_CLIENT_SECRET, or none of them"))
 	}
+	c.StripeSecretKey = os.Getenv("USIE_STRIPE_SECRET_KEY")
+	c.StripeWebhookSecret = os.Getenv("USIE_STRIPE_WEBHOOK_SECRET")
+	c.StripePriceTeam = os.Getenv("USIE_STRIPE_PRICE_TEAM")
+	c.StripePriceBusiness = os.Getenv("USIE_STRIPE_PRICE_BUSINESS")
+	c.StripeAPIURL = env("USIE_STRIPE_API_URL", "https://api.stripe.com")
+	if c.StripeSecretKey != "" || c.StripeWebhookSecret != "" || c.StripePriceTeam != "" || c.StripePriceBusiness != "" {
+		if c.StripeSecretKey == "" || c.StripeWebhookSecret == "" || (c.StripePriceTeam == "" && c.StripePriceBusiness == "") || c.PublicURL == "" {
+			fail("USIE_STRIPE_*", fmt.Errorf("billing needs USIE_STRIPE_SECRET_KEY, USIE_STRIPE_WEBHOOK_SECRET, at least one of USIE_STRIPE_PRICE_TEAM and USIE_STRIPE_PRICE_BUSINESS, and USIE_PUBLIC_URL"))
+		}
+	}
 	c.VulnSource = env("USIE_VULN_SOURCE", "osv")
 	if c.VulnSource != "osv" && c.VulnSource != "off" {
 		fail("USIE_VULN_SOURCE", fmt.Errorf("must be osv or off"))
@@ -318,4 +335,9 @@ func (c Config) githubSettings() (set, all int) {
 func (c Config) GitHubConfigured() bool {
 	set, all := c.githubSettings()
 	return set == all
+}
+
+// BillingEnabled reports whether Stripe billing is configured.
+func (c Config) BillingEnabled() bool {
+	return c.StripeSecretKey != "" && c.StripeWebhookSecret != "" && (c.StripePriceTeam != "" || c.StripePriceBusiness != "") && c.PublicURL != ""
 }

@@ -25,6 +25,7 @@ import (
 	"github.com/prometheus/client_golang/prometheus/collectors"
 	"github.com/prometheus/client_golang/prometheus/promhttp"
 
+	"github.com/ammarkarimi/usie/internal/billing"
 	"github.com/ammarkarimi/usie/internal/platform/authn"
 	"github.com/ammarkarimi/usie/internal/platform/blob"
 	"github.com/ammarkarimi/usie/internal/platform/config"
@@ -68,6 +69,9 @@ type Server struct {
 	// USIE_SECRET_KEY.
 	GitHub  *githubapp.Client
 	Secrets *secretbox.Box
+	// Billing applies subscription plans; nil when Stripe is not
+	// configured (no plan limits).
+	Billing *billing.Service
 	// WebDir, when set, is served as the single-page application.
 	WebDir string
 

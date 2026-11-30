@@ -143,6 +143,9 @@ func (s *Server) createInvitation(w http.ResponseWriter, r *http.Request, p *sto
 	if !validRole(in.Role) {
 		return errBadRequest("role must be owner, admin, member or viewer")
 	}
+	if err := s.Billing.CheckMembers(r.Context(), p.OrgID, true); err != nil {
+		return billingError(err)
+	}
 	token, err := authn.NewToken("")
 	if err != nil {
 		return err
@@ -235,6 +238,9 @@ func (s *Server) acceptInvitation(w http.ResponseWriter, r *http.Request, _ *sto
 	}
 	if err != nil {
 		return err
+	}
+	if err := s.Billing.CheckMembers(r.Context(), inv.OrganizationID, false); err != nil {
+		return billingError(err)
 	}
 	if !s.authLim.allow("account:" + strings.ToLower(inv.Email)) {
 		w.Header().Set("Retry-After", "60")

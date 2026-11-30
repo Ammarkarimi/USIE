@@ -87,6 +87,23 @@ external database and an object-storage blob backend (ADR 0004).
     `fly secrets set USIE_PUBLIC_URL=https://usie-eight.vercel.app USIE_GITHUB_APP_ID=<app id> USIE_GITHUB_APP_SLUG=<app slug> USIE_GITHUB_CLIENT_ID=<client id> USIE_GITHUB_CLIENT_SECRET=<client secret> USIE_GITHUB_WEBHOOK_SECRET=<webhook secret> USIE_GITHUB_APP_PRIVATE_KEY="$(base64 < your-app.private-key.pem)"`.
     In USIE, an administrator connects an account in Settings →
     Integrations and adds repositories from Repositories → Add repository.
+14. Optional — subscriptions with Stripe (only for selling USIE as a
+    service; without it there are no plan limits). In the Stripe dashboard
+    (start in test mode):
+    - **Products:** create "USIE Team" and "USIE Business", each with a
+      recurring price; note the price ids (`price_…`).
+    - **Developers → Webhooks → Add endpoint:**
+      `https://usie-f52a60d5.fly.dev/api/v1/billing/webhook`, events
+      `checkout.session.completed`, `customer.subscription.created`,
+      `customer.subscription.updated`, `customer.subscription.deleted`;
+      note the signing secret (`whsec_…`).
+    - **Settings → Billing → Customer portal:** activate it, and allow
+      switching between the two prices and cancelling.
+
+    Then:
+    `fly secrets set USIE_PUBLIC_URL=https://usie-eight.vercel.app USIE_STRIPE_SECRET_KEY=<sk_…> USIE_STRIPE_WEBHOOK_SECRET=<whsec_…> USIE_STRIPE_PRICE_TEAM=<price_…> USIE_STRIPE_PRICE_BUSINESS=<price_…>`.
+    Owners subscribe in Settings → Billing. Test with Stripe's test card
+    `4242 4242 4242 4242` before switching to live keys.
 
 ## Frontend (Vercel)
 

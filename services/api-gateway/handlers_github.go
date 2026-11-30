@@ -324,6 +324,14 @@ func (s *Server) updateRepositorySettings(w http.ResponseWriter, r *http.Request
 	if in.AnalysisSchedule != "none" && in.AnalysisSchedule != "daily" && in.AnalysisSchedule != "weekly" {
 		return errBadRequest("analysis_schedule must be none, daily or weekly")
 	}
+	if in.PullRequestChecks {
+		if allowed, err := s.Billing.PullRequestChecks(r.Context(), p.OrgID); err != nil {
+			return err
+		} else if !allowed {
+			plan, _, _ := s.Billing.Plan(r.Context(), p.OrgID)
+			return &apiError{http.StatusPaymentRequired, "plan_limit", "The " + plan.Name + " plan does not include pull request checks. An owner can upgrade in Settings → Billing."}
+		}
+	}
 	if err := s.Store.SetRepositorySettings(r.Context(), p.OrgID, id, in); err != nil {
 		return err
 	}
@@ -369,6 +377,9 @@ func (s *Server) githubWebhook(w http.ResponseWriter, r *http.Request, _ *store.
 	result, err := s.handleGitHubEvent(r.Context(), event, body)
 	if err != nil {
 		s.Log.Error("GitHub webhook failed", "event", event, "delivery", delivery, "error", err.Error())
+		if ferr := s.Store.ForgetDelivery(context.WithoutCancel(r.Context()), delivery); ferr != nil {
+			s.Log.Warn("could not forget a failed delivery", "delivery", delivery, "error", ferr.Error())
+		}
 		return err
 	}
 	s.Log.Info("GitHub webhook", "event", event, "delivery", delivery, "result", result)
@@ -466,6 +477,11 @@ func (s *Server) handleGitHubEvent(ctx context.Context, event string, body []byt
 		for _, repo := range repos {
 			if !repo.PullRequestChecks {
 				continue
+			}
+			if allowed, err := s.Billing.PullRequestChecks(ctx, repo.OrgID); err != nil {
+				return "", err
+			} else if !allowed {
+				continue // not part of the organization's plan
 			}
 			if err := s.startPullRequestAnalysis(ctx, repo, e); err != nil {
 				return "", err
