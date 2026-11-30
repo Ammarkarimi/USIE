@@ -29,9 +29,11 @@ import (
 	"github.com/ammarkarimi/usie/internal/platform/blob"
 	"github.com/ammarkarimi/usie/internal/platform/config"
 	"github.com/ammarkarimi/usie/internal/platform/mail"
+	"github.com/ammarkarimi/usie/internal/platform/secretbox"
 	"github.com/ammarkarimi/usie/internal/store"
 	ai "github.com/ammarkarimi/usie/services/ai-reasoning"
 	orchestrator "github.com/ammarkarimi/usie/services/execution-orchestrator"
+	githubapp "github.com/ammarkarimi/usie/services/github"
 	graph "github.com/ammarkarimi/usie/services/knowledge-graph"
 	analysis "github.com/ammarkarimi/usie/services/semantic-analysis"
 	transform "github.com/ammarkarimi/usie/services/transformation"
@@ -61,6 +63,11 @@ type Server struct {
 	Changes *transform.Service
 	// Mail sends invitation and reset emails; nil when email is not configured.
 	Mail mail.Sender
+	// GitHub is the GitHub App client; nil when not configured. Secrets
+	// encrypts access tokens and signs setup links; nil without
+	// USIE_SECRET_KEY.
+	GitHub  *githubapp.Client
+	Secrets *secretbox.Box
 	// WebDir, when set, is served as the single-page application.
 	WebDir string
 

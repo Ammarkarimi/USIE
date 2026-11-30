@@ -37,7 +37,13 @@ values stop the process at startup with a message naming the variable.
 | `USIE_AI_USER_REQUESTS_PER_HOUR` | `30` | Questions per user per hour. |
 | `USIE_AI_MAX_CONCURRENT` | `4` | Answers (and, separately, change proposals) generated at the same time by one API process. |
 | `USIE_AI_CHANGES_PER_HOUR` | `10` | AI change proposals per user per hour. Proposals share the daily token budget with answers. |
-| `USIE_PUBLIC_URL` | — | Public `https://` address of the web app, used in emailed links (for example `https://usie.example.com`). Required for email. |
+| `USIE_SECRET_KEY` | — | 32 random bytes in base64 (`openssl rand -base64 32`). Encrypts stored repository access tokens (AES-256-GCM, bound to the repository) and signs GitHub setup links. Needed for private repositories and the GitHub App. Keep it: tokens stored with one key cannot be decrypted with another. API and workers need the same value. |
+| `USIE_GITHUB_APP_ID`, `USIE_GITHUB_APP_SLUG` | — | The GitHub App's numeric id and URL name. All `USIE_GITHUB_*` values are set together or not at all; with them the API and workers use the app. |
+| `USIE_GITHUB_APP_PRIVATE_KEY` | — | The app's private key: PEM text, PEM with literal `\n`, or the PEM in base64. |
+| `USIE_GITHUB_WEBHOOK_SECRET` | — | The app's webhook secret; every webhook must be signed with it. |
+| `USIE_GITHUB_CLIENT_ID`, `USIE_GITHUB_CLIENT_SECRET` | — | The app's OAuth credentials, used to confirm that the person installing the app can access the installation. |
+| `USIE_GITHUB_API_URL`, `USIE_GITHUB_WEB_URL` | `https://api.github.com`, `https://github.com` | For GitHub Enterprise Server. |
+| `USIE_PUBLIC_URL` | — | Public `https://` address of the web app, used in emailed links and in the links of pull request checks and comments (for example `https://usie.example.com`). Required for email. |
 | `USIE_SMTP_ADDR` | — | SMTP submission server as `host:port` (for example `smtp.example.com:587`). Email is on only when this, `USIE_SMTP_FROM` and `USIE_PUBLIC_URL` are set. |
 | `USIE_SMTP_FROM` | — | Sender address, for example `USIE <usie@example.com>`. |
 | `USIE_SMTP_USERNAME` / `USIE_SMTP_PASSWORD` | — | Submission credentials. Store the password as a secret. They are only sent after STARTTLS; a server that does not offer it is refused. Without email, invitation and reset links are shown to administrators to share. |

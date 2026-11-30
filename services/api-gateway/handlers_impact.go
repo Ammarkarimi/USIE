@@ -1,16 +1,12 @@
 package api
 
 import (
-	"bytes"
 	"context"
-	"errors"
 	"fmt"
 	"net/http"
-	"sort"
 	"strings"
 
-	"github.com/ammarkarimi/usie/internal/pipeline"
-	"github.com/ammarkarimi/usie/internal/platform/blob"
+	"github.com/ammarkarimi/usie/internal/report"
 	"github.com/ammarkarimi/usie/internal/store"
 	impact "github.com/ammarkarimi/usie/services/change-impact"
 	graph "github.com/ammarkarimi/usie/services/knowledge-graph"
@@ -32,8 +28,7 @@ type impactRequest struct {
 }
 
 const (
-	maxImpactSymbols      = 500
-	maxImpactCompareFiles = 1000
+	maxImpactSymbols = 500
 )
 
 func (s *Server) analyzeImpact(w http.ResponseWriter, r *http.Request, p *store.Principal) error {
@@ -150,51 +145,11 @@ func (s *Server) compareVersions(r *http.Request, p *store.Principal, head store
 	if base.Status != "ready" {
 		return store.Version{}, nil, nil, &apiError{http.StatusConflict, "version_not_ready", "the base version has not been analyzed"}
 	}
-	baseFiles, err := s.allFiles(r, p.OrgID, base.ID)
+	changes, notes, err := report.Comparer{Store: s.Store, Blobs: s.Blobs, MaxFileBytes: s.Cfg.MaxFileBytes}.Compare(ctx, p.OrgID, base.ID, head.ID)
 	if err != nil {
 		return store.Version{}, nil, nil, err
 	}
-	headFiles, err := s.allFiles(r, p.OrgID, head.ID)
-	if err != nil {
-		return store.Version{}, nil, nil, err
-	}
-	var changes []impact.FileChange
-	var notes []string
-	compared := 0
-	for path, hf := range headFiles {
-		bf, inBase := baseFiles[path]
-		switch {
-		case !inBase:
-			changes = append(changes, impact.FileChange{Path: path, Status: "whole", Reason: "file added since the base version"})
-		case bf.ContentHash == hf.ContentHash:
-		default:
-			compared++
-			if compared > maxImpactCompareFiles {
-				notes = append(notes, fmt.Sprintf("%s: not compared (more than %d modified files)", path, maxImpactCompareFiles))
-				continue
-			}
-			ranges, ok := s.changedLines(r, p.OrgID, bf, hf)
-			if !ok {
-				changes = append(changes, impact.FileChange{Path: path, Status: "whole", Reason: "file modified (content not comparable line by line)"})
-				continue
-			}
-			if len(ranges) > 0 {
-				changes = append(changes, impact.FileChange{Path: path, Status: "modified", Ranges: ranges})
-			}
-		}
-	}
-	for path := range baseFiles {
-		if _, ok := headFiles[path]; !ok {
-			notes = append(notes, fmt.Sprintf("%s: deleted since the base version; references to it that remain appear as unresolved in this version", path))
-		}
-	}
-	sort.Slice(changes, func(i, j int) bool { return changes[i].Path < changes[j].Path })
-	sort.Strings(notes)
 	return base, changes, notes, nil
-}
-
-func (s *Server) allFiles(r *http.Request, orgID, versionID string) (map[string]store.SourceFile, error) {
-	return s.allFilesCtx(r.Context(), orgID, versionID)
 }
 
 func (s *Server) allFilesCtx(ctx context.Context, orgID, versionID string) (map[string]store.SourceFile, error) {
@@ -212,29 +167,4 @@ func (s *Server) allFilesCtx(ctx context.Context, orgID, versionID string) (map[
 			return out, nil
 		}
 	}
-}
-
-func (s *Server) changedLines(r *http.Request, orgID string, base, head store.SourceFile) ([]impact.LineRange, bool) {
-	read := func(f store.SourceFile) (string, bool) {
-		if !f.ContentStored || (f.Encoding != "utf-8" && f.Encoding != "utf-8-bom") {
-			return "", false
-		}
-		data, err := blob.GetBytes(r.Context(), s.Blobs, pipeline.SourceKey(orgID, f.ContentHash), s.Cfg.MaxFileBytes)
-		if err != nil {
-			if !errors.Is(err, blob.ErrNotFound) {
-				s.Log.Warn("reading content for impact comparison", "error", err)
-			}
-			return "", false
-		}
-		return string(bytes.TrimPrefix(data, []byte{0xEF, 0xBB, 0xBF})), true
-	}
-	a, ok := read(base)
-	if !ok {
-		return nil, false
-	}
-	b, ok := read(head)
-	if !ok {
-		return nil, false
-	}
-	return impact.ChangedLines(a, b)
 }

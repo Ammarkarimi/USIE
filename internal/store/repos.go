@@ -36,8 +36,23 @@ type Repository struct {
 	SourceLocation string    `json:"source_location"`
 	DefaultRef     string    `json:"default_ref"`
 	CreatedAt      time.Time `json:"created_at"`
+	// GitHub is set for repositories added through the GitHub App.
+	GitHub *GitHubLink `json:"github"`
+	// HasCredential reports that an access token is stored (never returned).
+	HasCredential bool `json:"has_credential"`
+	// AnalysisSchedule is none, daily or weekly.
+	AnalysisSchedule  string `json:"analysis_schedule"`
+	AnalyzeOnPush     bool   `json:"analyze_on_push"`
+	PullRequestChecks bool   `json:"pull_request_checks"`
 	// LatestVersion is the most recent version of any status, if one exists.
 	LatestVersion *Version `json:"latest_version"`
+}
+
+// GitHubLink ties a repository to a GitHub App installation. InstallationID
+// is nil when the installation was removed.
+type GitHubLink struct {
+	InstallationID *int64 `json:"installation_id"`
+	RepositoryID   int64  `json:"repository_id"`
 }
 
 type Version struct {
@@ -55,25 +70,49 @@ type Version struct {
 	Error           string          `json:"error"`
 	CreatedAt       time.Time       `json:"created_at"`
 	AnalyzedAt      *time.Time      `json:"analyzed_at"`
+	// Trigger records what started the analysis: manual, push, schedule or
+	// pull_request (with its number and branches).
+	Trigger json.RawMessage `json:"trigger"`
+	// BaselineVersionID, for pull request analyses, is the version of the
+	// base branch new findings are compared with.
+	BaselineVersionID *string `json:"baseline_version_id"`
 }
 
 const versionColumns = `v.id, v.repository_id, v.sequence, v.status, v.requested_ref, v.commit_sha, v.branch, v.tree_hash,
-	v.parent_version_id::text, v.upload_key, v.stats, v.error, v.created_at, v.analyzed_at`
+	v.parent_version_id::text, v.upload_key, v.stats, v.error, v.created_at, v.analyzed_at, v.trigger, v.baseline_version_id::text`
 
 func scanVersion(row pgx.Row, v *Version) error {
 	return row.Scan(&v.ID, &v.RepositoryID, &v.Sequence, &v.Status, &v.RequestedRef, &v.CommitSHA, &v.Branch, &v.TreeHash,
-		&v.ParentVersionID, &v.UploadKey, &v.Stats, &v.Error, &v.CreatedAt, &v.AnalyzedAt)
+		&v.ParentVersionID, &v.UploadKey, &v.Stats, &v.Error, &v.CreatedAt, &v.AnalyzedAt, &v.Trigger, &v.BaselineVersionID)
 }
 
 func (s *Store) CreateRepository(ctx context.Context, orgID, userID string, r Repository) (Repository, error) {
 	err := s.Pool.QueryRow(ctx, `
-		INSERT INTO repositories (organization_id, workspace_id, name, source_kind, source_location, default_ref, created_by)
-		SELECT $1, w.id, $3, $4, $5, $6, $7 FROM workspaces w WHERE w.organization_id = $1 AND w.id = $2
-		RETURNING id, created_at`, orgID, r.WorkspaceID, r.Name, r.SourceKind, r.SourceLocation, r.DefaultRef, userID).Scan(&r.ID, &r.CreatedAt)
+		INSERT INTO repositories (organization_id, workspace_id, name, source_kind, source_location, default_ref, created_by,
+			github_installation_id, github_repository_id)
+		SELECT $1, w.id, $3, $4, $5, $6, $7, $8, $9 FROM workspaces w WHERE w.organization_id = $1 AND w.id = $2
+		RETURNING id, created_at, analysis_schedule, analyze_on_push, pull_request_checks`,
+		orgID, r.WorkspaceID, r.Name, r.SourceKind, r.SourceLocation, r.DefaultRef, userID, githubInstallation(r), githubRepository(r)).
+		Scan(&r.ID, &r.CreatedAt, &r.AnalysisSchedule, &r.AnalyzeOnPush, &r.PullRequestChecks)
 	return r, mapErr(err)
 }
 
-const repositoryColumns = `r.id, r.workspace_id, r.name, r.source_kind, r.source_location, r.default_ref, r.created_at`
+func githubInstallation(r Repository) any {
+	if r.GitHub == nil || r.GitHub.InstallationID == nil {
+		return nil
+	}
+	return *r.GitHub.InstallationID
+}
+
+func githubRepository(r Repository) any {
+	if r.GitHub == nil {
+		return nil
+	}
+	return r.GitHub.RepositoryID
+}
+
+const repositoryColumns = `r.id, r.workspace_id, r.name, r.source_kind, r.source_location, r.default_ref, r.created_at,
+	r.github_installation_id, r.github_repository_id, r.credential IS NOT NULL, r.analysis_schedule, r.analyze_on_push, r.pull_request_checks`
 
 func (s *Store) ListRepositories(ctx context.Context, orgID string) ([]Repository, error) {
 	rows, err := s.Pool.Query(ctx, `
@@ -90,17 +129,23 @@ func (s *Store) ListRepositories(ctx context.Context, orgID string) ([]Repositor
 // versionColumnsNullable is versionColumns with defaults for a missing row.
 const versionColumnsNullable = `coalesce(v.id::text, ''), coalesce(v.repository_id::text, ''), coalesce(v.sequence, 0), coalesce(v.status, ''),
 	coalesce(v.requested_ref, ''), coalesce(v.commit_sha, ''), coalesce(v.branch, ''), coalesce(v.tree_hash, ''),
-	v.parent_version_id::text, coalesce(v.upload_key, ''), coalesce(v.stats, '{}'), coalesce(v.error, ''), coalesce(v.created_at, now()), v.analyzed_at`
+	v.parent_version_id::text, coalesce(v.upload_key, ''), coalesce(v.stats, '{}'), coalesce(v.error, ''), coalesce(v.created_at, now()), v.analyzed_at,
+	coalesce(v.trigger, '{}'), v.baseline_version_id::text`
 
 func scanRepository(row pgx.CollectableRow) (Repository, error) {
 	var r Repository
 	var has bool
 	var v Version
-	err := row.Scan(&r.ID, &r.WorkspaceID, &r.Name, &r.SourceKind, &r.SourceLocation, &r.DefaultRef, &r.CreatedAt, &has,
+	var installation, ghRepo *int64
+	err := row.Scan(&r.ID, &r.WorkspaceID, &r.Name, &r.SourceKind, &r.SourceLocation, &r.DefaultRef, &r.CreatedAt,
+		&installation, &ghRepo, &r.HasCredential, &r.AnalysisSchedule, &r.AnalyzeOnPush, &r.PullRequestChecks, &has,
 		&v.ID, &v.RepositoryID, &v.Sequence, &v.Status, &v.RequestedRef, &v.CommitSHA, &v.Branch, &v.TreeHash,
-		&v.ParentVersionID, &v.UploadKey, &v.Stats, &v.Error, &v.CreatedAt, &v.AnalyzedAt)
+		&v.ParentVersionID, &v.UploadKey, &v.Stats, &v.Error, &v.CreatedAt, &v.AnalyzedAt, &v.Trigger, &v.BaselineVersionID)
 	if has {
 		r.LatestVersion = &v
+	}
+	if ghRepo != nil {
+		r.GitHub = &GitHubLink{InstallationID: installation, RepositoryID: *ghRepo}
 	}
 	return r, err
 }
@@ -129,6 +174,38 @@ func (s *Store) DeleteRepository(ctx context.Context, orgID, id string) error {
 // CreateVersionAndJob records a new version of a repository and queues its
 // analysis in one transaction: a version never exists without a job.
 func (s *Store) CreateVersionAndJob(ctx context.Context, orgID, userID, repoID, ref, uploadKey string) (versionID, jobID string, err error) {
+	return s.CreateVersionAndJobFor(ctx, orgID, userID, repoID, ref, uploadKey, Trigger{Kind: "manual"}, nil)
+}
+
+// Trigger records what started an analysis.
+type Trigger struct {
+	Kind        string       `json:"kind"` // manual | push | schedule | pull_request
+	Branch      string       `json:"branch,omitempty"`
+	SHA         string       `json:"sha,omitempty"`
+	PullRequest *PullRequest `json:"pull_request,omitempty"`
+}
+
+type PullRequest struct {
+	Number  int    `json:"number"`
+	Title   string `json:"title"`
+	URL     string `json:"url"`
+	HeadSHA string `json:"head_sha"`
+	HeadRef string `json:"head_ref"`
+	BaseRef string `json:"base_ref"`
+}
+
+// CreateVersionAndJobFor is CreateVersionAndJob with the trigger and, for
+// pull requests, the baseline version. userID may be empty for analyses
+// started by GitHub or by a schedule.
+func (s *Store) CreateVersionAndJobFor(ctx context.Context, orgID, userID, repoID, ref, uploadKey string, trigger Trigger, baseline *string) (versionID, jobID string, err error) {
+	triggerJSON, err := json.Marshal(trigger)
+	if err != nil {
+		return "", "", err
+	}
+	var createdBy any
+	if userID != "" {
+		createdBy = userID
+	}
 	err = pgx.BeginFunc(ctx, s.Pool, func(tx pgx.Tx) error {
 		// Lock the repository row so concurrent requests get distinct sequences.
 		var locked string
@@ -136,13 +213,13 @@ func (s *Store) CreateVersionAndJob(ctx context.Context, orgID, userID, repoID, 
 			return err
 		}
 		if err := tx.QueryRow(ctx, `
-			INSERT INTO repository_versions (organization_id, repository_id, sequence, requested_ref, upload_key, created_by)
-			SELECT $1, $2, coalesce(max(sequence), 0) + 1, $3, $4, $5 FROM repository_versions WHERE repository_id = $2
-			RETURNING id`, orgID, repoID, ref, uploadKey, userID).Scan(&versionID); err != nil {
+			INSERT INTO repository_versions (organization_id, repository_id, sequence, requested_ref, upload_key, created_by, trigger, baseline_version_id)
+			SELECT $1, $2, coalesce(max(sequence), 0) + 1, $3, $4, $5, $6, $7 FROM repository_versions WHERE repository_id = $2
+			RETURNING id`, orgID, repoID, ref, uploadKey, createdBy, string(triggerJSON), baseline).Scan(&versionID); err != nil {
 			return err
 		}
 		return tx.QueryRow(ctx, `INSERT INTO analysis_jobs (organization_id, repository_id, version_id, kind, created_by)
-			VALUES ($1, $2, $3, 'analyze_version', $4) RETURNING id`, orgID, repoID, versionID, userID).Scan(&jobID)
+			VALUES ($1, $2, $3, 'analyze_version', $4) RETURNING id`, orgID, repoID, versionID, createdBy).Scan(&jobID)
 	})
 	return versionID, jobID, mapErr(err)
 }

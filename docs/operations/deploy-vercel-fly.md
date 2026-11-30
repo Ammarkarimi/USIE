@@ -64,6 +64,29 @@ external database and an object-storage blob backend (ADR 0004).
     `fly secrets set USIE_PUBLIC_URL=https://usie-eight.vercel.app USIE_SMTP_ADDR=smtp.example.com:587 USIE_SMTP_FROM="USIE <usie@example.com>" USIE_SMTP_USERNAME=… USIE_SMTP_PASSWORD=…`
     with your mail provider's submission settings. Without it, invite people
     from Settings → Team and share the link shown once.
+12. Secret key (needed for private repositories and GitHub):
+    `fly secrets set USIE_SECRET_KEY=$(openssl rand -base64 32)`. It
+    encrypts stored access tokens; keep a copy, because tokens stored with
+    one key cannot be read with another.
+13. Optional — GitHub App (private repositories, analysis on push, pull
+    request checks). On GitHub: Settings → Developer settings → GitHub Apps →
+    New GitHub App:
+    - **Homepage URL:** `https://usie-eight.vercel.app`
+    - **Callback URL:** `https://usie-eight.vercel.app/integrations/github/setup`,
+      and tick **Request user authorization (OAuth) during installation**
+      (USIE uses it to confirm who is installing).
+    - **Setup URL:** leave empty (the callback is used).
+    - **Webhook URL:** `https://usie-f52a60d5.fly.dev/api/v1/integrations/github/webhook`,
+      with a random **Webhook secret** (`openssl rand -hex 32`).
+    - **Repository permissions:** Contents: read, Metadata: read, Checks:
+      read and write, Pull requests: read and write.
+    - **Subscribe to events:** Push, Pull request.
+    - Generate a **private key** (a `.pem` file) and a **client secret**.
+
+    Then:
+    `fly secrets set USIE_PUBLIC_URL=https://usie-eight.vercel.app USIE_GITHUB_APP_ID=<app id> USIE_GITHUB_APP_SLUG=<app slug> USIE_GITHUB_CLIENT_ID=<client id> USIE_GITHUB_CLIENT_SECRET=<client secret> USIE_GITHUB_WEBHOOK_SECRET=<webhook secret> USIE_GITHUB_APP_PRIVATE_KEY="$(base64 < your-app.private-key.pem)"`.
+    In USIE, an administrator connects an account in Settings →
+    Integrations and adds repositories from Repositories → Add repository.
 
 ## Frontend (Vercel)
 

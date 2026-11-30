@@ -10,6 +10,8 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"github.com/ammarkarimi/usie/internal/testgit"
 )
 
 var bigLimits = ScanLimits{MaxFiles: 1000, MaxBytes: 1 << 30, MaxFileBytes: 1 << 20}
@@ -488,5 +490,31 @@ func TestLockfiles(t *testing.T) {
 	}
 	if !IsManifest("app/yarn.lock") || !IsManifest("Cargo.lock") || IsManifest("composer.lock") {
 		t.Error("IsManifest for lockfiles")
+	}
+}
+
+func TestCloneWithAccessToken(t *testing.T) {
+	srv := testgit.New(t, "s3cret-token")
+	sha := srv.Repo(t, "acme/private", map[string]string{"main.go": "package main\n"})
+	opt := GitOptions{AllowPrivateHosts: true}
+	dest := filepath.Join(t.TempDir(), "clone")
+	_, err := Clone(context.Background(), srv.URL+"/acme/private.git", "", dest, opt)
+	if err == nil || srv.Denied.Load() == 0 {
+		t.Fatalf("clone without a token must be refused: %v", err)
+	}
+	if strings.Contains(err.Error(), "s3cret") {
+		t.Fatal("error mentions the token")
+	}
+	opt.AuthHeader = BasicAuthHeader("x-access-token", "wrong")
+	if _, err := Clone(context.Background(), srv.URL+"/acme/private.git", "", filepath.Join(t.TempDir(), "c2"), opt); err == nil || strings.Contains(err.Error(), "wrong") {
+		t.Fatalf("wrong token: %v", err)
+	}
+	opt.AuthHeader = BasicAuthHeader("x-access-token", "s3cret-token")
+	meta, err := Clone(context.Background(), srv.URL+"/acme/private.git", sha, filepath.Join(t.TempDir(), "c3"), opt)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if meta.HeadSHA != sha {
+		t.Errorf("head %s, want %s", meta.HeadSHA, sha)
 	}
 }

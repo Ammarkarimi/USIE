@@ -53,6 +53,8 @@ export function sourceLabel(r: Repository): string {
       return r.source_location + (r.default_ref ? ` @ ${r.default_ref}` : "");
     case "local":
       return `local: ${r.source_location}`;
+    case "github":
+      return `GitHub: ${r.source_location}`;
     default:
       return "uploaded archives";
   }

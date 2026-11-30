@@ -1583,6 +1583,574 @@ paths:
         - session: []
         - token: []
       x-min-role: "admin"
+  "/integrations/github":
+    get:
+      tags:
+        - "Integrations"
+      summary: "GitHub App status."
+      description: "Whether the GitHub App is configured, and the installations linked to the organization."
+      operationId: "get_integrations_github"
+      responses:
+        "200":
+          description: "Status."
+          content:
+            "application/json":
+              schema:
+                type: "object"
+                properties:
+                  configured:
+                    type: "boolean"
+                  app_slug:
+                    type: "string"
+                  app_url:
+                    type: "string"
+                  installations:
+                    type: "array"
+                    items:
+                      type: "object"
+                      properties:
+                        id:
+                          type: "integer"
+                        account_login:
+                          type: "string"
+                        account_type:
+                          type: "string"
+                        linked_at:
+                          type: "string"
+                          format: "date-time"
+                        suspended_at:
+                          type: "string"
+                          format: "date-time"
+                          nullable: true
+                        repositories:
+                          type: "integer"
+                      additionalProperties: false
+                additionalProperties: false
+        "429":
+          description: "Rate limit exceeded."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: "Authentication required."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: "Role does not permit this action, or the CSRF token is missing."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Error"
+      security:
+        - session: []
+        - token: []
+      x-min-role: "viewer"
+  "/integrations/github/connect":
+    post:
+      tags:
+        - "Integrations"
+      summary: "Start installing the GitHub App."
+      description: "Returns the GitHub URL that installs the app. Its state parameter is signed and bound to the caller and organization for 30 minutes. Browser sessions only."
+      operationId: "post_integrations_github_connect"
+      responses:
+        "200":
+          description: "Install URL."
+          content:
+            "application/json":
+              schema:
+                type: "object"
+                properties:
+                  url:
+                    type: "string"
+                additionalProperties: false
+        "429":
+          description: "Rate limit exceeded."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: "Authentication required."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: "Role does not permit this action, or the CSRF token is missing."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: "The GitHub App or USIE_SECRET_KEY is not configured."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Error"
+      security:
+        - session: []
+        - token: []
+      x-min-role: "admin"
+  "/integrations/github/link":
+    post:
+      tags:
+        - "Integrations"
+      summary: "Link an installation after GitHub redirects back."
+      description: "Completes an installation with the installation_id, code and state GitHub sent to the setup URL. The code is exchanged for a user token and the installation is linked only if that GitHub user can access it, so an edited installation_id cannot link someone else's installation. An installation belongs to one organization. Audited."
+      operationId: "post_integrations_github_link"
+      responses:
+        "200":
+          description: "Linked."
+          content:
+            "application/json":
+              schema:
+                type: "object"
+                properties:
+                  installation_id:
+                    type: "integer"
+                  account_login:
+                    type: "string"
+                additionalProperties: false
+        "400":
+          description: "Invalid request."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: "Rate limit exceeded."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: "Authentication required."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: "Role does not permit this action, or the CSRF token is missing."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: "The installation is linked to another organization."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Error"
+        "502":
+          description: "GitHub answered with an error."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: "The GitHub App or USIE_SECRET_KEY is not configured."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Error"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: "object"
+              properties:
+                installation_id:
+                  type: "integer"
+                code:
+                  type: "string"
+                state:
+                  type: "string"
+              additionalProperties: false
+              required:
+                - "installation_id"
+                - "code"
+                - "state"
+      security:
+        - session: []
+        - token: []
+      x-min-role: "admin"
+  "/integrations/github/installations/{installation_id}":
+    delete:
+      tags:
+        - "Integrations"
+      summary: "Unlink an installation."
+      description: "Removes the link. Repositories keep their history; new analyses fail until the installation is linked again. To uninstall the app itself, use GitHub. Audited."
+      operationId: "delete_integrations_github_installation"
+      responses:
+        "204":
+          description: "Unlinked."
+        "400":
+          description: "Invalid request."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: "Rate limit exceeded."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: "Authentication required."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: "Role does not permit this action, or the CSRF token is missing."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: "Not found (also returned for resources of other organizations)."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Error"
+      parameters:
+        - name: "installation_id"
+          in: "path"
+          description: "GitHub installation id."
+          required: true
+          schema:
+            type: "integer"
+      security:
+        - session: []
+        - token: []
+      x-min-role: "admin"
+  "/integrations/github/installations/{installation_id}/repositories":
+    get:
+      tags:
+        - "Integrations"
+      summary: "Repositories an installation can access."
+      description: "Lists up to 1,000 repositories the installation can access; usie_repository_id is set for those already added."
+      operationId: "get_integrations_github_installation_repositories"
+      responses:
+        "200":
+          description: "Repositories."
+          content:
+            "application/json":
+              schema:
+                type: "object"
+                properties:
+                  repositories:
+                    type: "array"
+                    items:
+                      type: "object"
+                additionalProperties: false
+        "429":
+          description: "Rate limit exceeded."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: "Authentication required."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: "Role does not permit this action, or the CSRF token is missing."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: "Not found (also returned for resources of other organizations)."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Error"
+        "502":
+          description: "GitHub answered with an error."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: "The GitHub App or USIE_SECRET_KEY is not configured."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Error"
+      parameters:
+        - name: "installation_id"
+          in: "path"
+          description: "GitHub installation id."
+          required: true
+          schema:
+            type: "integer"
+      security:
+        - session: []
+        - token: []
+      x-min-role: "member"
+  "/integrations/github/webhook":
+    post:
+      tags:
+        - "Integrations"
+      summary: "GitHub webhook receiver."
+      description: "Public endpoint for the GitHub App webhook. Requests must carry a valid X-Hub-Signature-256 of the raw body; deliveries are processed once. push to a repository's tracked branch starts an analysis (when analyze_on_push); pull_request opened, synchronize, reopened and ready_for_review start an analysis of the head commit against the latest analysis of the base branch and a check run (when pull_request_checks); installation deleted, suspend and unsuspend update the link."
+      operationId: "post_integrations_github_webhook"
+      responses:
+        "200":
+          description: "Duplicate delivery."
+          content:
+            "application/json":
+              schema:
+                type: "object"
+                properties:
+                  status:
+                    type: "string"
+                additionalProperties: false
+        "202":
+          description: "Accepted."
+          content:
+            "application/json":
+              schema:
+                type: "object"
+                properties:
+                  status:
+                    type: "string"
+                additionalProperties: false
+        "400":
+          description: "Invalid request."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: "Invalid signature."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Error"
+        "413":
+          description: "Payload too large."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Error"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: "object"
+              additionalProperties: true
+      security: []
+  "/repositories/{id}/settings":
+    patch:
+      tags:
+        - "Repositories"
+      summary: "Change a repository's automation."
+      description: "Sets the analysis schedule (none, daily or weekly; the first run is one interval from now), analysis on push and pull request checks. Audited."
+      operationId: "patch_repositories_id_settings"
+      responses:
+        "200":
+          description: "Repository."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Repository"
+        "400":
+          description: "Invalid request."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: "Rate limit exceeded."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: "Authentication required."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: "Role does not permit this action, or the CSRF token is missing."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: "Not found (also returned for resources of other organizations)."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Error"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: "object"
+              properties:
+                analysis_schedule:
+                  type: "string"
+                  enum:
+                    - "none"
+                    - "daily"
+                    - "weekly"
+                analyze_on_push:
+                  type: "boolean"
+                pull_request_checks:
+                  type: "boolean"
+              additionalProperties: false
+              required:
+                - "analysis_schedule"
+                - "analyze_on_push"
+                - "pull_request_checks"
+      parameters:
+        - name: "id"
+          in: "path"
+          description: "Repository id (UUID)."
+          required: true
+          schema:
+            type: "string"
+            format: "uuid"
+      security:
+        - session: []
+        - token: []
+      x-min-role: "admin"
+  "/repositories/{id}/credential":
+    put:
+      tags:
+        - "Repositories"
+      summary: "Store an access token."
+      description: "Stores (or replaces) the access token of a git URL repository, encrypted with USIE_SECRET_KEY. Never returned. Audited."
+      operationId: "put_repositories_id_credential"
+      responses:
+        "204":
+          description: "Stored."
+        "400":
+          description: "Invalid request."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: "Rate limit exceeded."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: "Authentication required."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: "Role does not permit this action, or the CSRF token is missing."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: "Not found (also returned for resources of other organizations)."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: "The GitHub App or USIE_SECRET_KEY is not configured."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Error"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: "object"
+              properties:
+                username:
+                  type: "string"
+                token:
+                  type: "string"
+              additionalProperties: false
+              required:
+                - "token"
+      parameters:
+        - name: "id"
+          in: "path"
+          description: "Repository id (UUID)."
+          required: true
+          schema:
+            type: "string"
+            format: "uuid"
+      security:
+        - session: []
+        - token: []
+      x-min-role: "admin"
+    delete:
+      tags:
+        - "Repositories"
+      summary: "Remove the access token."
+      description: "Removes the stored access token. Audited."
+      operationId: "delete_repositories_id_credential"
+      responses:
+        "204":
+          description: "Removed."
+        "400":
+          description: "Invalid request."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: "Rate limit exceeded."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: "Authentication required."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: "Role does not permit this action, or the CSRF token is missing."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: "Not found (also returned for resources of other organizations)."
+          content:
+            "application/json":
+              schema:
+                $ref: "#/components/schemas/Error"
+      parameters:
+        - name: "id"
+          in: "path"
+          description: "Repository id (UUID)."
+          required: true
+          schema:
+            type: "string"
+            format: "uuid"
+      security:
+        - session: []
+        - token: []
+      x-min-role: "admin"
   "/tokens":
     get:
       tags:
@@ -1938,15 +2506,35 @@ paths:
                   type: "string"
                   enum:
                     - "git"
+                    - "github"
                     - "local"
                     - "upload"
                 source_location:
                   type: "string"
                 default_ref:
                   type: "string"
+                github:
+                  type: "object"
+                  description: "For source_kind github: a repository of a linked GitHub App installation. The name defaults to its full name."
+                  properties:
+                    installation_id:
+                      type: "integer"
+                    full_name:
+                      type: "string"
+                  required: ["installation_id", "full_name"]
+                  additionalProperties: false
+                credential:
+                  type: "object"
+                  description: "For source_kind git: an access token for a private repository, sent as HTTP Basic credentials to that host only (username defaults to x-access-token; GitLab uses oauth2, Bitbucket x-token-auth). Stored encrypted with USIE_SECRET_KEY and never returned."
+                  properties:
+                    username:
+                      type: "string"
+                    token:
+                      type: "string"
+                  required: ["token"]
+                  additionalProperties: false
               additionalProperties: false
               required:
-                - "name"
                 - "source_kind"
       security:
         - session: []
@@ -5561,6 +6149,27 @@ components:
         created_at:
           type: "string"
           format: "date-time"
+        github:
+          type: "object"
+          nullable: true
+          description: "Set for repositories added through the GitHub App. installation_id is null after the installation was removed."
+          properties:
+            installation_id:
+              type: "integer"
+              nullable: true
+            repository_id:
+              type: "integer"
+          additionalProperties: false
+        has_credential:
+          type: "boolean"
+          description: "An access token is stored for this repository (it is never returned)."
+        analysis_schedule:
+          type: "string"
+          enum: ["none", "daily", "weekly"]
+        analyze_on_push:
+          type: "boolean"
+        pull_request_checks:
+          type: "boolean"
         latest_version:
           allOf:
             - $ref: "#/components/schemas/Version"
@@ -5607,6 +6216,14 @@ components:
           type: "string"
           format: "date-time"
           nullable: true
+        trigger:
+          type: "object"
+          description: "What started the analysis: kind manual, push, schedule or pull_request, with branch, sha and the pull request number, title, URL and branches."
+          additionalProperties: true
+        baseline_version_id:
+          type: "string"
+          nullable: true
+          description: "For pull request analyses, the analysis of the base branch that new findings are compared with."
       additionalProperties: false
     Enqueued:
       type: "object"

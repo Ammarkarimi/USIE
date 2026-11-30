@@ -1,7 +1,7 @@
 import type {
   AIConversation, AIStatus, ApiToken, CreatedInvitation, Invitation, InvitationPreview, Member, Organization, Role, AuditEvent, Branch, Commit, Confidence, Dependency, DirEntry, Enqueued, CodeChange, FileDetail, GraphDiff, GraphNode, Impact, ImpactRequest, SandboxCapability, VerificationProfile, VerificationRun,
   GraphStats, Job, JobStatus, Reference, Repository, Session, SourceFile, SourceKind, Subgraph, SystemInfo, Version,
-  Worker, Workspace, Finding, FindingQuery, FindingStatus, GateCondition, GateMetric, QualityGate, QualityRule, QualitySummary,
+  Worker, Workspace, GitHubRepository, GitHubStatus, RepositorySettings, Finding, FindingQuery, FindingStatus, GateCondition, GateMetric, QualityGate, QualityRule, QualitySummary,
 } from "./types";
 
 /** An error returned by the API, carrying its stable code and request id. */
@@ -136,9 +136,29 @@ export class UsieClient {
   // ---- repositories ----
   listRepositories = () => this.request<{ repositories: Repository[] }>("GET", "/repositories").then((r) => r.repositories);
   getRepository = (id: string) => this.request<Repository>("GET", `/repositories/${id}`);
-  createRepository = (input: { name: string; source_kind: SourceKind; source_location?: string; default_ref?: string; workspace_id?: string }) =>
+  createRepository = (input: {
+    name?: string; source_kind: SourceKind; source_location?: string; default_ref?: string; workspace_id?: string;
+    github?: { installation_id: number; full_name: string };
+    credential?: { username?: string; token: string };
+  }) =>
     this.request<Repository>("POST", "/repositories", { body: input });
   deleteRepository = (id: string) => this.request<void>("DELETE", `/repositories/${id}`);
+  updateRepositorySettings = (id: string, settings: RepositorySettings) =>
+    this.request<Repository>("PATCH", `/repositories/${id}/settings`, { body: settings });
+  setCredential = (id: string, credential: { username?: string; token: string }) =>
+    this.request<void>("PUT", `/repositories/${id}/credential`, { body: credential });
+  deleteCredential = (id: string) => this.request<void>("DELETE", `/repositories/${id}/credential`);
+
+  // ---- GitHub App ----
+  githubStatus = () => this.request<GitHubStatus>("GET", "/integrations/github");
+  /** Returns the GitHub URL that installs the app. */
+  githubConnect = () => this.request<{ url: string }>("POST", "/integrations/github/connect");
+  /** Completes an installation with the parameters GitHub sent to the setup URL. */
+  githubLink = (input: { installation_id: number; code: string; state: string }) =>
+    this.request<{ installation_id: number; account_login: string }>("POST", "/integrations/github/link", { body: input });
+  githubUnlink = (installationId: number) => this.request<void>("DELETE", `/integrations/github/installations/${installationId}`);
+  githubRepositories = (installationId: number) =>
+    this.request<{ repositories: GitHubRepository[] }>("GET", `/integrations/github/installations/${installationId}/repositories`).then((r) => r.repositories);
   analyzeRepository = (id: string, ref?: string) =>
     this.request<Enqueued>("POST", `/repositories/${id}/analyze`, ref ? { body: { ref } } : {});
   uploadArchive = (id: string, archive: Blob) =>

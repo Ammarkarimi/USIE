@@ -2,12 +2,12 @@ package api
 
 import (
 	"encoding/json"
-	"math"
 	"net/http"
 	"regexp"
 	"strings"
 
 	"github.com/ammarkarimi/usie/internal/pipeline"
+	"github.com/ammarkarimi/usie/internal/report"
 	"github.com/ammarkarimi/usie/internal/store"
 	impact "github.com/ammarkarimi/usie/services/change-impact"
 	quality "github.com/ammarkarimi/usie/services/code-quality"
@@ -38,54 +38,8 @@ func (s *Server) listRules(w http.ResponseWriter, r *http.Request, _ *store.Prin
 	return nil
 }
 
-// qualityStats is the part of a version's stats written by the quality step.
-type qualityStats struct {
-	Functions          int     `json:"functions"`
-	Complexity         int     `json:"complexity"`
-	MaxComplexity      int     `json:"max_complexity"`
-	ComparedLines      int     `json:"duplication_compared_lines"`
-	DuplicatedLines    int     `json:"duplicated_lines"`
-	DuplicatedBlocks   int     `json:"duplicated_blocks"`
-	DuplicationSkipped bool    `json:"duplication_skipped"`
-	BaselineVersionID  *string `json:"baseline_version_id"`
-	Dependencies       struct {
-		Source     string `json:"source"`
-		Checked    int    `json:"checked"`
-		NotPinned  int    `json:"not_pinned"`
-		Vulnerable int    `json:"vulnerable"`
-		Advisories int    `json:"advisories"`
-		Error      string `json:"error"`
-	} `json:"dependencies"`
-}
-
-type categorySummary struct {
-	Open       int            `json:"open"`
-	New        int            `json:"new"`
-	Reviewed   int            `json:"reviewed"`
-	BySeverity map[string]int `json:"by_severity"`
-}
-
-type ruleCount struct {
-	Rule     string `json:"rule"`
-	Name     string `json:"name"`
-	Category string `json:"category"`
-	Severity string `json:"severity"`
-	Count    int    `json:"count"`
-}
-
 func (s *Server) gateFor(r *http.Request, orgID, repoID string) ([]quality.Condition, bool, error) {
-	raw, err := s.Store.QualityGate(r.Context(), orgID, repoID)
-	if err != nil {
-		return nil, false, err
-	}
-	if raw == nil {
-		return quality.DefaultGate(), true, nil
-	}
-	var conds []quality.Condition
-	if err := json.Unmarshal(raw, &conds); err != nil {
-		return nil, false, err
-	}
-	return conds, false, nil
+	return report.GateConditions(r.Context(), s.Store, orgID, repoID)
 }
 
 func (s *Server) versionQuality(w http.ResponseWriter, r *http.Request, p *store.Principal) error {
@@ -93,119 +47,12 @@ func (s *Server) versionQuality(w http.ResponseWriter, r *http.Request, p *store
 	if err != nil {
 		return err
 	}
-	var stats struct {
-		Quality *qualityStats `json:"quality"`
-	}
-	if len(v.Stats) > 0 {
-		if err := json.Unmarshal(v.Stats, &stats); err != nil {
-			return err
-		}
-	}
-	if stats.Quality == nil {
-		writeJSON(w, http.StatusOK, map[string]any{
-			"version_id": v.ID, "available": false,
-			"reason": "This version was analyzed before code quality checks existed. Analyze the repository again to check it.",
-		})
-		return nil
-	}
-	q := stats.Quality
-	counts, err := s.Store.FindingCounts(r.Context(), p.OrgID, v.ID)
+	sum, err := report.QualitySummary(r.Context(), s.Store, p.OrgID, v, s.catalog())
 	if err != nil {
 		return err
 	}
-	rules := quality.Index(s.catalog())
-	cats := map[string]*categorySummary{}
-	for _, c := range quality.Categories {
-		cats[c] = &categorySummary{BySeverity: map[string]int{}}
-	}
-	measures := map[string]float64{}
-	byRule := map[string]int{}
-	for _, c := range counts {
-		cs := cats[c.Category]
-		if cs == nil {
-			continue
-		}
-		if c.Status != "open" {
-			cs.Reviewed += c.Count
-			continue
-		}
-		cs.Open += c.Count
-		cs.BySeverity[c.Severity] += c.Count
-		byRule[c.Rule] += c.Count
-		if c.IsNew {
-			cs.New += c.Count
-		}
-		switch c.Severity {
-		case "blocker":
-			measures["blocker_findings"] += float64(c.Count)
-		case "critical":
-			measures["critical_findings"] += float64(c.Count)
-		}
-	}
-	plural := map[string]string{"bug": "bugs", "vulnerability": "vulnerabilities", "hotspot": "hotspots", "smell": "smells"}
-	for c, cs := range cats {
-		measures[plural[c]] = float64(cs.Open)
-		measures["new_"+plural[c]] = float64(cs.New)
-	}
-	var dupPercent *float64
-	if q.ComparedLines > 0 && !q.DuplicationSkipped {
-		pct := math.Round(float64(q.DuplicatedLines)/float64(q.ComparedLines)*1000) / 10
-		dupPercent = &pct
-		measures["duplicated_lines_percent"] = pct
-	}
-	conds, isDefault, err := s.gateFor(r, p.OrgID, v.RepositoryID)
-	if err != nil {
-		return err
-	}
-	gate := quality.Evaluate(conds, measures, q.BaselineVersionID != nil)
-	gate.Default = isDefault
-
-	top := make([]ruleCount, 0, len(byRule))
-	for id, n := range byRule {
-		rc := ruleCount{Rule: id, Count: n}
-		if rule, ok := rules[id]; ok {
-			rc.Name, rc.Category, rc.Severity = rule.Name, rule.Category, rule.Severity
-		}
-		top = append(top, rc)
-	}
-	sortRuleCounts(top)
-
-	hot := cats["hotspot"]
-	var reviewedPct *float64
-	if total := hot.Open + hot.Reviewed; total > 0 {
-		pct := math.Round(float64(hot.Reviewed)/float64(total)*1000) / 10
-		reviewedPct = &pct
-	}
-	writeJSON(w, http.StatusOK, map[string]any{
-		"version_id":          v.ID,
-		"available":           true,
-		"baseline_version_id": q.BaselineVersionID,
-		"gate":                gate,
-		"categories":          cats,
-		"grades": map[string]string{
-			"reliability":     quality.SeverityGrade(cats["bug"].BySeverity),
-			"security":        quality.SeverityGrade(cats["vulnerability"].BySeverity),
-			"security_review": quality.ReviewGrade(hot.Reviewed, hot.Open+hot.Reviewed),
-		},
-		"hotspots_reviewed_percent": reviewedPct,
-		"metrics": map[string]any{
-			"functions": q.Functions, "complexity": q.Complexity, "max_complexity": q.MaxComplexity,
-			"duplication_compared_lines": q.ComparedLines, "duplicated_lines": q.DuplicatedLines,
-			"duplicated_blocks": q.DuplicatedBlocks, "duplicated_lines_percent": dupPercent,
-			"duplication_skipped": q.DuplicationSkipped,
-		},
-		"rules":        top,
-		"dependencies": q.Dependencies,
-	})
+	writeJSON(w, http.StatusOK, sum)
 	return nil
-}
-
-func sortRuleCounts(rc []ruleCount) {
-	for i := 1; i < len(rc); i++ {
-		for j := i; j > 0 && (rc[j].Count > rc[j-1].Count || (rc[j].Count == rc[j-1].Count && rc[j].Rule < rc[j-1].Rule)); j-- {
-			rc[j], rc[j-1] = rc[j-1], rc[j]
-		}
-	}
 }
 
 var findingStatuses = map[string]bool{"open": true, "reviewed": true, "accepted": true, "false_positive": true, "safe": true, "all": true}

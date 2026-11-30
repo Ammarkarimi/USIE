@@ -3,6 +3,7 @@ package ingestion
 import (
 	"bytes"
 	"context"
+	"encoding/base64"
 	"errors"
 	"fmt"
 	"net"
@@ -42,6 +43,11 @@ type GitMetadata struct {
 
 type GitOptions struct {
 	AllowPrivateHosts bool
+	// AuthHeader, when set, is sent as an HTTP header to the repository's
+	// host only (for example "Authorization: Basic ..."). It is passed to
+	// git through its environment, never on the command line, and is not
+	// part of any error message.
+	AuthHeader string
 	// Depth bounds the fetched history.
 	Depth int
 	// Resolver is replaceable for tests.
@@ -162,9 +168,31 @@ var gitHardening = []string{
 }
 
 func runGit(ctx context.Context, dir, home string, args ...string) ([]byte, error) {
+	return runGitEnv(ctx, dir, home, nil, args...)
+}
+
+// BasicAuthHeader is the header git hosts accept for token access
+// (GitHub: x-access-token, GitLab: oauth2, Bitbucket: x-token-auth).
+func BasicAuthHeader(user, token string) string {
+	return "Authorization: Basic " + base64.StdEncoding.EncodeToString([]byte(user+":"+token))
+}
+
+// authEnv scopes an extra HTTP header to one https origin.
+func authEnv(u *url.URL, header string) []string {
+	if header == "" {
+		return nil
+	}
+	return []string{
+		"GIT_CONFIG_COUNT=1",
+		"GIT_CONFIG_KEY_0=http." + u.Scheme + "://" + u.Host + "/.extraHeader",
+		"GIT_CONFIG_VALUE_0=" + header,
+	}
+}
+
+func runGitEnv(ctx context.Context, dir, home string, extra []string, args ...string) ([]byte, error) {
 	cmd := exec.CommandContext(ctx, "git", append(append([]string{}, gitHardening...), args...)...)
 	cmd.Dir = dir
-	cmd.Env = gitEnv(home)
+	cmd.Env = append(gitEnv(home), extra...)
 	var stdout, stderr bytes.Buffer
 	cmd.Stdout = &stdout
 	cmd.Stderr = &stderr
@@ -207,11 +235,12 @@ func Clone(ctx context.Context, rawURL, ref, dest string, opt GitOptions) (*GitM
 		args = append(args, "--branch", ref)
 	}
 	args = append(args, "--", u.String(), dest)
-	if _, err := runGit(ctx, filepath.Dir(dest), home, args...); err != nil {
+	auth := authEnv(u, opt.AuthHeader)
+	if _, err := runGitEnv(ctx, filepath.Dir(dest), home, auth, args...); err != nil {
 		return nil, err
 	}
 	if isSHA {
-		if _, err := runGit(ctx, dest, home, "fetch", "--quiet", "--depth", fmt.Sprint(depth), "origin", ref); err != nil {
+		if _, err := runGitEnv(ctx, dest, home, auth, "fetch", "--quiet", "--depth", fmt.Sprint(depth), "origin", ref); err != nil {
 			return nil, err
 		}
 		if _, err := runGit(ctx, dest, home, "checkout", "--quiet", "--detach", ref); err != nil {
@@ -223,7 +252,7 @@ func Clone(ctx context.Context, rawURL, ref, dest string, opt GitOptions) (*GitM
 		return nil, err
 	}
 	// Remote branch list; failure here is not fatal to the import.
-	if out, err := runGit(ctx, dest, home, "ls-remote", "--heads", "origin"); err == nil {
+	if out, err := runGitEnv(ctx, dest, home, auth, "ls-remote", "--heads", "origin"); err == nil {
 		for _, line := range strings.Split(string(out), "\n") {
 			fields := strings.Fields(line)
 			if len(fields) == 2 && strings.HasPrefix(fields[1], "refs/heads/") && len(meta.Branches) < 2000 {

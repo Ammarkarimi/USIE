@@ -47,9 +47,14 @@ func main() {
 	}
 
 	st := store.New(pool)
+	secrets, gh, err := runtime.Integrations(cfg, log)
+	if err != nil {
+		log.Error("integration configuration is invalid", "error", err.Error())
+		os.Exit(2)
+	}
 	server := &api.Server{
 		Cfg: cfg, Store: st, Queue: orchestrator.NewQueue(pool), Graph: graph.NewPostgres(pool), Blobs: blobs,
-		Log: log, Version: runtime.Version, WebDir: os.Getenv("USIE_WEB_DIR"),
+		Log: log, Version: runtime.Version, WebDir: os.Getenv("USIE_WEB_DIR"), GitHub: gh, Secrets: secrets,
 	}
 	if cfg.AIProvider != "none" {
 		var provider ai.Provider

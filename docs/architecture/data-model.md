@@ -48,6 +48,11 @@ this. PostgreSQL row-level security is a planned second layer.
 | Finding | `findings` | implemented (migration 0005): rule, category, severity, location, message, fingerprint, new since the baseline, in test code |
 | — finding reviews | `finding_reviews` | implemented: one decision per repository and fingerprint (accepted, false_positive, safe), with comment, reviewer and time |
 | — quality gate | `repositories.quality_gate` | implemented: JSON conditions; NULL means the default gate |
+| GitHub installation | `github_installations` | implemented (migration 0008): one organization per installation; account, suspension |
+| — repository automation | `repositories` columns | GitHub link, encrypted `credential`, `analysis_schedule`, `analyze_on_push`, `pull_request_checks` |
+| — analysis trigger | `repository_versions.trigger`, `baseline_version_id` | manual, push, schedule or pull request; pull requests compare with the latest analysis of the base branch |
+| — webhook deliveries | `github_deliveries` | processed delivery ids, kept 7 days |
+| — pull request reports | `pull_request_reports` | check run and comment posted for a pull request analysis |
 | BuildArtifact | — | not stored: sandbox work trees are deleted after each run |
 
 ## Graph tables

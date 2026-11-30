@@ -28,6 +28,9 @@ API tokens), and the integrity of the hosts running USIE.
 | Email header injection | Recipients, subjects and the sender are rejected if they contain line breaks; subjects are Q-encoded; credentials are sent only over STARTTLS. | `internal/platform/mail` |
 | Secrets in analyzed repositories exposed by USIE | Credential findings never store or return the value: messages show at most its first four characters and fingerprints hash the line with the value replaced. Secret and password patterns are RE2 expressions (linear time) over lines truncated to 4 KB, at most 100 findings per file. Rule matching runs on data only and never executes repository code. Reviewing findings and changing a quality gate are role-checked (member, admin) and audited. | `services/code-quality`, ADR 0013 |
 | Dependency names disclosed to a third party | The vulnerability check sends package names, ecosystems and versions (never source code) to the OSV API or the mirror in `USIE_OSV_URL`; private package names are included, so operators can set `USIE_VULN_SOURCE=off`. Responses are size-limited and parsed as data; the shared cache holds only public advisory data keyed by package, with no organization or repository. | `services/vulnerability`, code-quality spec |
+| A GitHub installation linked to the wrong organization | The setup redirect carries an `installation_id` anyone can edit. USIE links an installation only after exchanging the OAuth code from the same redirect for a user token and confirming that this GitHub user can access the installation (`GET /user/installations`). The `state` is an HMAC-signed, 30-minute token bound to the organization and the person who started the setup. An installation belongs to one organization. Linking, unlinking and settings changes are audited. | `handlers_github.go`, ADR 0014 |
+| Forged webhooks | Every webhook must carry `X-Hub-Signature-256` over the raw body with the webhook secret, compared in constant time; bodies are limited to 10 MB; deliveries are processed once (`github_deliveries`). Webhooks only start analyses of repositories already linked through that installation, and never run code. | `handlers_github.go` |
+| Repository tokens | GitHub access uses installation tokens of at most one hour, minted with the app's key and cached in memory. Access tokens for other hosts are stored encrypted (AES-256-GCM with `USIE_SECRET_KEY`, bound to the repository id), never returned, and rejected if they contain spaces or control characters (they become an HTTP header). Tokens reach git through its environment, scoped to the repository's origin, never on the command line or in error messages. | `secretbox`, `git.go` |
 | Information leakage in errors | Internal errors return a generic message and request id; details only in logs. | `writeError` |
 
 ## Known gaps (not implemented)
@@ -38,7 +41,6 @@ API tokens), and the integrity of the hosts running USIE.
   parsing never executes code.)
 - DNS rebinding between the host check and git's own resolution; restrict
   worker egress at the network layer for a hard guarantee.
-- Private repository credentials (the API accepts public HTTPS URLs only).
 - PostgreSQL row-level security as a second isolation layer.
 - Encryption of blobs at rest beyond what the storage provides.
 - SSO, MFA, account lockout (logins and password attempts are rate-limited

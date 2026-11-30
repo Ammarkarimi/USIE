@@ -1,7 +1,7 @@
 import { type FormEvent, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Button, Card, EmptyState, ErrorBanner, Field, Input, Loading, Select, StatusBadge, Table, formatRelative } from "@usie/design-system";
-import type { SourceKind } from "@usie/sdk";
+import type { GitHubRepository, SourceKind } from "@usie/sdk";
 import { api } from "../api";
 import { useCan } from "../auth";
 import { useAsync, useInterval } from "../hooks";
@@ -75,6 +75,19 @@ function AddRepository({ localEnabled, maxUpload, onDone }: { localEnabled: bool
   const [file, setFile] = useState<File | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<unknown>(null);
+  const [privateRepo, setPrivateRepo] = useState(false);
+  const [username, setUsername] = useState("");
+  const [token, setToken] = useState("");
+  const github = useAsync(() => api.githubStatus(), []);
+  const installations = github.data?.installations.filter((i) => !i.suspended_at) ?? [];
+  const githubReady = !!github.data?.configured && installations.length > 0;
+  const [installation, setInstallation] = useState<number | null>(null);
+  const activeInstallation = installation ?? installations[0]?.id ?? null;
+  const ghRepos = useAsync(
+    () => (kind === "github" && activeInstallation ? api.githubRepositories(activeInstallation) : Promise.resolve([] as GitHubRepository[])),
+    [kind, activeInstallation],
+  );
+  const [fullName, setFullName] = useState("");
 
   async function submit(e: FormEvent) {
     e.preventDefault();
@@ -82,11 +95,14 @@ function AddRepository({ localEnabled, maxUpload, onDone }: { localEnabled: bool
     setError(null);
     try {
       if (kind === "upload" && file && maxUpload && file.size > maxUpload) throw new Error(`The archive exceeds the upload limit of ${Math.round(maxUpload / 1048576)} MB.`);
-      const repo = await api.createRepository({
-        name, source_kind: kind,
-        source_location: kind === "upload" ? undefined : location.trim(),
-        default_ref: kind === "git" && ref.trim() ? ref.trim() : undefined,
-      });
+      const repo = kind === "github"
+        ? await api.createRepository({ name: name.trim() || undefined, source_kind: "github", github: { installation_id: activeInstallation!, full_name: fullName } })
+        : await api.createRepository({
+          name, source_kind: kind,
+          source_location: kind === "upload" ? undefined : location.trim(),
+          default_ref: kind === "git" && ref.trim() ? ref.trim() : undefined,
+          credential: kind === "git" && privateRepo ? { username: username.trim() || undefined, token } : undefined,
+        });
       if (kind === "upload") {
         if (file) await api.uploadArchive(repo.id, file);
       } else {
@@ -106,26 +122,66 @@ function AddRepository({ localEnabled, maxUpload, onDone }: { localEnabled: bool
       <form onSubmit={submit} className="grid max-w-2xl gap-4">
         <ErrorBanner error={error} />
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Name">
-            <Input required maxLength={200} value={name} onChange={(e) => setName(e.target.value)} placeholder="my-service" />
+          <Field label="Name" hint={kind === "github" ? "Optional; defaults to the GitHub name." : undefined}>
+            <Input required={kind !== "github"} maxLength={200} value={name} onChange={(e) => setName(e.target.value)} placeholder="my-service" />
           </Field>
           <Field label="Source">
             <Select value={kind} onChange={(e) => setKind(e.target.value as SourceKind)} className="w-full">
+              {githubReady && <option value="github">GitHub (private or public, through the GitHub App)</option>}
               <option value="git">Git repository (HTTPS)</option>
               <option value="upload">ZIP archive upload</option>
               {localEnabled && isAdmin && <option value="local">Local directory on the server</option>}
             </Select>
           </Field>
         </div>
-        {kind === "git" && (
-          <div className="grid gap-4 sm:grid-cols-[1fr_12rem]">
-            <Field label="Clone URL" hint="Public HTTPS URL without embedded credentials. Submodules, hooks and LFS content are not fetched.">
-              <Input required type="url" value={location} onChange={(e) => setLocation(e.target.value)} placeholder="https://github.com/org/repo.git" />
-            </Field>
-            <Field label="Branch, tag or commit" hint="Optional; defaults to the remote's default branch.">
-              <Input value={ref} onChange={(e) => setRef(e.target.value)} placeholder="main" />
+        {kind === "github" && (
+          <div className="grid gap-4 sm:grid-cols-[14rem_1fr]">
+            {installations.length > 1 ? (
+              <Field label="GitHub account">
+                <Select value={activeInstallation ?? ""} onChange={(e) => { setInstallation(Number(e.target.value)); setFullName(""); }} className="w-full">
+                  {installations.map((i) => <option key={i.id} value={i.id}>{i.account_login}</option>)}
+                </Select>
+              </Field>
+            ) : <Field label="GitHub account"><p className="h-9 py-2 text-sm">{installations[0]?.account_login}</p></Field>}
+            <Field label="Repository" hint="Repositories the GitHub App can access. Pushes to the default branch and pull requests are analyzed automatically.">
+              {ghRepos.error ? <ErrorBanner error={ghRepos.error} onRetry={ghRepos.reload} /> : (
+                <Select required value={fullName} onChange={(e) => setFullName(e.target.value)} className="w-full" aria-label="GitHub repository">
+                  <option value="">{ghRepos.data ? `Choose one of ${ghRepos.data.length}` : "Loading…"}</option>
+                  {(ghRepos.data ?? []).map((r) => (
+                    <option key={r.id} value={r.full_name} disabled={!!r.usie_repository_id}>
+                      {r.full_name}{r.private ? " (private)" : ""}{r.usie_repository_id ? " — already added" : ""}
+                    </option>
+                  ))}
+                </Select>
+              )}
             </Field>
           </div>
+        )}
+        {kind === "git" && (
+          <>
+            <div className="grid gap-4 sm:grid-cols-[1fr_12rem]">
+              <Field label="Clone URL" hint="HTTPS URL without embedded credentials. Submodules, hooks and LFS content are not fetched.">
+                <Input required type="url" value={location} onChange={(e) => setLocation(e.target.value)} placeholder="https://gitlab.com/org/repo.git" />
+              </Field>
+              <Field label="Branch, tag or commit" hint="Optional; defaults to the remote's default branch.">
+                <Input value={ref} onChange={(e) => setRef(e.target.value)} placeholder="main" />
+              </Field>
+            </div>
+            <label className="flex items-center gap-2 text-sm">
+              <input type="checkbox" checked={privateRepo} onChange={(e) => setPrivateRepo(e.target.checked)} />
+              Private repository (access token)
+            </label>
+            {privateRepo && (
+              <div className="grid gap-4 sm:grid-cols-[12rem_1fr]">
+                <Field label="Username" hint="GitHub: any; GitLab: oauth2; Bitbucket: x-token-auth.">
+                  <Input value={username} onChange={(e) => setUsername(e.target.value)} placeholder="x-access-token" autoComplete="off" />
+                </Field>
+                <Field label="Access token" hint="A read-only token is enough. Stored encrypted and never shown again; sent only to this repository's host.">
+                  <Input required type="password" value={token} onChange={(e) => setToken(e.target.value)} autoComplete="new-password" />
+                </Field>
+              </div>
+            )}
+          </>
         )}
         {kind === "local" && (
           <Field label="Absolute path" hint="Must lie under one of the server's configured allowed roots.">

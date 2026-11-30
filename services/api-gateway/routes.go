@@ -89,6 +89,16 @@ func routes() []route {
 		{Method: "GET", Path: v + "/verifications/{id}", MinRole: "viewer", Handler: (*Server).getVerification},
 
 		{Method: "GET", Path: v + "/workers", MinRole: "viewer", Handler: (*Server).listWorkers},
+
+		{Method: "GET", Path: v + "/integrations/github", MinRole: "viewer", Handler: (*Server).githubStatus},
+		{Method: "POST", Path: v + "/integrations/github/connect", MinRole: "admin", Handler: (*Server).githubConnect},
+		{Method: "POST", Path: v + "/integrations/github/link", MinRole: "admin", Handler: (*Server).githubLink},
+		{Method: "DELETE", Path: v + "/integrations/github/installations/{installation_id}", MinRole: "admin", Handler: (*Server).githubUnlink},
+		{Method: "GET", Path: v + "/integrations/github/installations/{installation_id}/repositories", MinRole: "member", Handler: (*Server).githubRepositories},
+		{Method: "POST", Path: v + "/integrations/github/webhook", Handler: (*Server).githubWebhook, Raw: true},
+		{Method: "PATCH", Path: v + "/repositories/{id}/settings", MinRole: "admin", Handler: (*Server).updateRepositorySettings},
+		{Method: "PUT", Path: v + "/repositories/{id}/credential", MinRole: "admin", Handler: (*Server).setCredential},
+		{Method: "DELETE", Path: v + "/repositories/{id}/credential", MinRole: "admin", Handler: (*Server).deleteCredential},
 		{Method: "GET", Path: v + "/audit-events", MinRole: "admin", Handler: (*Server).listAudit},
 	}
 }

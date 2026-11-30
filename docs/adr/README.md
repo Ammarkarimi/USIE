@@ -15,3 +15,4 @@
 | [0011](0011-changes-and-verification.md) | AI-proposed changes as validated diffs; verification in a bubblewrap sandbox | accepted |
 | [0012](0012-team-management.md) | Team management with hashed one-time links; email optional | accepted |
 | [0013](0013-code-quality.md) | Rule-based code quality checks in the engine, reviews by fingerprint | accepted |
+| [0014](0014-github-integration.md) | GitHub App for private repositories, push analysis and pull request checks | accepted |

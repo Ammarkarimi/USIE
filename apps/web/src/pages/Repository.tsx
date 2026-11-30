@@ -12,7 +12,7 @@ import { useAsync } from "../hooks";
 import { PageHeader } from "../App";
 import { RepoLinks, VersionPicker, VersionStatusLine, sourceLabel, useDocumentTitle, useRepoVersion } from "../components/shared";
 
-type Tab = "analysis" | "versions" | "dependencies" | "history" | "changes";
+type Tab = "analysis" | "versions" | "dependencies" | "history" | "changes" | "settings";
 
 export function RepositoryPage() {
   const { repoId = "" } = useParams();
@@ -46,11 +46,13 @@ export function RepositoryPage() {
             { value: "dependencies", label: "Dependencies" },
             { value: "history", label: "History" },
             { value: "changes", label: "Changes" },
+            { value: "settings", label: "Settings" },
           ]}
         />
+        {tab === "settings" && <RepositorySettingsTab repo={repo.data} onChanged={repo.reload} />}
         {tab === "versions" && <Versions versions={versions.data} repoId={repoId} />}
         {tab === "history" && <History repo={repo.data} />}
-        {!version && tab !== "versions" && tab !== "history" && (
+        {!version && tab !== "versions" && tab !== "history" && tab !== "settings" && (
           <Card>
             <EmptyState title="No analyzed version yet">
               {latest ? <>The latest version is <StatusBadge status={latest.status} />{latest.error && <span className="mt-2 block text-danger">{latest.error}</span>}</> : "Start an analysis to see results."}
@@ -100,7 +102,7 @@ function RepoActions({ repo, onQueued }: { repo: Repository; onQueued: () => voi
   return (
     <div className="flex flex-wrap items-center gap-2">
       {error ? <span className="max-w-xs text-xs text-danger" role="alert">{(error as Error).message}</span> : null}
-      {canAnalyze && repo.source_kind === "git" && (
+      {canAnalyze && (repo.source_kind === "git" || repo.source_kind === "github") && (
         <Input aria-label="Branch, tag or commit to analyze" placeholder={repo.default_ref || "default branch"} value={ref} onChange={(e) => setRef(e.target.value)} className="h-9 w-40" />
       )}
       {canAnalyze && repo.source_kind !== "upload" && (
@@ -272,7 +274,7 @@ function Versions({ versions, repoId }: { versions: Version[]; repoId: string })
     <Card padded={false}>
       <Table>
         <thead>
-          <tr><th>Version</th><th>Status</th><th>Commit</th><th>Files</th><th>Created</th><th /></tr>
+          <tr><th>Version</th><th>Status</th><th>Started by</th><th>Commit</th><th>Files</th><th>Created</th><th /></tr>
         </thead>
         <tbody>
           {versions.map((v) => (
@@ -282,6 +284,7 @@ function Versions({ versions, repoId }: { versions: Version[]; repoId: string })
                 <StatusBadge status={v.status} />
                 {v.error && <div className="mt-1 max-w-md text-xs text-danger">{v.error}</div>}
               </td>
+              <td className="text-xs"><TriggerLabel v={v} /></td>
               <td className="font-mono text-xs">{shortSha(v.commit_sha) || "—"}{v.branch && <span className="text-muted"> ({v.branch})</span>}</td>
               <td className="tabular-nums">{v.stats.files?.toLocaleString() ?? "—"}</td>
               <td className="text-xs text-muted">{formatRelative(v.created_at)}</td>
@@ -363,7 +366,7 @@ function History({ repo }: { repo: Repository }) {
     const [commits, branches] = await Promise.all([api.listCommits(repo.id, 200), api.listBranches(repo.id)]);
     return { commits, branches };
   }, [repo.id]);
-  if (repo.source_kind !== "git") return <Card><EmptyState title="No history">Commit history is recorded for git repositories only.</EmptyState></Card>;
+  if (repo.source_kind !== "git" && repo.source_kind !== "github") return <Card><EmptyState title="No history">Commit history is recorded for git repositories only.</EmptyState></Card>;
   if (data.error) return <ErrorBanner error={data.error} onRetry={data.reload} />;
   if (!data.data) return <Loading />;
   return (
@@ -464,6 +467,113 @@ function Changes({ v, versions, repoId }: { v: Version; versions: Version[]; rep
             ))}
           </div>
         </>
+      )}
+    </div>
+  );
+}
+
+function TriggerLabel({ v }: { v: Version }) {
+  const t = v.trigger;
+  if (!t || t.kind === "manual") return <span className="text-muted">manual</span>;
+  if (t.kind === "schedule") return <span>schedule</span>;
+  if (t.kind === "push") return <span>push to <span className="font-mono">{t.branch}</span></span>;
+  const pr = t.pull_request;
+  return pr ? (
+    <a className="text-accent hover:underline" href={pr.url} target="_blank" rel="noreferrer" title={pr.title}>
+      pull request #{pr.number}
+    </a>
+  ) : <span>pull request</span>;
+}
+
+/** Automation and access settings of a repository. */
+function RepositorySettingsTab({ repo, onChanged }: { repo: Repository; onChanged: () => void }) {
+  const isAdmin = useCan("admin");
+  const [form, setForm] = useState({
+    analysis_schedule: repo.analysis_schedule ?? "none",
+    analyze_on_push: repo.analyze_on_push ?? true,
+    pull_request_checks: repo.pull_request_checks ?? true,
+  });
+  const [token, setToken] = useState({ username: "", token: "" });
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<unknown>(null);
+  const [saved, setSaved] = useState("");
+  const run = async (fn: () => Promise<unknown>, message: string) => {
+    setBusy(true);
+    setError(null);
+    setSaved("");
+    try {
+      await fn();
+      setSaved(message);
+      onChanged();
+    } catch (err) {
+      setError(err);
+    } finally {
+      setBusy(false);
+    }
+  };
+  const github = repo.source_kind === "github";
+  return (
+    <div className="grid gap-6 xl:grid-cols-2">
+      <Card title="Automatic analysis">
+        <div className="space-y-4 text-sm">
+          <ErrorBanner error={error} />
+          {saved && <p role="status" className="text-ok">{saved}</p>}
+          <label className="block space-y-1">
+            <span className="font-medium">Scheduled analysis</span>
+            <select aria-label="Scheduled analysis" disabled={!isAdmin} value={form.analysis_schedule}
+              onChange={(e) => setForm({ ...form, analysis_schedule: e.target.value as "none" | "daily" | "weekly" })}
+              className="block h-9 rounded-md border border-border bg-surface px-2">
+              <option value="none">Off</option>
+              <option value="daily">Daily</option>
+              <option value="weekly">Weekly</option>
+            </select>
+            <span className="block text-xs text-muted">Analyzes the default branch again. Useful for new dependency advisories even when the code does not change.</span>
+          </label>
+          {github ? (
+            <>
+              <label className="flex items-start gap-2">
+                <input type="checkbox" disabled={!isAdmin} checked={form.analyze_on_push} onChange={(e) => setForm({ ...form, analyze_on_push: e.target.checked })} />
+                <span>Analyze every push to <span className="font-mono">{repo.default_ref || "the default branch"}</span></span>
+              </label>
+              <label className="flex items-start gap-2">
+                <input type="checkbox" disabled={!isAdmin} checked={form.pull_request_checks} onChange={(e) => setForm({ ...form, pull_request_checks: e.target.checked })} />
+                <span>Check pull requests: a GitHub check that passes or fails by the quality gate, annotations on new findings, and one comment with the change impact</span>
+              </label>
+              {repo.github?.installation_id == null && (
+                <p className="text-warn">The GitHub App installation of this repository was disconnected. Connect it again in Settings → Integrations.</p>
+              )}
+            </>
+          ) : (
+            <p className="text-xs text-muted">Analysis on push and pull request checks need a repository added through the GitHub App.</p>
+          )}
+          {isAdmin && <Button variant="primary" busy={busy} onClick={() => void run(() => api.updateRepositorySettings(repo.id, form), "Saved.")}>Save</Button>}
+        </div>
+      </Card>
+      {repo.source_kind === "git" && (
+        <Card title="Access token">
+          <div className="space-y-3 text-sm">
+            <p className="text-muted">
+              {repo.has_credential ? "An access token is stored for this repository. It is encrypted and never shown." : "No access token: the repository is cloned without credentials."}
+            </p>
+            {isAdmin && (
+              <>
+                <div className="grid gap-3 sm:grid-cols-[10rem_1fr]">
+                  <input aria-label="Token username" placeholder="x-access-token" value={token.username} onChange={(e) => setToken({ ...token, username: e.target.value })}
+                    className="h-9 rounded-md border border-border bg-surface px-3" autoComplete="off" />
+                  <input aria-label="Access token" type="password" placeholder={repo.has_credential ? "Replace the token" : "Access token"} value={token.token}
+                    onChange={(e) => setToken({ ...token, token: e.target.value })} className="h-9 rounded-md border border-border bg-surface px-3" autoComplete="new-password" />
+                </div>
+                <div className="flex gap-2">
+                  <Button size="sm" disabled={!token.token} busy={busy}
+                    onClick={() => void run(() => api.setCredential(repo.id, { username: token.username.trim() || undefined, token: token.token }).then(() => setToken({ username: "", token: "" })), "Token stored.")}>
+                    {repo.has_credential ? "Replace token" : "Store token"}
+                  </Button>
+                  {repo.has_credential && <Button size="sm" variant="ghost" busy={busy} onClick={() => void run(() => api.deleteCredential(repo.id), "Token removed.")}>Remove token</Button>}
+                </div>
+              </>
+            )}
+          </div>
+        </Card>
       )}
     </div>
   );

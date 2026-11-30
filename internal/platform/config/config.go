@@ -41,6 +41,18 @@ type Config struct {
 
 	WorkerConcurrency int
 	JobLease          time.Duration
+	// SecretKey (USIE_SECRET_KEY, 32 bytes in base64) encrypts stored
+	// repository access tokens and signs GitHub setup links.
+	SecretKey string
+	// GitHub App (all USIE_GITHUB_* values together, or none).
+	GitHubAppID         int64
+	GitHubAppSlug       string
+	GitHubPrivateKey    string
+	GitHubWebhookSecret string
+	GitHubClientID      string
+	GitHubClientSecret  string
+	GitHubAPIURL        string
+	GitHubWebURL        string
 	// VulnSource is "osv" (check dependency versions against api.osv.dev)
 	// or "off". OSVURL points at OSV or a compatible mirror.
 	VulnSource    string
@@ -193,6 +205,20 @@ func Load() (Config, error) {
 	c.SMTPUsername = os.Getenv("USIE_SMTP_USERNAME")
 	c.SMTPPassword = os.Getenv("USIE_SMTP_PASSWORD")
 	c.SMTPFrom = os.Getenv("USIE_SMTP_FROM")
+	c.SecretKey = os.Getenv("USIE_SECRET_KEY")
+	if v := os.Getenv("USIE_GITHUB_APP_ID"); v != "" {
+		c.GitHubAppID = integer("USIE_GITHUB_APP_ID", 0)
+	}
+	c.GitHubAppSlug = os.Getenv("USIE_GITHUB_APP_SLUG")
+	c.GitHubPrivateKey = os.Getenv("USIE_GITHUB_APP_PRIVATE_KEY")
+	c.GitHubWebhookSecret = os.Getenv("USIE_GITHUB_WEBHOOK_SECRET")
+	c.GitHubClientID = os.Getenv("USIE_GITHUB_CLIENT_ID")
+	c.GitHubClientSecret = os.Getenv("USIE_GITHUB_CLIENT_SECRET")
+	c.GitHubAPIURL = env("USIE_GITHUB_API_URL", "https://api.github.com")
+	c.GitHubWebURL = env("USIE_GITHUB_WEB_URL", "https://github.com")
+	if set, all := c.githubSettings(); set > 0 && set < all {
+		fail("USIE_GITHUB_*", fmt.Errorf("set all of USIE_GITHUB_APP_ID, USIE_GITHUB_APP_SLUG, USIE_GITHUB_APP_PRIVATE_KEY, USIE_GITHUB_WEBHOOK_SECRET, USIE_GITHUB_CLIENT_ID and USIE_GITHUB_CLIENT_SECRET, or none of them"))
+	}
 	c.VulnSource = env("USIE_VULN_SOURCE", "osv")
 	if c.VulnSource != "osv" && c.VulnSource != "off" {
 		fail("USIE_VULN_SOURCE", fmt.Errorf("must be osv or off"))
@@ -276,4 +302,20 @@ func env(name, def string) string {
 		return v
 	}
 	return def
+}
+
+func (c Config) githubSettings() (set, all int) {
+	values := []bool{c.GitHubAppID > 0, c.GitHubAppSlug != "", c.GitHubPrivateKey != "", c.GitHubWebhookSecret != "", c.GitHubClientID != "", c.GitHubClientSecret != ""}
+	for _, v := range values {
+		if v {
+			set++
+		}
+	}
+	return set, len(values)
+}
+
+// GitHubConfigured reports whether the GitHub App settings are complete.
+func (c Config) GitHubConfigured() bool {
+	set, all := c.githubSettings()
+	return set == all
 }

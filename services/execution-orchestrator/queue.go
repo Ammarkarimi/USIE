@@ -180,6 +180,12 @@ func (q *Queue) Finish(ctx context.Context, job *Job, workerID, outcome, errMsg 
 					job.SubjectID, status, errMsg)
 			}
 		}
+		// A pull request analysis is reported back to GitHub whether it
+		// succeeded or failed, in a job of its own.
+		if err == nil && job.Kind == "analyze_version" && outcome != "cancelled" {
+			_, err = tx.Exec(ctx, `INSERT INTO analysis_jobs (organization_id, repository_id, version_id, kind)
+				SELECT organization_id, repository_id, version_id, 'report_pull_request' FROM pull_request_reports WHERE version_id = $1`, job.VersionID)
+		}
 		return err
 	})
 }

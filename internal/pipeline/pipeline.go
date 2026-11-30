@@ -28,8 +28,10 @@ import (
 
 	"github.com/ammarkarimi/usie/internal/platform/blob"
 	"github.com/ammarkarimi/usie/internal/platform/config"
+	"github.com/ammarkarimi/usie/internal/platform/secretbox"
 	quality "github.com/ammarkarimi/usie/services/code-quality"
 	orchestrator "github.com/ammarkarimi/usie/services/execution-orchestrator"
+	githubapp "github.com/ammarkarimi/usie/services/github"
 	ingestion "github.com/ammarkarimi/usie/services/repository-ingestion"
 	analysis "github.com/ammarkarimi/usie/services/semantic-analysis"
 	"github.com/ammarkarimi/usie/services/vulnerability"
@@ -43,8 +45,12 @@ type Pipeline struct {
 	// Vulns checks dependency versions against a vulnerability database;
 	// nil disables the check.
 	Vulns *vulnerability.Checker
-	Cfg   config.Config
-	Log   *slog.Logger
+	// GitHub clones repositories added through the GitHub App; Secrets
+	// decrypts stored access tokens. Either may be nil when not configured.
+	GitHub  *githubapp.Client
+	Secrets *secretbox.Box
+	Cfg     config.Config
+	Log     *slog.Logger
 }
 
 // SourceKey is the blob key of a source file's content.
@@ -139,12 +145,15 @@ func (p *Pipeline) Handle(ctx context.Context, job *orchestrator.Job, report fun
 		repoName, sourceKind, location, defaultRef string
 		requestedRef, uploadKey                    string
 		sequence                                   int
+		installationID                             *int64
+		credential, baselineID                     *string
 	)
 	err := p.Pool.QueryRow(ctx, `
-		SELECT r.name, r.source_kind, r.source_location, r.default_ref, v.requested_ref, v.upload_key, v.sequence
+		SELECT r.name, r.source_kind, r.source_location, r.default_ref, v.requested_ref, v.upload_key, v.sequence,
+		       r.github_installation_id, r.credential, v.baseline_version_id::text
 		  FROM repository_versions v JOIN repositories r ON r.id = v.repository_id
 		 WHERE v.organization_id = $1 AND v.id = $2`, job.OrgID, job.VersionID).
-		Scan(&repoName, &sourceKind, &location, &defaultRef, &requestedRef, &uploadKey, &sequence)
+		Scan(&repoName, &sourceKind, &location, &defaultRef, &requestedRef, &uploadKey, &sequence, &installationID, &credential, &baselineID)
 	if err != nil {
 		return orchestrator.Permanent(fmt.Errorf("load version: %w", err))
 	}
@@ -172,14 +181,18 @@ func (p *Pipeline) Handle(ctx context.Context, job *orchestrator.Job, report fun
 	var git *ingestion.GitMetadata
 	commitSHA, branch := "", ""
 	switch sourceKind {
-	case "git":
+	case "git", "github":
 		ref := requestedRef
 		if ref == "" {
 			ref = defaultRef
 		}
 		root = filepath.Join(work, "src")
+		cloneURL, auth, err := p.gitAccess(ctx, job, sourceKind, location, installationID, credential)
+		if err != nil {
+			return err
+		}
 		gitCtx, cancel := context.WithTimeout(ctx, p.Cfg.GitTimeout)
-		git, err = ingestion.Clone(gitCtx, location, ref, root, ingestion.GitOptions{AllowPrivateHosts: p.Cfg.GitAllowPrivateHosts})
+		git, err = ingestion.Clone(gitCtx, cloneURL, ref, root, ingestion.GitOptions{AllowPrivateHosts: p.Cfg.GitAllowPrivateHosts, AuthHeader: auth})
 		cancel()
 		if err != nil {
 			if errors.Is(err, ingestion.ErrInvalidGitURL) || strings.Contains(err.Error(), "invalid ref") {
@@ -346,7 +359,13 @@ func (p *Pipeline) Handle(ctx context.Context, job *orchestrator.Job, report fun
 	for _, f := range files {
 		f.textMatches = append(f.textMatches, deps.matches[f.Path]...)
 	}
-	findings, err := p.qualityFindings(ctx, job, parentID, files, duplication.Result(), &stats)
+	// Pull request analyses compare with the base branch, not with the
+	// previous analysis of the repository.
+	baselineFor := parentID
+	if baselineID != nil {
+		baselineFor = baselineID
+	}
+	findings, err := p.qualityFindings(ctx, job, baselineFor, files, duplication.Result(), &stats)
 	if err != nil {
 		return err
 	}

@@ -13,6 +13,7 @@ import { Settings } from "./pages/Settings";
 import { AskPage } from "./pages/Ask";
 import { ImpactPage } from "./pages/Impact";
 import { QualityPage } from "./pages/Quality";
+import { GitHubSetup } from "./pages/Integrations";
 import { ChangesPage } from "./pages/Changes";
 import { AcceptInvite, ForgotPassword, ResetPassword } from "./pages/PublicAuth";
 import { api } from "./api";
@@ -106,6 +107,7 @@ export function App() {
             <Route path="/jobs" element={<Jobs />} />
             <Route path="/workers" element={<Workers />} />
             <Route path="/settings" element={<Settings />} />
+            <Route path="/integrations/github/setup" element={<GitHubSetup />} />
             <Route path="/accept-invite" element={<AcceptInvite />} />
             <Route path="/reset-password" element={<ResetPassword />} />
             <Route path="/login" element={<Navigate to="/" replace />} />

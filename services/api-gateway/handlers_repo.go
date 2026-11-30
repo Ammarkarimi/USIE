@@ -71,9 +71,19 @@ func (s *Server) createRepository(w http.ResponseWriter, r *http.Request, p *sto
 		SourceKind     string `json:"source_kind"`
 		SourceLocation string `json:"source_location"`
 		DefaultRef     string `json:"default_ref"`
+		// GitHub selects a repository of a linked GitHub App installation.
+		GitHub *struct {
+			InstallationID int64  `json:"installation_id"`
+			FullName       string `json:"full_name"`
+		} `json:"github"`
+		// Credential is an access token for a private git URL.
+		Credential *credentialInput `json:"credential"`
 	}
 	if err := decode(r, &in); err != nil {
 		return err
+	}
+	if in.SourceKind == "github" && in.Name == "" && in.GitHub != nil {
+		in.Name = in.GitHub.FullName
 	}
 	if !validName(in.Name, 200) {
 		return errBadRequest("name is required (max 200 characters)")
@@ -81,10 +91,23 @@ func (s *Server) createRepository(w http.ResponseWriter, r *http.Request, p *sto
 	if in.DefaultRef != "" && !ingestion.ValidRef(in.DefaultRef) {
 		return errBadRequest("default_ref is not a valid branch, tag or commit name")
 	}
+	if in.Credential != nil && in.SourceKind != "git" {
+		return errBadRequest("credential applies to git URL repositories only")
+	}
 	switch in.SourceKind {
+	case "github":
+		if in.GitHub == nil {
+			return errBadRequest("github.installation_id and github.full_name are required")
+		}
 	case "git":
 		if _, err := ingestion.ValidateGitURL(in.SourceLocation); err != nil {
 			return errBadRequest("%s", err)
+		}
+		if in.Credential != nil {
+			// Validate before creating anything.
+			if _, err := s.sealCredential("validation", *in.Credential); err != nil {
+				return err
+			}
 		}
 	case "local":
 		// Pointing the service at server directories is an administrative act.
@@ -99,7 +122,7 @@ func (s *Server) createRepository(w http.ResponseWriter, r *http.Request, p *sto
 	case "upload":
 		in.SourceLocation, in.DefaultRef = "", ""
 	default:
-		return errBadRequest("source_kind must be git, local or upload")
+		return errBadRequest("source_kind must be git, github, local or upload")
 	}
 	if in.WorkspaceID == "" {
 		ws, err := s.Store.ListWorkspaces(r.Context(), p.OrgID)
@@ -113,14 +136,31 @@ func (s *Server) createRepository(w http.ResponseWriter, r *http.Request, p *sto
 	} else if !store.ValidID(in.WorkspaceID) {
 		return errBadRequest("workspace_id is not valid")
 	}
-	repo, err := s.Store.CreateRepository(r.Context(), p.OrgID, p.UserID, store.Repository{
-		WorkspaceID: in.WorkspaceID, Name: in.Name, SourceKind: in.SourceKind, SourceLocation: in.SourceLocation, DefaultRef: in.DefaultRef,
-	})
+	var repo store.Repository
+	var err error
+	if in.SourceKind == "github" {
+		repo, err = s.createGitHubRepository(r, p, in.WorkspaceID, in.Name, in.GitHub.InstallationID, in.GitHub.FullName)
+	} else {
+		repo, err = s.Store.CreateRepository(r.Context(), p.OrgID, p.UserID, store.Repository{
+			WorkspaceID: in.WorkspaceID, Name: in.Name, SourceKind: in.SourceKind, SourceLocation: in.SourceLocation, DefaultRef: in.DefaultRef,
+		})
+	}
 	if errors.Is(err, store.ErrNotFound) {
-		return errBadRequest("workspace not found")
+		return errBadRequest("workspace or GitHub installation not found")
 	}
 	if err != nil {
 		return err
+	}
+	if in.Credential != nil {
+		sealed, err := s.sealCredential(repo.ID, *in.Credential)
+		if err == nil {
+			err = s.Store.SetRepositoryCredential(r.Context(), p.OrgID, repo.ID, sealed)
+		}
+		if err != nil {
+			_ = s.Store.DeleteRepository(r.Context(), p.OrgID, repo.ID)
+			return err
+		}
+		repo.HasCredential = true
 	}
 	s.audit(r, p, "repository.created", "repository", repo.ID, "success", map[string]any{"source_kind": repo.SourceKind})
 	writeJSON(w, http.StatusCreated, repo)
@@ -173,7 +213,7 @@ func (s *Server) analyzeRepository(w http.ResponseWriter, r *http.Request, p *st
 	switch {
 	case repo.SourceKind == "upload":
 		return errBadRequest("upload repositories are analyzed by uploading an archive")
-	case in.Ref != "" && repo.SourceKind != "git":
+	case in.Ref != "" && repo.SourceKind != "git" && repo.SourceKind != "github":
 		return errBadRequest("ref applies to git repositories only")
 	case in.Ref != "" && !ingestion.ValidRef(in.Ref):
 		return errBadRequest("ref is not a valid branch, tag or commit name")

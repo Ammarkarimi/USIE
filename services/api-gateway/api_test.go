@@ -23,8 +23,10 @@ import (
 	"github.com/ammarkarimi/usie/internal/pipeline"
 	"github.com/ammarkarimi/usie/internal/platform/blob"
 	"github.com/ammarkarimi/usie/internal/platform/config"
+	"github.com/ammarkarimi/usie/internal/report"
 	"github.com/ammarkarimi/usie/internal/store"
 	"github.com/ammarkarimi/usie/internal/testdb"
+	quality "github.com/ammarkarimi/usie/services/code-quality"
 	orchestrator "github.com/ammarkarimi/usie/services/execution-orchestrator"
 	graph "github.com/ammarkarimi/usie/services/knowledge-graph"
 	analysis "github.com/ammarkarimi/usie/services/semantic-analysis"
@@ -172,9 +174,21 @@ func newHarness(t *testing.T, signup string) *harness {
 		if err != nil {
 			t.Fatal(err)
 		}
-		p := &pipeline.Pipeline{Pool: pool, Blobs: blobs, Engine: engine, Info: info, Cfg: cfg, Log: log, Vulns: h.vulns}
+		cfg := h.api.Cfg
+		p := &pipeline.Pipeline{Pool: pool, Blobs: blobs, Engine: engine, Info: info, Cfg: cfg, Log: log, Vulns: h.vulns,
+			GitHub: h.api.GitHub, Secrets: h.api.Secrets}
+		st := store.New(pool)
+		reporter := &report.Reporter{Store: st, GitHub: h.api.GitHub, Graph: graph.NewPostgres(pool), Log: log, PublicURL: cfg.PublicURL,
+			Comparer: report.Comparer{Store: st, Blobs: blobs, MaxFileBytes: cfg.MaxFileBytes},
+			Catalog:  func() []quality.Rule { return pipeline.RuleCatalog(info) }}
+		handler := func(ctx context.Context, job *orchestrator.Job, progress func(string, any)) error {
+			if job.Kind == "report_pull_request" {
+				return reporter.Handle(ctx, job, progress)
+			}
+			return p.Handle(ctx, job, progress)
+		}
 		ctx, cancel := context.WithCancel(ctx)
-		w := &orchestrator.Worker{Queue: queue, Handler: p.Handle, Lease: 10 * time.Second, PollInterval: 50 * time.Millisecond, Log: log,
+		w := &orchestrator.Worker{Queue: queue, Handler: handler, Lease: 10 * time.Second, PollInterval: 50 * time.Millisecond, Log: log,
 			OnFinish: func(*orchestrator.Job, string, time.Duration) { cancel() }}
 		if err := w.Run(ctx); err != nil {
 			t.Fatal(err)

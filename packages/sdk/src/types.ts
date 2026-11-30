@@ -4,7 +4,7 @@ export type Role = "owner" | "admin" | "member" | "viewer";
 export type Confidence = "confirmed" | "probable" | "inferred" | "unknown";
 export type VersionStatus = "pending" | "analyzing" | "ready" | "failed" | "cancelled";
 export type JobStatus = "queued" | "running" | "succeeded" | "failed" | "cancelled";
-export type SourceKind = "git" | "local" | "upload";
+export type SourceKind = "git" | "github" | "local" | "upload";
 export type ParseStatus = "parsed" | "parsed_with_errors" | "unsupported" | "skipped" | "failed";
 export type FeatureStatus = "implemented" | "experimental" | "planned" | "unsupported";
 export type RelationshipKind =
@@ -146,6 +146,17 @@ export interface Version {
   error: string;
   created_at: string;
   analyzed_at: string | null;
+  /** What started the analysis. */
+  trigger?: AnalysisTrigger;
+  /** For pull requests: the base-branch analysis new findings are compared with. */
+  baseline_version_id?: string | null;
+}
+
+export interface AnalysisTrigger {
+  kind: "manual" | "push" | "schedule" | "pull_request";
+  branch?: string;
+  sha?: string;
+  pull_request?: { number: number; title: string; url: string; head_sha: string; head_ref: string; base_ref: string };
 }
 
 export interface Repository {
@@ -156,7 +167,47 @@ export interface Repository {
   source_location: string;
   default_ref: string;
   created_at: string;
+  /** Set for repositories added through the GitHub App. */
+  github?: { installation_id: number | null; repository_id: number } | null;
+  /** An access token is stored (it is never returned). */
+  has_credential?: boolean;
+  analysis_schedule?: "none" | "daily" | "weekly";
+  analyze_on_push?: boolean;
+  pull_request_checks?: boolean;
   latest_version: Version | null;
+}
+
+export interface GitHubInstallation {
+  id: number;
+  account_login: string;
+  account_type: string;
+  linked_at: string;
+  suspended_at: string | null;
+  repositories: number;
+}
+
+export interface GitHubStatus {
+  configured: boolean;
+  app_slug?: string;
+  app_url?: string;
+  installations: GitHubInstallation[];
+}
+
+export interface GitHubRepository {
+  id: number;
+  full_name: string;
+  private: boolean;
+  default_branch: string;
+  html_url: string;
+  archived: boolean;
+  /** Set when the repository was already added to USIE. */
+  usie_repository_id?: string;
+}
+
+export interface RepositorySettings {
+  analysis_schedule: "none" | "daily" | "weekly";
+  analyze_on_push: boolean;
+  pull_request_checks: boolean;
 }
 
 export interface Enqueued {

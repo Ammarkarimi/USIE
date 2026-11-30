@@ -17,8 +17,12 @@ import (
 	"github.com/ammarkarimi/usie/internal/platform/blob"
 	"github.com/ammarkarimi/usie/internal/platform/config"
 	"github.com/ammarkarimi/usie/internal/platform/runtime"
+	"github.com/ammarkarimi/usie/internal/report"
+	"github.com/ammarkarimi/usie/internal/schedule"
 	"github.com/ammarkarimi/usie/internal/store"
+	quality "github.com/ammarkarimi/usie/services/code-quality"
 	orchestrator "github.com/ammarkarimi/usie/services/execution-orchestrator"
+	graph "github.com/ammarkarimi/usie/services/knowledge-graph"
 	analysis "github.com/ammarkarimi/usie/services/semantic-analysis"
 	verify "github.com/ammarkarimi/usie/services/verification"
 	"github.com/ammarkarimi/usie/services/vulnerability"
@@ -77,7 +81,12 @@ func main() {
 		go func() { <-ctx.Done(); srv.Close() }()
 	}
 
-	p := &pipeline.Pipeline{Pool: pool, Blobs: blobs, Engine: engine, Info: info, Cfg: cfg, Log: log}
+	secrets, gh, err := runtime.Integrations(cfg, log)
+	if err != nil {
+		log.Error("integration configuration is invalid", "error", err.Error())
+		os.Exit(2)
+	}
+	p := &pipeline.Pipeline{Pool: pool, Blobs: blobs, Engine: engine, Info: info, Cfg: cfg, Log: log, GitHub: gh, Secrets: secrets}
 	if cfg.VulnSource == "osv" {
 		p.Vulns = &vulnerability.Checker{BaseURL: cfg.OSVURL, Pool: pool}
 		log.Info("dependency vulnerability check enabled", "source", cfg.OSVURL)
@@ -95,12 +104,22 @@ func main() {
 	}
 	verifier := &verify.Runner{Pool: pool, Store: store.New(pool), Blobs: blobs, Sandbox: sandbox, Log: log,
 		MaxFileBytes: cfg.MaxFileBytes, TempDir: cfg.WorkDir()}
-	handler := func(ctx context.Context, job *orchestrator.Job, report func(string, any)) error {
-		if job.Kind == "verify_change" {
-			return verifier.Handle(ctx, job, report)
-		}
-		return p.Handle(ctx, job, report)
+	st := store.New(pool)
+	reporter := &report.Reporter{
+		Store: st, GitHub: gh, Graph: graph.NewPostgres(pool), Log: log, PublicURL: cfg.PublicURL,
+		Comparer: report.Comparer{Store: st, Blobs: blobs, MaxFileBytes: cfg.MaxFileBytes},
+		Catalog:  func() []quality.Rule { return pipeline.RuleCatalog(info) },
 	}
+	handler := func(ctx context.Context, job *orchestrator.Job, progress func(string, any)) error {
+		switch job.Kind {
+		case "verify_change":
+			return verifier.Handle(ctx, job, progress)
+		case "report_pull_request":
+			return reporter.Handle(ctx, job, progress)
+		}
+		return p.Handle(ctx, job, progress)
+	}
+	go schedule.Run(ctx, st, log, time.Minute)
 	languages := make([]string, 0, len(info.Languages))
 	for _, l := range info.Languages {
 		languages = append(languages, l.Language)
