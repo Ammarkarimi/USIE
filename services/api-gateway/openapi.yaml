@@ -5198,6 +5198,26 @@ components:
               count:
                 type: "integer"
             additionalProperties: false
+        dependencies:
+          type: "object"
+          description: "Dependency vulnerability check. checked counts exact package versions (pinned or from lockfiles); not_pinned counts declared ranges whose installed version is unknown. error is set when the database could not be queried; no vulnerability findings are reported then."
+          properties:
+            source:
+              type: "string"
+              enum:
+                - "osv"
+                - "off"
+            checked:
+              type: "integer"
+            not_pinned:
+              type: "integer"
+            vulnerable:
+              type: "integer"
+            advisories:
+              type: "integer"
+            error:
+              type: "string"
+          additionalProperties: false
       additionalProperties: false
       required:
         - "version_id"

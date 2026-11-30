@@ -208,7 +208,7 @@ func TestCodeQuality(t *testing.T) {
 
 	// Without the engine binary the API describes only its own text rules.
 	rules := alice.must(200, "GET", "/api/v1/quality/rules", nil)
-	if n := len(rules["rules"].([]any)); n != 3 || rules["engine_rules_available"] != false {
+	if n := len(rules["rules"].([]any)); n != 4 || rules["engine_rules_available"] != false {
 		t.Errorf("catalog without engine: %d rules", n)
 	}
 	info, err := analysis.Engine{Bin: os.Getenv("USIE_ENGINE_BIN")}.Info(context.Background())

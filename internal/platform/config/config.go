@@ -41,6 +41,10 @@ type Config struct {
 
 	WorkerConcurrency int
 	JobLease          time.Duration
+	// VulnSource is "osv" (check dependency versions against api.osv.dev)
+	// or "off". OSVURL points at OSV or a compatible mirror.
+	VulnSource string
+	OSVURL     string
 	ParseTimeout      time.Duration
 	EngineTimeout     time.Duration
 
@@ -189,6 +193,11 @@ func Load() (Config, error) {
 	c.SMTPUsername = os.Getenv("USIE_SMTP_USERNAME")
 	c.SMTPPassword = os.Getenv("USIE_SMTP_PASSWORD")
 	c.SMTPFrom = os.Getenv("USIE_SMTP_FROM")
+	c.VulnSource = env("USIE_VULN_SOURCE", "osv")
+	if c.VulnSource != "osv" && c.VulnSource != "off" {
+		fail("USIE_VULN_SOURCE", fmt.Errorf("must be osv or off"))
+	}
+	c.OSVURL = env("USIE_OSV_URL", "https://api.osv.dev")
 	c.Sandbox = env("USIE_SANDBOX", "none")
 	c.SandboxNetwork = boolean("USIE_SANDBOX_NETWORK", false)
 	c.SandboxTimeout = duration("USIE_SANDBOX_TIMEOUT", 10*time.Minute)

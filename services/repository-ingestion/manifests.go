@@ -67,6 +67,8 @@ type ManifestFacts struct {
 	// Problems lists manifests that could not be parsed. They are reported,
 	// not ignored.
 	Problems []ManifestProblem
+	// Locked lists exact versions from lockfiles, transitive ones included.
+	Locked []LockedPackage
 }
 
 type ManifestProblem struct {
@@ -86,6 +88,9 @@ func IsManifest(p string) bool {
 	if strings.HasPrefix(base, "requirements") && strings.HasSuffix(base, ".txt") {
 		return true
 	}
+	if isLockfile(base) {
+		return true
+	}
 	return strings.HasSuffix(base, ".csproj") || strings.HasSuffix(base, ".sln")
 }
 
@@ -94,6 +99,7 @@ type ManifestCollector struct {
 	facts  ManifestFacts
 	builds map[string]bool
 	deps   map[Dependency]bool
+	locked map[LockedPackage]bool
 }
 
 func NewManifestCollector() *ManifestCollector {
@@ -126,6 +132,8 @@ func (c *ManifestCollector) Add(p string, content []byte) {
 		dir = ""
 	}
 	switch {
+	case isLockfile(base):
+		c.lockfile(p, content)
 	case base == "package.json":
 		c.builds["npm"] = true
 		c.packageJSON(p, dir, content)
@@ -194,6 +202,16 @@ func (c *ManifestCollector) Facts() ManifestFacts {
 			return a.Name < b.Name
 		}
 		return a.Scope < b.Scope
+	})
+	sort.Slice(f.Locked, func(i, j int) bool {
+		a, b := f.Locked[i], f.Locked[j]
+		if a.ManifestPath != b.ManifestPath {
+			return a.ManifestPath < b.ManifestPath
+		}
+		if a.Name != b.Name {
+			return a.Name < b.Name
+		}
+		return a.Version < b.Version
 	})
 	sort.Slice(f.TsConfigs, func(i, j int) bool { return f.TsConfigs[i].Dir < f.TsConfigs[j].Dir })
 	sort.Slice(f.Packages, func(i, j int) bool { return f.Packages[i].Dir < f.Packages[j].Dir })

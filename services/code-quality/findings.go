@@ -17,6 +17,9 @@ type Raw struct {
 	Function  string `json:"function,omitempty"`
 	// Normalized matched code (or a hash of it). Never a secret's value.
 	Context string `json:"context"`
+	// Severity overrides the rule's severity for rules whose matches are
+	// rated individually (vulnerable dependencies follow their advisory).
+	Severity string `json:"severity,omitempty"`
 }
 
 // Finding is a classified rule match, ready to store.
@@ -60,8 +63,12 @@ func Assemble(path string, inTest bool, raws []Raw, rules map[string]Rule) []Fin
 		if end < r.StartLine {
 			end = r.StartLine
 		}
+		severity := rule.Severity
+		if r.Severity != "" && severityRank(r.Severity) < len(Severities) {
+			severity = r.Severity
+		}
 		out = append(out, Finding{
-			Rule: r.Rule, Category: rule.Category, Severity: rule.Severity, Path: path,
+			Rule: r.Rule, Category: rule.Category, Severity: severity, Path: path,
 			StartLine: r.StartLine, StartCol: r.StartCol, EndLine: end, EndCol: r.EndCol,
 			Message: r.Message, Function: r.Function, Fingerprint: hex.EncodeToString(sum[:16]), InTest: inTest,
 		})

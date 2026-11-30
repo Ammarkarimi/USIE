@@ -69,11 +69,41 @@ parameters, nesting depth 4, duplication window 10 code lines.
 | `unsafe-deserialization` | hotspot | critical | python, java, csharp, kotlin | A deserializer that can run code or instantiate arbitrary types is used: pickle, marshal, dill, jsonpickle and yaml.load without a safe loader (Python), ObjectInputStream and XMLDecoder (Java, Kotlin), BinaryFormatter, SoapFormatter, NetDataContractSerializer, LosFormatter and ObjectStateFormatter (C#). |
 | `unbounded-string-copy` | hotspot | major | c, cpp | strcpy, strcat, sprintf, vsprintf, wcscpy, wcscat or gets is called. These do not check the destination size. gets cannot be used safely at all and was removed in C11. |
 | `unsafe-block` | hotspot | minor | rust | An `unsafe` block disables some of the compiler's memory-safety checks. |
+| `vulnerable-dependency` | vulnerability | from the advisory | npm, PyPI, Go, crates.io, Maven, NuGet | An exact dependency version (pinned in a manifest, or recorded in a lockfile) is affected by an OSV advisory. See [Dependencies](#dependencies). |
 | `hardcoded-secret` | vulnerability | blocker | any text file | Exact formats of known credentials (AWS key IDs, GitHub, GitLab, npm, Slack, Stripe live, SendGrid, Google API, OpenAI, Anthropic keys, Slack webhook URLs) and private key blocks (a PEM header followed by key data). Tests included; values containing EXAMPLE or xxxx are ignored. |
 | `hardcoded-password` | vulnerability | critical | any text file except tests and documentation | A quoted literal (6+ characters) assigned to a name containing password, secret, api_key, access_key, auth_token, access_token, client_secret or private_key; unquoted values in .env, properties, ini, conf and YAML files. Placeholders, references, constant names and low-entropy values are ignored. |
 | `duplicated-block` | smell | minor | parsed languages, non-test source | 10 or more consecutive identical code lines (whitespace-normalized; blank, comment, bracket-only and import lines skipped) also found elsewhere in the repository. |
 
 The catalog is also served by `GET /api/v1/quality/rules`.
+
+## Dependencies
+
+The worker checks dependency versions against [OSV](https://osv.dev), which
+aggregates GitHub Security Advisories, the PyPI, Go, RustSec and other
+ecosystem databases, and the NVD.
+
+- **Which versions.** Only exact versions are checked: pinned requirements
+  (`==1.2.3`, an exact npm, Maven or NuGet version, every `go.mod` version,
+  Cargo `=1.2.3`) and every entry of `package-lock.json`,
+  `npm-shrinkwrap.json`, `yarn.lock`, `pnpm-lock.yaml`, `Cargo.lock`,
+  `poetry.lock`, `Pipfile.lock` and `packages.lock.json`, transitive
+  dependencies included. A range without a lockfile entry (`^1.2.0`) is
+  counted as *not checked*: the installed version is unknown.
+- **One finding per issue.** OSV lists one issue under several identifiers
+  (GHSA, PYSEC, CVE); they are merged, and the finding is keyed by the CVE
+  when there is one. It is reported on the line of the manifest or lockfile
+  that names the package, with the advisory summary and fixed versions.
+- **Severity** follows the GitHub-reviewed rating: critical, high, moderate
+  and low become blocker, critical, major and minor. Unrated advisories are
+  reported as major, and the message says the advisory is unrated.
+- **Unavailable database.** When OSV cannot be reached, the version records
+  the error, no vulnerability findings are reported, and the interface says
+  the check was unavailable instead of showing zero.
+- **Data sent.** Package names, ecosystems and versions go to the OSV API
+  (or the mirror in `USIE_OSV_URL`); source code never does. Private package
+  names are sent too; set `USIE_VULN_SOURCE=off` to disable the check.
+- **Not analyzed:** whether the vulnerable function is reachable from the
+  repository's code.
 
 ## Measures
 

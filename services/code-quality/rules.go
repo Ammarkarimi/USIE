@@ -34,6 +34,7 @@ const (
 	RuleSecret     = "hardcoded-secret"
 	RulePassword   = "hardcoded-password"
 	RuleDuplicated = "duplicated-block"
+	RuleVulnerable = "vulnerable-dependency"
 )
 
 // DuplicationWindow is the number of consecutive code lines that must be
@@ -55,6 +56,15 @@ var textRules = []Rule{
 			"(and, in .env, properties, ini, conf and YAML files, an unquoted value). Placeholders (example, changeme, your…, ${…}, <…>), constant names in capitals, and low-entropy values are ignored. " +
 			"Test files and documentation are not checked.",
 		Remediation: "Load the value from a secret manager or environment variable. If it was ever a real credential, rotate it.",
+	},
+	{
+		ID: RuleVulnerable, Name: "Dependencies should not have known vulnerabilities", Category: "vulnerability", Severity: "critical",
+		Languages: []string{"npm", "PyPI", "Go", "crates.io", "Maven", "NuGet"}, Source: "advisory",
+		Description: "An exact dependency version (pinned in a manifest, or recorded in package-lock.json, yarn.lock, pnpm-lock.yaml, Cargo.lock, poetry.lock, Pipfile.lock or packages.lock.json) is affected by an advisory in the OSV database, which includes GitHub Security Advisories and the ecosystem databases. " +
+			"The finding's severity follows the advisory's GitHub rating (critical, high, moderate, low map to blocker, critical, major, minor; unrated advisories are major). " +
+			"Version ranges without a lockfile are not checked, because the installed version is unknown. Whether the vulnerable code is actually reachable from this repository is not analyzed. " +
+			"Package names and versions are sent to the OSV service; no source code is.",
+		Remediation: "Upgrade to a fixed version listed in the advisory, or remove the dependency. If the vulnerable function is not used, record that in a review.",
 	},
 	{
 		ID: RuleDuplicated, Name: "Source code should not be duplicated", Category: "smell", Severity: "minor",

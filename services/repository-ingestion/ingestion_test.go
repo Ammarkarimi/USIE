@@ -450,3 +450,43 @@ func TestResolveLocalPath(t *testing.T) {
 		t.Error("local import must be disabled without allowed roots")
 	}
 }
+
+func TestLockfiles(t *testing.T) {
+	c := NewManifestCollector()
+	c.Add("web/package-lock.json", []byte(`{"lockfileVersion": 3, "packages": {
+		"": {"name": "web"},
+		"node_modules/lodash": {"version": "4.17.15"},
+		"node_modules/a/node_modules/@scope/b": {"version": "1.0.0", "dev": true},
+		"node_modules/local": {"link": true},
+		"node_modules/gitdep": {"version": "git+https://example.com/x.git"}}}`))
+	c.Add("old/package-lock.json", []byte(`{"lockfileVersion": 1, "dependencies": {"minimist": {"version": "0.0.8", "dependencies": {"x": {"version": "2.0.0"}}}}}`))
+	c.Add("yarn.lock", []byte("# yarn v1\n\"left-pad@^1.0.0\", left-pad@~1.1:\n  version \"1.3.0\"\n\n\"@babel/core@npm:^7.0.0\":\n  version: 7.24.0\n"))
+	c.Add("pnpm-lock.yaml", []byte("lockfileVersion: '9.0'\npackages:\n  /express@4.17.1:\n    resolution: {}\n  '@types/node@20.1.0(typescript@5.0.0)':\n    resolution: {}\n"))
+	c.Add("Cargo.lock", []byte("[[package]]\nname = \"mine\"\nversion = \"0.1.0\"\n\n[[package]]\nname = \"smallvec\"\nversion = \"1.6.0\"\nsource = \"registry+https://github.com/rust-lang/crates.io-index\"\n\n[[package]]\nname = \"gitcrate\"\nversion = \"0.2.0\"\nsource = \"git+https://example.com/x#abc\"\n"))
+	c.Add("poetry.lock", []byte("[[package]]\nname = \"Django\"\nversion = \"3.2.0\"\n\n[[package]]\nname = \"localpkg\"\nversion = \"0.0.1\"\n[package.source]\ntype = \"directory\"\nurl = \"../x\"\n"))
+	c.Add("Pipfile.lock", []byte(`{"default": {"urllib3": {"version": "==1.24.1"}}, "develop": {"pytest": {"version": "==6.0.0"}}}`))
+	c.Add("src/App/packages.lock.json", []byte(`{"version": 1, "dependencies": {"net8.0": {"Newtonsoft.Json": {"type": "Direct", "resolved": "12.0.1"}, "App.Core": {"type": "Project"}}}}`))
+	var got []string
+	for _, l := range c.Facts().Locked {
+		got = append(got, l.Ecosystem+":"+l.Name+"@"+l.Version)
+	}
+	want := "cargo:smallvec@1.6.0 pypi:pytest@6.0.0 pypi:urllib3@1.24.1 npm:minimist@0.0.8 npm:x@2.0.0 npm:express@4.17.1 npm:@types/node@20.1.0 pypi:Django@3.2.0 nuget:Newtonsoft.Json@12.0.1 npm:@scope/b@1.0.0 npm:lodash@4.17.15 npm:@babel/core@7.24.0 npm:left-pad@1.3.0"
+	gotSet, wantSet := map[string]bool{}, map[string]bool{}
+	for _, g := range got {
+		gotSet[g] = true
+	}
+	for _, w := range strings.Fields(want) {
+		wantSet[w] = true
+	}
+	if len(gotSet) != len(wantSet) {
+		t.Fatalf("locked packages:\n got  %v\n want %v", got, want)
+	}
+	for w := range wantSet {
+		if !gotSet[w] {
+			t.Errorf("missing %s in %v", w, got)
+		}
+	}
+	if !IsManifest("app/yarn.lock") || !IsManifest("Cargo.lock") || IsManifest("composer.lock") {
+		t.Error("IsManifest for lockfiles")
+	}
+}

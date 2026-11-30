@@ -21,6 +21,7 @@ import (
 	orchestrator "github.com/ammarkarimi/usie/services/execution-orchestrator"
 	analysis "github.com/ammarkarimi/usie/services/semantic-analysis"
 	verify "github.com/ammarkarimi/usie/services/verification"
+	"github.com/ammarkarimi/usie/services/vulnerability"
 )
 
 func main() {
@@ -77,6 +78,12 @@ func main() {
 	}
 
 	p := &pipeline.Pipeline{Pool: pool, Blobs: blobs, Engine: engine, Info: info, Cfg: cfg, Log: log}
+	if cfg.VulnSource == "osv" {
+		p.Vulns = &vulnerability.Checker{BaseURL: cfg.OSVURL, Pool: pool}
+		log.Info("dependency vulnerability check enabled", "source", cfg.OSVURL)
+	} else {
+		log.Info("dependency vulnerability check disabled")
+	}
 	sandbox, err := verify.New(ctx, verify.Config{Backend: cfg.Sandbox, Network: cfg.SandboxNetwork, Timeout: cfg.SandboxTimeout,
 		MemoryBytes: cfg.SandboxMemoryBytes, ReadOnlyPaths: cfg.SandboxReadOnlyPaths})
 	if err != nil {

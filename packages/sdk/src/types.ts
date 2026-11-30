@@ -652,6 +652,21 @@ export interface QualitySummary {
     duplication_skipped: boolean;
   };
   rules?: { rule: string; name: string; category: string; severity: string; count: number }[];
+  dependencies?: DependencyCheck;
+}
+
+/** Dependency vulnerability check of a version. */
+export interface DependencyCheck {
+  /** "off" when the installation does not check dependencies. */
+  source: "osv" | "off";
+  /** Exact package versions checked (pinned, or recorded in a lockfile). */
+  checked: number;
+  /** Declared version ranges with no lockfile entry: not checked. */
+  not_pinned: number;
+  vulnerable: number;
+  advisories: number;
+  /** Set when the vulnerability database could not be queried. */
+  error: string;
 }
 
 export interface Finding {

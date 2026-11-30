@@ -45,6 +45,14 @@ type qualityStats struct {
 	DuplicatedBlocks   int     `json:"duplicated_blocks"`
 	DuplicationSkipped bool    `json:"duplication_skipped"`
 	BaselineVersionID  *string `json:"baseline_version_id"`
+	Dependencies       struct {
+		Source     string `json:"source"`
+		Checked    int    `json:"checked"`
+		NotPinned  int    `json:"not_pinned"`
+		Vulnerable int    `json:"vulnerable"`
+		Advisories int    `json:"advisories"`
+		Error      string `json:"error"`
+	} `json:"dependencies"`
 }
 
 type categorySummary struct {
@@ -183,7 +191,8 @@ func (s *Server) versionQuality(w http.ResponseWriter, r *http.Request, p *store
 			"duplicated_blocks": q.DuplicatedBlocks, "duplicated_lines_percent": dupPercent,
 			"duplication_skipped": q.DuplicationSkipped,
 		},
-		"rules": top,
+		"rules":        top,
+		"dependencies": q.Dependencies,
 	})
 	return nil
 }

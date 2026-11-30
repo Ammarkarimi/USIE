@@ -32,6 +32,7 @@ import (
 	orchestrator "github.com/ammarkarimi/usie/services/execution-orchestrator"
 	ingestion "github.com/ammarkarimi/usie/services/repository-ingestion"
 	analysis "github.com/ammarkarimi/usie/services/semantic-analysis"
+	"github.com/ammarkarimi/usie/services/vulnerability"
 )
 
 type Pipeline struct {
@@ -39,6 +40,9 @@ type Pipeline struct {
 	Blobs  *blob.FS
 	Engine analysis.Engine
 	Info   analysis.Info
+	// Vulns checks dependency versions against a vulnerability database;
+	// nil disables the check.
+	Vulns *vulnerability.Checker
 	Cfg    config.Config
 	Log    *slog.Logger
 }
@@ -118,6 +122,8 @@ type qualityStats struct {
 	// Version new findings are measured against; null on the first
 	// analysis, or when the previous version predates quality checks.
 	BaselineVersionID *string `json:"baseline_version_id"`
+	// Dependency vulnerability check.
+	Dependencies dependencyStats `json:"dependencies"`
 }
 
 type graphStats struct {
@@ -246,6 +252,11 @@ func (p *Pipeline) Handle(ctx context.Context, job *orchestrator.Job, report fun
 	facts := manifests.Facts()
 	done()
 
+	// The vulnerability lookup is network-bound; it runs while files are
+	// parsed and resolved.
+	depResult := make(chan dependencyCheck, 1)
+	go func() { depResult <- p.checkDependencies(ctx, job, facts, files) }()
+
 	// ---- incremental comparison with the previous ready version ---------
 	parentID, parentFiles, err := p.parentVersion(ctx, job, sequence)
 	if err != nil {
@@ -330,6 +341,11 @@ func (p *Pipeline) Handle(ctx context.Context, job *orchestrator.Job, report fun
 
 	// ---- code quality -------------------------------------------------
 	done = stage("checking")
+	deps := <-depResult
+	stats.Quality.Dependencies = deps.stats
+	for _, f := range files {
+		f.textMatches = append(f.textMatches, deps.matches[f.Path]...)
+	}
 	findings, err := p.qualityFindings(ctx, job, parentID, files, duplication.Result(), &stats)
 	if err != nil {
 		return err

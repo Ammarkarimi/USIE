@@ -58,7 +58,7 @@ export function RepositoryPage() {
           </Card>
         )}
         {version && tab === "analysis" && <Analysis v={version} repoId={repoId} />}
-        {version && tab === "dependencies" && <Dependencies versionId={version.id} />}
+        {version && tab === "dependencies" && <Dependencies versionId={version.id} repoId={repo.data.id} />}
         {version && tab === "changes" && <Changes v={version} versions={versions.data} repoId={repoId} />}
       </div>
     </>
@@ -296,20 +296,57 @@ function Versions({ versions, repoId }: { versions: Version[]; repoId: string })
   );
 }
 
-function Dependencies({ versionId }: { versionId: string }) {
+/** Declared dependencies, with the vulnerability check's result. */
+function Dependencies({ versionId, repoId }: { versionId: string; repoId: string }) {
   const deps = useAsync(() => api.dependencies(versionId), [versionId]);
+  const quality = useAsync(() => api.quality(versionId), [versionId]);
+  const vulnerable = useAsync(() => api.findings(versionId, { rule: "vulnerable-dependency", status: "all", limit: 500 }), [versionId]);
   if (deps.error) return <ErrorBanner error={deps.error} onRetry={deps.reload} />;
   if (!deps.data) return <Loading />;
-  if (deps.data.length === 0) return <Card><EmptyState title="No declared dependencies found">Supported manifests: package.json, pyproject.toml, requirements*.txt, go.mod, Cargo.toml and pom.xml.</EmptyState></Card>;
+  // Findings are reported where the package is named; their message starts with "<name> <version>".
+  const advisories = (path: string, name: string) =>
+    (vulnerable.data?.findings ?? []).filter((f) => f.path === path && f.message.startsWith(`${name} `)).length;
+  const check = quality.data?.dependencies;
+  const link = `/repositories/${repoId}/quality?version=${versionId}&rule=vulnerable-dependency&status=all`;
+  const summary = !check ? null : check.source === "off" ? (
+    <p className="text-sm text-muted">This installation does not check dependencies for known vulnerabilities.</p>
+  ) : check.error ? (
+    <p className="text-sm text-warn">The vulnerability database could not be queried, so dependencies were not checked: {check.error}</p>
+  ) : (
+    <p className="text-sm">
+      <span className={check.vulnerable > 0 ? "font-medium text-danger" : "font-medium text-ok"}>
+        {check.vulnerable} of {check.checked} exact package versions have known vulnerabilities
+      </span>{" "}
+      <span className="text-muted">
+        ({check.advisories} advisories from the OSV database, lockfile entries included).
+        {check.not_pinned > 0 && ` ${check.not_pinned} declared ranges without a lockfile were not checked: their installed version is unknown.`}
+      </span>{" "}
+      {check.vulnerable > 0 && <Link to={link} className="text-accent hover:underline">See the advisories</Link>}
+    </p>
+  );
+  if (deps.data.length === 0) {
+    return (
+      <Card>
+        {summary}
+        <EmptyState title="No declared dependencies found">Supported manifests: package.json, pyproject.toml, requirements*.txt, go.mod, Cargo.toml, pom.xml, *.csproj and the common lockfiles.</EmptyState>
+      </Card>
+    );
+  }
   return (
     <Card padded={false} title={`${deps.data.length} declared dependencies`}>
+      {summary && <div className="border-b border-border px-4 py-3">{summary}</div>}
       <Table>
         <thead><tr><th>Ecosystem</th><th>Name</th><th>Requirement</th><th>Scope</th><th>Manifest</th></tr></thead>
         <tbody>
           {deps.data.map((d) => (
             <tr key={`${d.manifest_path}|${d.ecosystem}|${d.name}|${d.scope}`}>
               <td><Badge>{d.ecosystem}</Badge></td>
-              <td className="font-mono text-xs">{d.name}</td>
+              <td className="font-mono text-xs">
+                {d.name}{" "}
+                {advisories(d.manifest_path, d.name) > 0 && (
+                  <Link to={link}><Badge tone="danger">{advisories(d.manifest_path, d.name)} known vulnerabilities</Badge></Link>
+                )}
+              </td>
               <td className="font-mono text-xs text-muted">{d.requirement || "any"}</td>
               <td className="text-xs">{d.scope}</td>
               <td className="font-mono text-xs text-muted">{d.manifest_path}</td>

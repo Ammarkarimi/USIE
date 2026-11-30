@@ -28,6 +28,7 @@ import (
 	orchestrator "github.com/ammarkarimi/usie/services/execution-orchestrator"
 	graph "github.com/ammarkarimi/usie/services/knowledge-graph"
 	analysis "github.com/ammarkarimi/usie/services/semantic-analysis"
+	"github.com/ammarkarimi/usie/services/vulnerability"
 )
 
 // TestOpenAPICoversEveryRoute keeps the contract and the implementation in
@@ -134,6 +135,8 @@ type harness struct {
 	worker func(ctx context.Context)
 	root   string
 	api    *Server
+	// vulns, when set, is the dependency checker the worker uses.
+	vulns *vulnerability.Checker
 }
 
 func newHarness(t *testing.T, signup string) *harness {
@@ -169,7 +172,7 @@ func newHarness(t *testing.T, signup string) *harness {
 		if err != nil {
 			t.Fatal(err)
 		}
-		p := &pipeline.Pipeline{Pool: pool, Blobs: blobs, Engine: engine, Info: info, Cfg: cfg, Log: log}
+		p := &pipeline.Pipeline{Pool: pool, Blobs: blobs, Engine: engine, Info: info, Cfg: cfg, Log: log, Vulns: h.vulns}
 		ctx, cancel := context.WithCancel(ctx)
 		w := &orchestrator.Worker{Queue: queue, Handler: p.Handle, Lease: 10 * time.Second, PollInterval: 50 * time.Millisecond, Log: log,
 			OnFinish: func(*orchestrator.Job, string, time.Duration) { cancel() }}

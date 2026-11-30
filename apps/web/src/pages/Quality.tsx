@@ -146,7 +146,7 @@ function CategoryCard({ category, summary, baseline, active, onSelect }: {
 function Measures({ summary }: { summary: QualitySummary }) {
   const m = summary.metrics!;
   return (
-    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
       <Stat label="Functions" value={m.functions.toLocaleString()} hint="Named functions, methods and constructors in non-test files of parsed languages." />
       <Stat label="Cyclomatic complexity" value={m.complexity.toLocaleString()} hint={`Sum over all functions. The most complex function scores ${m.max_complexity}.`} />
       <Stat label="Most complex function" value={m.max_complexity} hint="Functions above 15 are reported as code smells." />
@@ -157,7 +157,25 @@ function Measures({ summary }: { summary: QualitySummary }) {
           ? "The repository was too large for the duplication detector's memory budget."
           : `${m.duplicated_lines.toLocaleString()} of ${m.duplication_compared_lines.toLocaleString()} compared code lines, in ${m.duplicated_blocks} blocks of 10 or more identical lines. Test files are not compared.`}
       />
+      <DependencyStat summary={summary} />
     </div>
+  );
+}
+
+function DependencyStat({ summary }: { summary: QualitySummary }) {
+  const d = summary.dependencies;
+  if (!d || d.source === "off") {
+    return <Stat label="Vulnerable dependencies" value="off" hint="This installation does not check dependencies against a vulnerability database." />;
+  }
+  if (d.error) {
+    return <Stat label="Vulnerable dependencies" value="unavailable" hint={`The vulnerability database could not be queried, so dependencies were not checked: ${d.error}`} />;
+  }
+  return (
+    <Stat
+      label="Vulnerable dependencies"
+      value={`${d.vulnerable} of ${d.checked}`}
+      hint={`${d.vulnerable} of ${d.checked} exact package versions have known advisories (${d.advisories} in total), from the OSV database.${d.not_pinned > 0 ? ` ${d.not_pinned} declared ranges without a lockfile were not checked: their installed version is unknown.` : ""} Package names and versions are sent to OSV; no source code is.`}
+    />
   );
 }
 
