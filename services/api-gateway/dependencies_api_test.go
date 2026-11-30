@@ -25,7 +25,7 @@ func osvStub(t *testing.T, down *atomic.Bool) *httptest.Server {
 		var body struct {
 			Queries []struct {
 				Package struct{ Name, Ecosystem string } `json:"package"`
-				Version string                         `json:"version"`
+				Version string                           `json:"version"`
 			} `json:"queries"`
 		}
 		_ = json.NewDecoder(r.Body).Decode(&body)

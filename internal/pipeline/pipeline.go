@@ -43,8 +43,8 @@ type Pipeline struct {
 	// Vulns checks dependency versions against a vulnerability database;
 	// nil disables the check.
 	Vulns *vulnerability.Checker
-	Cfg    config.Config
-	Log    *slog.Logger
+	Cfg   config.Config
+	Log   *slog.Logger
 }
 
 // SourceKey is the blob key of a source file's content.

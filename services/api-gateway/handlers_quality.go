@@ -9,8 +9,11 @@ import (
 
 	"github.com/ammarkarimi/usie/internal/pipeline"
 	"github.com/ammarkarimi/usie/internal/store"
+	impact "github.com/ammarkarimi/usie/services/change-impact"
 	quality "github.com/ammarkarimi/usie/services/code-quality"
+	graph "github.com/ammarkarimi/usie/services/knowledge-graph"
 	analysis "github.com/ammarkarimi/usie/services/semantic-analysis"
+	transform "github.com/ammarkarimi/usie/services/transformation"
 )
 
 var fingerprintPattern = regexp.MustCompile(`^[0-9a-f]{32}$`)
@@ -365,4 +368,60 @@ func (s *Server) setQualityGate(w http.ResponseWriter, r *http.Request, p *store
 	}
 	s.audit(r, p, "quality_gate.updated", "repository", repoID, "success", map[string]any{"default": body.Default, "conditions": len(body.Conditions)})
 	return s.getQualityGate(w, r, p)
+}
+
+// fixFinding asks the AI for a change that fixes one finding. The request
+// text is built on the server from the stored finding and the rule.
+func (s *Server) fixFinding(w http.ResponseWriter, r *http.Request, p *store.Principal) error {
+	if err := s.requireChanges(); err != nil {
+		return err
+	}
+	repoID, err := pathID(r, "id")
+	if err != nil {
+		return err
+	}
+	fp := r.PathValue("fingerprint")
+	if !fingerprintPattern.MatchString(fp) {
+		return errBadRequest("invalid finding fingerprint")
+	}
+	var body struct {
+		VersionID string `json:"version_id"`
+	}
+	if err := decode(r, &body); err != nil {
+		return err
+	}
+	if !store.ValidID(body.VersionID) {
+		return errBadRequest("version_id must be a version id")
+	}
+	v, err := s.Store.GetVersion(r.Context(), p.OrgID, strings.ToLower(body.VersionID))
+	if err != nil {
+		return err
+	}
+	if v.RepositoryID != repoID {
+		return store.ErrNotFound
+	}
+	f, err := s.Store.GetFinding(r.Context(), p.OrgID, v.ID, fp)
+	if err != nil {
+		return err
+	}
+	rule := quality.Index(s.catalog())[f.Rule]
+	ref := transform.FindingRef{
+		Fingerprint: f.Fingerprint, Rule: f.Rule, RuleName: rule.Name, Category: f.Category, Severity: f.Severity,
+		Path: f.Path, StartLine: f.StartLine, EndLine: f.EndLine, Function: f.Function, Message: f.Message,
+	}
+	// Focus on the innermost declaration around the finding, else its file.
+	focus := "file:" + f.Path
+	a := &impact.Analyzer{Graph: s.Graph, Scope: graph.Scope{OrganizationID: p.OrgID, VersionID: v.ID}}
+	if changed, _, err := a.SymbolsForChanges(r.Context(), []impact.FileChange{{Path: f.Path, Status: "modified",
+		Ranges: []impact.LineRange{{Start: f.StartLine, End: max(f.StartLine, f.EndLine)}}}}); err == nil && len(changed) > 0 {
+		focus = changed[0].Node.Key
+	}
+	c, err := s.Changes.Propose(r.Context(), transform.ProposeInput{OrgID: p.OrgID, UserID: p.UserID, VersionID: v.ID,
+		Request: transform.FixRequest(ref, rule), FocusKey: focus, Finding: &ref})
+	if err != nil {
+		return s.changeError(err)
+	}
+	s.audit(r, p, "change.propose", "code_change", c.ID, "success", map[string]any{"version_id": v.ID, "finding": fp, "rule": f.Rule})
+	writeJSON(w, http.StatusAccepted, c)
+	return nil
 }

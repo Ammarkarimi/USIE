@@ -182,6 +182,9 @@ export class UsieClient {
     });
   reviewFinding = (repoId: string, fingerprint: string, status: Exclude<FindingStatus, "open">, comment = "") =>
     this.request<void>("PUT", `/repositories/${repoId}/findings/${fingerprint}/review`, { body: { status, comment } });
+  /** Starts an AI change proposal that fixes one finding. */
+  fixFinding = (repoId: string, fingerprint: string, versionId: string) =>
+    this.request<CodeChange>("POST", `/repositories/${repoId}/findings/${fingerprint}/fix`, { body: { version_id: versionId } });
   reopenFinding = (repoId: string, fingerprint: string) =>
     this.request<void>("DELETE", `/repositories/${repoId}/findings/${fingerprint}/review`);
   qualityGate = (repoId: string) => this.request<QualityGate>("GET", `/repositories/${repoId}/quality-gate`);

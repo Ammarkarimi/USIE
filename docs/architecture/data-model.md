@@ -43,7 +43,7 @@ this. PostgreSQL row-level security is a planned second layer.
 | AnalysisResult | `repository_versions.stats` | implemented as measured statistics per version |
 | AIConversation | `ai_conversations`, `ai_messages` | implemented (migration 0002); each answer stores the evidence sent, the validated answer, model and token usage |
 | AIRecommendation | — | planned; answers carry suggested follow-up questions, not stored recommendations |
-| CodeTransformation | `code_changes` | implemented (migration 0003): request, validated edits, resulting files, diff, impact, model usage; never written to the repository |
+| CodeTransformation | `code_changes` | implemented (migration 0003): request, validated edits, resulting files, diff, impact, model usage; never written to the repository. Fixes of findings also store the finding and the re-check result (`finding`, `finding_check`, migration 0007) |
 | VerificationRun, TestResult | `verification_runs` | implemented: profile, status, per-step exit codes, clipped output and test counts for the baseline and the change |
 | Finding | `findings` | implemented (migration 0005): rule, category, severity, location, message, fingerprint, new since the baseline, in test code |
 | — finding reviews | `finding_reviews` | implemented: one decision per repository and fingerprint (accepted, false_positive, safe), with comment, reviewer and time |

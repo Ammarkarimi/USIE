@@ -49,9 +49,12 @@ type Service struct {
 	Provider ai.Provider
 	Graph    graph.Store
 	Sources  ai.Sources
-	Log      *slog.Logger
-	Cfg      Config
-	Limits   Limits
+	// Checker re-runs the quality rules on a changed file for fixes of
+	// findings; nil skips the re-check.
+	Checker FileChecker
+	Log     *slog.Logger
+	Cfg     Config
+	Limits  Limits
 
 	once    sync.Once
 	slots   chan struct{}
@@ -123,13 +126,17 @@ type Change struct {
 	CreatedBy       *string         `json:"created_by"`
 	CreatedAt       time.Time       `json:"created_at"`
 	CompletedAt     *time.Time      `json:"completed_at"`
+	// Finding is the code quality finding this change is meant to fix;
+	// FindingCheck says whether the rules still match after it.
+	Finding      json.RawMessage `json:"finding"`
+	FindingCheck json.RawMessage `json:"finding_check"`
 	// Verified is set when a sandbox verification run of the change passed.
 	Verified bool `json:"verified"`
 }
 
 const changeColumns = `id, repository_id, version_id, request, focus_key, status, summary, rationale, risks, test_plan, limitations,
 	edits, diff, files_changed, lines_added, lines_removed, impact, context, provider, model, input_tokens, output_tokens,
-	cache_read_tokens, latency_ms, error, created_by::text, created_at, completed_at,
+	cache_read_tokens, latency_ms, error, created_by::text, created_at, completed_at, finding, finding_check,
 	EXISTS (SELECT 1 FROM verification_runs r WHERE r.organization_id = code_changes.organization_id
 	        AND r.change_id = code_changes.id AND r.status = 'passed')`
 
@@ -138,7 +145,7 @@ func scanChange(row pgx.Row) (Change, error) {
 	err := row.Scan(&c.ID, &c.RepositoryID, &c.VersionID, &c.Request, &c.FocusKey, &c.Status, &c.Summary, &c.Rationale,
 		&c.Risks, &c.TestPlan, &c.Limitations, &c.Edits, &c.Diff, &c.FilesChanged, &c.LinesAdded, &c.LinesRemoved, &c.Impact,
 		&c.Context, &c.Provider, &c.Model, &c.InputTokens, &c.OutputTokens, &c.CacheReadTokens, &c.LatencyMS, &c.Error,
-		&c.CreatedBy, &c.CreatedAt, &c.CompletedAt, &c.Verified)
+		&c.CreatedBy, &c.CreatedAt, &c.CompletedAt, &c.Finding, &c.FindingCheck, &c.Verified)
 	if errors.Is(err, pgx.ErrNoRows) {
 		return c, ErrNotFound
 	}
@@ -147,6 +154,8 @@ func scanChange(row pgx.Row) (Change, error) {
 
 type ProposeInput struct {
 	OrgID, UserID, VersionID, Request, FocusKey string
+	// Finding, when set, is the finding the change should fix.
+	Finding *FindingRef
 }
 
 // Propose records a pending proposal and generates it in the background.
@@ -176,9 +185,17 @@ func (s *Service) Propose(ctx context.Context, in ProposeInput) (Change, error) 
 	if err := s.checkLimits(ctx, in.OrgID, in.UserID); err != nil {
 		return Change{}, err
 	}
-	c, err := scanChange(s.Pool.QueryRow(ctx, `INSERT INTO code_changes (organization_id, repository_id, version_id, request, focus_key, provider, model, created_by)
-		VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING `+changeColumns,
-		in.OrgID, repoID, in.VersionID, in.Request, in.FocusKey, s.Provider.Name(), s.Provider.Model(), in.UserID))
+	var finding any
+	if in.Finding != nil {
+		raw, err := json.Marshal(in.Finding)
+		if err != nil {
+			return Change{}, err
+		}
+		finding = string(raw)
+	}
+	c, err := scanChange(s.Pool.QueryRow(ctx, `INSERT INTO code_changes (organization_id, repository_id, version_id, request, focus_key, provider, model, created_by, finding)
+		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9) RETURNING `+changeColumns,
+		in.OrgID, repoID, in.VersionID, in.Request, in.FocusKey, s.Provider.Name(), s.Provider.Model(), in.UserID, finding))
 	if err != nil {
 		return Change{}, err
 	}
@@ -221,6 +238,8 @@ type outcome struct {
 	usage     ai.Usage
 	model     string
 	errorText string
+	// findingCheck is set for fixes of findings that produced edits.
+	findingCheck *FindingCheck
 }
 
 // generate collects evidence, asks the model, applies and checks the
@@ -265,16 +284,21 @@ func (s *Service) generate(orgID string, c Change) {
 		if model == "" {
 			model = s.Provider.Model()
 		}
+		var findingCheck any
+		if o.findingCheck != nil {
+			raw, _ := json.Marshal(o.findingCheck)
+			findingCheck = string(raw)
+		}
 		wctx, wcancel := context.WithTimeout(context.Background(), 15*time.Second)
 		defer wcancel()
 		_, err := s.Pool.Exec(wctx, `UPDATE code_changes SET status = $3, summary = $4, rationale = $5, risks = $6, test_plan = $7,
 			limitations = $8, edits = $9, files = $10, diff = $11, files_changed = $12, lines_added = $13, lines_removed = $14,
 			impact = $15, context = $16, model = $17, input_tokens = $18, output_tokens = $19, cache_read_tokens = $20,
-			latency_ms = $21, error = $22, completed_at = now()
+			latency_ms = $21, error = $22, finding_check = $23, completed_at = now()
 			WHERE organization_id = $1 AND id = $2 AND status = 'pending'`,
 			orgID, c.ID, o.status, summary, rationale, risks, plan, limits, edits, files, diff, changed, added, removed,
 			impactJSON, contextJSON, model, o.usage.InputTokens+o.usage.CacheWriteTokens, o.usage.OutputTokens, o.usage.CacheReadTokens,
-			time.Since(started).Milliseconds(), clip(o.errorText, 1000))
+			time.Since(started).Milliseconds(), clip(o.errorText, 1000), findingCheck)
 		if err != nil {
 			log.Error("recording the change proposal failed", "error", err.Error())
 		}
@@ -352,6 +376,13 @@ func (s *Service) generate(orgID string, c Change) {
 		return
 	}
 	o.applied = applied
+	if len(c.Finding) > 0 {
+		var f FindingRef
+		if json.Unmarshal(c.Finding, &f) == nil {
+			check := s.checkFinding(ctx, f, editable.content, applied)
+			o.findingCheck = &check
+		}
+	}
 	// Impact of the change on the analyzed version.
 	if changes, err := impact.ParseUnifiedDiff(applied.Diff); err == nil {
 		a := &impact.Analyzer{Graph: s.Graph, Scope: scope}

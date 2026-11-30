@@ -156,6 +156,18 @@ func (s *Store) ListFindings(ctx context.Context, orgID, versionID string, f Fin
 	return out, total, rows.Err()
 }
 
+// GetFinding returns the finding of a version with the given fingerprint.
+func (s *Store) GetFinding(ctx context.Context, orgID, versionID, fingerprint string) (FindingRow, error) {
+	var x FindingRow
+	err := s.Pool.QueryRow(ctx, `SELECT seq, rule, category, severity, path, start_line, start_col, end_line, end_col, message, function_name,
+			fingerprint, is_new, in_test
+		FROM findings WHERE organization_id = $1 AND version_id = $2 AND fingerprint = $3 ORDER BY seq LIMIT 1`, orgID, versionID, fingerprint).
+		Scan(&x.Seq, &x.Rule, &x.Category, &x.Severity, &x.Path, &x.StartLine, &x.StartCol, &x.EndLine, &x.EndCol, &x.Message, &x.Function,
+			&x.Fingerprint, &x.IsNew, &x.InTest)
+	x.Status = "open"
+	return x, mapErr(err)
+}
+
 // FindingCategory returns the category of a fingerprint in a repository,
 // or ErrNotFound when no analyzed version has it.
 func (s *Store) FindingCategory(ctx context.Context, orgID, repoID, fingerprint string) (string, error) {

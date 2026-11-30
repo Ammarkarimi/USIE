@@ -63,6 +63,7 @@ func routes() []route {
 		{Method: "GET", Path: v + "/quality/rules", MinRole: "viewer", Handler: (*Server).listRules},
 		{Method: "PUT", Path: v + "/repositories/{id}/findings/{fingerprint}/review", MinRole: "member", Handler: (*Server).reviewFinding},
 		{Method: "DELETE", Path: v + "/repositories/{id}/findings/{fingerprint}/review", MinRole: "member", Handler: (*Server).reopenFinding},
+		{Method: "POST", Path: v + "/repositories/{id}/findings/{fingerprint}/fix", MinRole: "member", Handler: (*Server).fixFinding},
 		{Method: "GET", Path: v + "/repositories/{id}/quality-gate", MinRole: "viewer", Handler: (*Server).getQualityGate},
 		{Method: "PUT", Path: v + "/repositories/{id}/quality-gate", MinRole: "admin", Handler: (*Server).setQualityGate},
 

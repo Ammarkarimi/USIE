@@ -146,6 +146,30 @@ reopens the finding. Reviews are audited.
 
 Reviewed findings do not count as open and do not affect the gate or grades.
 
+## Fixing findings with AI
+
+When an AI provider is configured, a member can ask for a fix of an open
+finding (`POST /repositories/{id}/findings/{fingerprint}/fix`, the **Fix with
+AI** button). The server builds the change request from the stored finding
+and its rule (message, location, what the rule matches and how to fix it),
+focuses it on the innermost declaration around the finding, and starts an
+ordinary change proposal ([ADR 0011](../adr/0011-changes-and-verification.md)):
+the diff is shown, never written to the repository, and stays unverified
+until a sandbox run passes.
+
+When the proposal is ready, the same per-file rules (syntax-tree and secret
+rules) are run on the finding's file before and after the change, and the
+result is stored with the change:
+
+| Result | Meaning |
+|---|---|
+| `resolved` | The rule no longer matches that code. A pattern check, not a proof that the problem is gone. |
+| `still_present` | The rule still matches the same code, or as often in the same function, or the change does not touch the file. |
+| `not_checked` | Duplication and dependency findings depend on other files or on the advisory database; analyze again after applying the patch. |
+
+Findings the change adds to the file are listed too: a finding counts as
+added when its rule matches more often in its function than before.
+
 ## Grades
 
 | Grade | Reliability (bugs) and security (vulnerabilities) | Security review (hotspots reviewed) |

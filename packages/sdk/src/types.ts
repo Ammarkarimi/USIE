@@ -516,6 +516,10 @@ export interface CodeChange {
   completed_at: string | null;
   /** A sandbox verification run of this change passed. */
   verified: boolean;
+  /** The finding this change is meant to fix, if it was requested as a fix. */
+  finding?: FindingRef | null;
+  /** The rules re-run on the changed file, for fixes of findings. */
+  finding_check?: FindingCheck | null;
 }
 
 export interface VerificationProfile {
@@ -697,4 +701,24 @@ export interface FindingQuery {
   path?: string;
   limit?: number;
   offset?: number;
+}
+
+export interface FindingRef {
+  fingerprint: string;
+  rule: string;
+  rule_name: string;
+  category: string;
+  severity: string;
+  path: string;
+  start_line: number;
+  end_line: number;
+  function: string;
+  message: string;
+}
+
+export interface FindingCheck {
+  /** resolved: the rule no longer matches there (a pattern check, not a proof). */
+  status: "resolved" | "still_present" | "not_checked";
+  detail: string;
+  introduced: { rule: string; severity: string; line: number; message: string }[];
 }

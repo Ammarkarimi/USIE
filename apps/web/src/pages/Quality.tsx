@@ -1,5 +1,5 @@
 import { type FormEvent, useEffect, useMemo, useState } from "react";
-import { Link, useParams, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { Badge, Button, Card, EmptyState, ErrorBanner, Field, Input, Loading, Select, Stat, Table, type Tone, cx } from "@usie/design-system";
 import type { Finding, FindingCategory, FindingQuery, FindingSeverity, GateCondition, GateMetric, QualityRule, QualitySummary } from "@usie/sdk";
 import { api } from "../api";
@@ -280,6 +280,7 @@ function FindingList({ repoId, versionId, filter, setFilter, summary, rules, onR
   const key = JSON.stringify(filter);
   useEffect(() => setLimit(PAGE), [key]);
   const list = useAsync(() => api.findings(versionId, { ...filter, limit }), [versionId, key, limit]);
+  const ai = useAsync(() => api.aiStatus(), []);
   const ruleIndex = useMemo(() => new Map((rules ?? []).map((r) => [r.id, r])), [rules]);
   const [open, setOpen] = useState<string | null>(null);
   const baseline = !!summary.baseline_version_id;
@@ -342,7 +343,7 @@ function FindingList({ repoId, versionId, filter, setFilter, summary, rules, onR
               {list.data.findings.map((f) => (
                 <FindingRow key={f.seq} f={f} repoId={repoId} versionId={versionId} rule={ruleIndex.get(f.rule)} baseline={baseline}
                   expanded={open === f.fingerprint + f.seq} onToggle={() => setOpen(open === f.fingerprint + f.seq ? null : f.fingerprint + f.seq)}
-                  onReviewed={reviewed} />
+                  onReviewed={reviewed} aiEnabled={!!ai.data?.enabled} />
               ))}
             </tbody>
           </Table>
@@ -359,10 +360,24 @@ function FindingList({ repoId, versionId, filter, setFilter, summary, rules, onR
   );
 }
 
-function FindingRow({ f, repoId, versionId, rule, baseline, expanded, onToggle, onReviewed }: {
+function FindingRow({ f, repoId, versionId, rule, baseline, expanded, onToggle, onReviewed, aiEnabled }: {
   f: Finding; repoId: string; versionId: string; rule?: QualityRule; baseline: boolean; expanded: boolean; onToggle: () => void; onReviewed: () => void;
+  aiEnabled: boolean;
 }) {
   const canReview = useCan("member");
+  const navigate = useNavigate();
+  const [fixing, setFixing] = useState(false);
+  const fix = async () => {
+    setFixing(true);
+    setError(null);
+    try {
+      const change = await api.fixFinding(repoId, f.fingerprint, versionId);
+      navigate(`/repositories/${repoId}/changes?version=${versionId}&change=${change.id}`);
+    } catch (err) {
+      setError(err);
+      setFixing(false);
+    }
+  };
   const [form, setForm] = useState<{ status: "accepted" | "false_positive" | "safe"; comment: string } | null>(null);
   const [error, setError] = useState<unknown>(null);
   const [busy, setBusy] = useState(false);
@@ -415,6 +430,12 @@ function FindingRow({ f, repoId, versionId, rule, baseline, expanded, onToggle, 
           ) : <span className="text-muted">Open</span>}
         </td>
         <td className="whitespace-nowrap text-right">
+          {canReview && aiEnabled && !f.review && (
+            <Button size="sm" variant="secondary" busy={fixing} onClick={() => void fix()}
+              title="Ask the AI for a change that fixes this finding. The change is shown as a diff and can be tested in the sandbox; it is never written to the repository.">
+              Fix with AI
+            </Button>
+          )}
           {canReview && (f.review ? (
             <Button size="sm" variant="ghost" busy={busy} onClick={() => void run(() => api.reopenFinding(repoId, f.fingerprint))}>Reopen</Button>
           ) : (

@@ -10,6 +10,7 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/ammarkarimi/usie/internal/pipeline"
 	"github.com/ammarkarimi/usie/internal/platform/blob"
 	"github.com/ammarkarimi/usie/internal/platform/config"
 	"github.com/ammarkarimi/usie/internal/platform/mail"
@@ -93,6 +94,14 @@ func main() {
 	infoCtx, cancel := context.WithTimeout(ctx, 5*time.Second)
 	if info, err := (analysis.Engine{Bin: cfg.EngineBin}).Info(infoCtx); err == nil {
 		server.Engine = &info
+		if server.Changes != nil {
+			// Fixes of findings are re-checked with the same rules.
+			server.Changes.Checker = pipeline.FileChecker{
+				Engine:  analysis.Engine{Bin: cfg.EngineBin, ParseTimeout: cfg.ParseTimeout, MaxFileBytes: cfg.MaxFileBytes},
+				Info:    info,
+				WorkDir: cfg.WorkDir(),
+			}
+		}
 	} else {
 		log.Warn("analysis engine not available to the API process", "error", err.Error())
 	}

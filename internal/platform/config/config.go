@@ -43,10 +43,10 @@ type Config struct {
 	JobLease          time.Duration
 	// VulnSource is "osv" (check dependency versions against api.osv.dev)
 	// or "off". OSVURL points at OSV or a compatible mirror.
-	VulnSource string
-	OSVURL     string
-	ParseTimeout      time.Duration
-	EngineTimeout     time.Duration
+	VulnSource    string
+	OSVURL        string
+	ParseTimeout  time.Duration
+	EngineTimeout time.Duration
 
 	RateLimitPerMinute     int
 	AuthRateLimitPerMinute int

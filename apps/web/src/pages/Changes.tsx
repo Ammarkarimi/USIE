@@ -151,8 +151,45 @@ function ChangeDetail({ id, repoId, onChanged }: { id: string; repoId: string; o
           )}
           <span className="text-xs text-muted">{change.model} · {formatRelative(change.created_at)}</span>
         </div>
-        <h2 className="mt-2 text-lg font-semibold">{change.request}</h2>
+        {change.finding ? (
+          <>
+            <h2 className="mt-2 text-lg font-semibold">Fix: {change.finding.message}</h2>
+            <p className="mt-1 text-sm text-muted">
+              {change.finding.rule_name || change.finding.rule} ·{" "}
+              <Link className="font-mono text-accent hover:underline"
+                to={`/repositories/${change.repository_id}/code?version=${change.version_id}&path=${encodeURIComponent(change.finding.path)}&line=${change.finding.start_line}`}>
+                {change.finding.path}:{change.finding.start_line}
+              </Link>
+              {change.finding.function && <> in <span className="font-mono">{change.finding.function}</span></>}
+            </p>
+            <details className="mt-1 text-xs text-muted">
+              <summary className="cursor-pointer">Request sent to the model</summary>
+              <pre className="mt-1 whitespace-pre-wrap font-sans">{change.request}</pre>
+            </details>
+          </>
+        ) : (
+          <h2 className="mt-2 text-lg font-semibold">{change.request}</h2>
+        )}
       </div>
+      {change.finding_check && (
+        <Card title="Finding re-check">
+          <div className="flex flex-wrap items-start gap-3 text-sm">
+            <Badge tone={change.finding_check.status === "resolved" ? "ok" : change.finding_check.status === "still_present" ? "danger" : "neutral"}>
+              {change.finding_check.status === "resolved" ? "rule no longer matches" : change.finding_check.status === "still_present" ? "rule still matches" : "not re-checked"}
+            </Badge>
+            <span className="text-muted">{change.finding_check.detail}</span>
+          </div>
+          {change.finding_check.introduced.length > 0 && (
+            <div className="mt-3 text-sm">
+              <p className="font-medium text-warn">The change adds {change.finding_check.introduced.length} other finding(s) in this file:</p>
+              <ul className="mt-1 list-disc pl-5 text-muted">
+                {change.finding_check.introduced.map((x, i) => <li key={i}>line {x.line}: {x.message} <span className="font-mono text-xs">({x.rule}, {x.severity})</span></li>)}
+              </ul>
+            </div>
+          )}
+          <p className="mt-2 text-xs text-muted">The same pattern rules were run on the changed file. This shows whether the rule still matches; it does not prove the problem is fixed. Run verification to check the build and tests.</p>
+        </Card>
+      )}
       {change.status === "pending" && (
         <Card><div className="flex items-center gap-3 text-sm"><Spinner /> The model is preparing the change.</div></Card>
       )}
