@@ -9,7 +9,8 @@ import { PageHeader } from "../App";
 import { useDocumentTitle } from "../components/shared";
 
 function progressText(j: Job): string {
-  const p = j.progress as { parsed?: number; to_parse?: number; files?: number; symbols?: number; relationships?: number };
+  // Older servers sent null progress for verification jobs.
+  const p = (j.progress ?? {}) as { parsed?: number; to_parse?: number; files?: number; symbols?: number; relationships?: number };
   if (p.to_parse) return `${p.parsed ?? 0} / ${p.to_parse} files parsed`;
   if (j.status === "succeeded" && p.files !== undefined) return `${p.files} files, ${p.symbols ?? 0} symbols, ${p.relationships ?? 0} relationships`;
   return "";

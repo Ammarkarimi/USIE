@@ -206,6 +206,15 @@ func TestAIChangesAndVerification(t *testing.T) {
 	if len(listed) != 1 {
 		t.Errorf("runs listed: %v", listed)
 	}
+	// The verification job reports stages without counters; progress is
+	// still an object, as documented (the jobs page reads its fields).
+	for _, j := range alice.must(200, "GET", "/api/v1/jobs", nil)["jobs"].([]any) {
+		if j := j.(map[string]any); j["kind"] == "verify_change" {
+			if _, ok := j["progress"].(map[string]any); !ok {
+				t.Errorf("verification job progress: %#v", j["progress"])
+			}
+		}
+	}
 
 	// Roles and tenants.
 	bob := h.client()

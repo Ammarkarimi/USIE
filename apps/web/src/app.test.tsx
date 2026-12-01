@@ -90,4 +90,20 @@ describe("App", () => {
     await screen.findByText("No repositories");
     expect(screen.queryByRole("button", { name: "Add repository" })).toBeNull();
   });
+
+  it("lists jobs whose progress is null", async () => {
+    const job = (id: string, kind: string, progress: unknown) => ({
+      id, repository_id: "r", version_id: "v", kind, status: "succeeded", priority: 0, attempts: 1, max_attempts: 3, cancel_requested: false,
+      worker_id: "w", stage: "complete", progress, error: "", created_at: "2026-01-01T00:00:00Z", started_at: "2026-01-01T00:00:01Z",
+      finished_at: "2026-01-01T00:00:02Z", updated_at: "2026-01-01T00:00:02Z", repository_name: "demo",
+    });
+    mockApi((url) => {
+      if (url.endsWith("/auth/me")) return { status: 200, body: { principal, csrf_token: "c" } };
+      if (url.includes("/jobs")) return { status: 200, body: { jobs: [job("j1", "verify_change", null), job("j2", "analyze_version", { files: 3, symbols: 4, relationships: 5 })] } };
+      return { status: 200, body: system };
+    });
+    renderAt("/jobs");
+    expect(await screen.findByText("3 files, 4 symbols, 5 relationships")).toBeTruthy();
+    expect(screen.getAllByRole("row").length).toBeGreaterThanOrEqual(3);
+  });
 });

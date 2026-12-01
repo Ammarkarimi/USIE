@@ -8,6 +8,7 @@
 package orchestrator
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
@@ -50,7 +51,13 @@ func scanJob(row pgx.Row, extra ...any) (Job, error) {
 	var j Job
 	dest := append([]any{&j.ID, &j.OrgID, &j.RepositoryID, &j.VersionID, &j.Kind, &j.SubjectID, &j.Status, &j.Priority, &j.Attempts, &j.MaxAttempts,
 		&j.CancelRequested, &j.WorkerID, &j.Stage, &j.Progress, &j.Error, &j.CreatedAt, &j.StartedAt, &j.FinishedAt, &j.UpdatedAt}, extra...)
-	return j, row.Scan(dest...)
+	err := row.Scan(dest...)
+	// progress is documented as an object. Rows written before Progress
+	// normalized nil hold JSON null.
+	if p := bytes.TrimSpace(j.Progress); len(p) == 0 || bytes.Equal(p, []byte("null")) {
+		j.Progress = json.RawMessage("{}")
+	}
+	return j, err
 }
 
 var ErrNotFound = errors.New("job not found")
@@ -126,6 +133,9 @@ func (q *Queue) Heartbeat(ctx context.Context, jobID, workerID string, lease tim
 
 // Progress records the current stage and counters of a running job.
 func (q *Queue) Progress(ctx context.Context, jobID, workerID, stage string, progress any) error {
+	if progress == nil {
+		progress = map[string]any{}
+	}
 	data, err := json.Marshal(progress)
 	if err != nil {
 		return err
