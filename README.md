@@ -56,6 +56,7 @@ repository — for example `https://github.com/pallets/itsdangerous.git` — and
 open it once its analysis is ready.
 
 With Docker: `docker compose -f infrastructure/docker/compose.yaml up --build`.
+To enable AI answers and Fix with AI, set `OPENAI_API_KEY` in the same shell first.
 
 Programmatic access: create an API token under Settings, then
 

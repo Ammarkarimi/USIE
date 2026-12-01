@@ -14,6 +14,10 @@ x-common: &common
     USIE_DATA_DIR: /var/lib/usie
     # Plain HTTP on localhost. Set to true behind TLS.
     USIE_COOKIE_SECURE: "false"
+    # Optional, taken from your shell or an .env file next to this file:
+    # AI answers and fixes, and stored access tokens for private repositories.
+    OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    USIE_SECRET_KEY: ${USIE_SECRET_KEY:-}
   volumes:
     - usie-data:/var/lib/usie
   depends_on:
