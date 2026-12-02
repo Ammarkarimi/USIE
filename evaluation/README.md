@@ -1,7 +1,7 @@
 # Evaluation
 
-> Status: plan. The harness (`fetch.sh`, `run.sh`, the scorers) and the
-> results are being added; until then the tables below are empty.
+> Status: the harness runs end to end (`run.sh`). The data-flow analysis is
+> being built; the tables below are filled when its results are recorded.
 
 This directory measures USIE against public benchmarks so that the claims in
 the README, and in any paper about USIE, rest on numbers that anyone can
@@ -53,8 +53,8 @@ Why these:
 | USIE, syntactic rules | `usie scan --no-dataflow` | The ablation baseline: USIE before data-flow analysis |
 | USIE, with data-flow | `usie scan` | The system under evaluation |
 | Bandit | `bandit -f json`, default rules, pinned version | The standard open-source security linter for Python; the benchmark ships a script for it |
-| Semgrep Community Edition | `semgrep --config p/python --sarif`, pinned version | A widely used open-source analyser with taint rules for Flask |
-| CodeQL (planned) | `codeql database analyze ... python-security-extended` | The strongest freely available analyser for open source and research use |
+| Semgrep Community Edition | `semgrep --config p/default --sarif`, pinned version, with a snapshot of the registry ruleset whose SHA-256 is recorded | A widely used open-source analyser with taint rules for Flask. Five registry rulesets were tried (`p/default`, `p/python`, `p/security-audit`, `p/owasp-top-ten`, `p/flask`); Table 1 uses the one with the highest score and Table A1 lists all five |
+| CodeQL (planned) | `codeql database analyze ... python-security-extended` | The strongest freely available analyser for open source and research use. Not run yet: its download needs approval in this environment |
 
 Every run records the tool's version in its result file.
 
@@ -79,15 +79,15 @@ The official OWASP scoring is used:
 - Precision and F1 over all test cases are reported as well, because many
   papers use them.
 
-Two scorers compute these numbers and must agree:
-
-1. [owasp/score.py](owasp/score.py), which also reports the development and
-   test splits and writes the tables below;
-2. the official OWASP
-   [BenchmarkUtils](https://github.com/OWASP-Benchmark/BenchmarkUtils)
-   scorecard generator (commit `95344dde3531e073adc36030dc530b5e1fa034f6`),
-   with a SARIF reader for USIE of the same kind as its CodeQL and Semgrep
-   readers. Bandit and Semgrep results are scored by its own readers.
+Every tool is scored by the official OWASP
+[BenchmarkUtils](https://github.com/OWASP-Benchmark/BenchmarkUtils)
+scorecard generator (commit `95344dde3531e073adc36030dc530b5e1fa034f6`),
+with its own readers for Bandit and Semgrep and a SARIF reader for USIE
+([owasp/UsieReader.java](owasp/UsieReader.java)) of the same kind as its
+CodeQL and Semgrep readers. [owasp/tables.py](owasp/tables.py) reads the
+scorer's per-test-case output to compute the split results and write the
+tables; its averages equal the official scorecards' (checked on the first
+run: USIE 32.42 / 16.67 / 15.75, Bandit 25.00 / 15.67 / 9.33).
 
 ### PyCG micro-benchmark (RQ3)
 
@@ -117,9 +117,13 @@ To measure that risk:
 
 - The OWASP test cases are split once, before any data-flow work, into a
   **development** half and a **test** half, stratified by category and by
-  expected result. A test case belongs to the development half when the
-  first byte of `SHA-256("usie-split-v1:" + test case name)` is even.
+  expected result: within each group of test cases with the same category
+  and expected result, the cases are ordered by
+  `SHA-256("usie-split-v1:" + test case name)` and the first half (rounded
+  up) is the development half.
   `owasp/split.py` computes it; the split is fixed and never changed.
+  `owasp/dev.py` lists the development cases a configuration gets wrong
+  and prints nothing about test cases.
 - Only development cases are read, debugged or used to choose sources,
   sinks and sanitisers. Test cases are scored only by the harness.
 - Results are reported for both halves and for the whole benchmark. A large
@@ -152,7 +156,7 @@ TPR / FPR / score in %.
 | XPath injection | 643 | 51 / 135 | — | — | — | — |
 | Cross-site scripting | 79 | 31 / 58 | — | — | — | — |
 | XML external entities | 611 | 8 / 20 | — | — | — | — |
-| **Average (Benchmark score)** | | 472 / 758 | — | — | — | — |
+| **Average (Benchmark score)** | | 452 / 778 | — | — | — | — |
 | Precision / F1 | | | — | — | — | — |
 
 **Table 2.** Over-fitting check: the data-flow analysis on each half.
@@ -203,8 +207,10 @@ A per-category version of Table 3 goes in the appendix.
 
 ```sh
 evaluation/fetch.sh         # clone the benchmarks at the pinned commits
-evaluation/run.sh           # run every tool and score them
+evaluation/run.sh           # run every tool and score them (about 3 minutes)
 ```
 
-Results land in `evaluation/results/`, with the tables in
-`results/tables.md` and `results/tables.tex`.
+`run.sh` installs the pinned tools in `evaluation/.work`, builds USIE and
+the official scorer, and writes `results/owasp-python/`: `tables.md`,
+`table1.tex`, `summary.json`, `meta.json` (versions, commits, times, machine)
+and the official per-test-case results of every tool in `per-test/`.

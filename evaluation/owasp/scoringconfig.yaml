@@ -1,0 +1,5 @@
+# Configuration of the official OWASP scorecard generator, used by run.sh
+# from evaluation/.work/<run>/ (paths are relative to that directory).
+expectedresults: ../BenchmarkPython/expectedresults-0.1.csv
+resultsfileordir: results
+includeprecision: true

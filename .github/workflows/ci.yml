@@ -81,6 +81,12 @@ jobs:
       - run: pnpm -r run test
       - run: pnpm --filter @usie/web build
 
+  evaluation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s evaluation/owasp -v
+
   image:
     runs-on: ubuntu-latest
     steps:

@@ -1,0 +1,4 @@
+# name             repository                                              commit
+BenchmarkPython    https://github.com/OWASP-Benchmark/BenchmarkPython.git  f1291485808b66e20ddb6b01b10dc71b3df8c8ba
+PyCG               https://github.com/vitsalis/PyCG.git                    a159b6d8ee83542bef260c18472f47ff386268e4
+BenchmarkUtils     https://github.com/OWASP-Benchmark/BenchmarkUtils.git   95344dde3531e073adc36030dc530b5e1fa034f6
