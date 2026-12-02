@@ -3,27 +3,27 @@
 \small
 \caption{OWASP Benchmark for Python: true positive rate (TPR), false positive rate (FPR) and Benchmark score (TPR$-$FPR), in \%.}
 \label{tab:owasp-python}
-\begin{tabular}{l r r rrr rrr rrr rrr}
+\begin{tabular}{l r r rrr rrr rrr rrr rrr}
 \toprule
-Category & CWE & V/S & \multicolumn{3}{c}{Bandit 1.9.4} & \multicolumn{3}{c}{Semgrep CE 1.187.0 (p/default)} & \multicolumn{3}{c}{USIE, syntactic rules} & \multicolumn{3}{c}{USIE, data-flow} \\
- & & & TPR & FPR & Score & TPR & FPR & Score & TPR & FPR & Score & TPR & FPR & Score \\
+Category & CWE & V/S & \multicolumn{3}{c}{Bandit 1.9.4} & \multicolumn{3}{c}{Semgrep CE 1.187.0 (p/default)} & \multicolumn{3}{c}{USIE, rules before this work} & \multicolumn{3}{c}{USIE, syntactic rules} & \multicolumn{3}{c}{USIE, data-flow} \\
+ & & & TPR & FPR & Score & TPR & FPR & Score & TPR & FPR & Score & TPR & FPR & Score & TPR & FPR & Score \\
 \midrule
-Code injection & 94 & 20/33 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 100.0 & 100.0 & 0.0 & 100.0 & 100.0 & 0.0 \\
-Command injection & 78 & 13/7 & 100.0 & 100.0 & 0.0 & 53.8 & 100.0 & -46.2 & 53.8 & 100.0 & -46.2 & 53.8 & 100.0 & -46.2 \\
-Cross-site scripting & 79 & 31/58 & 0.0 & 0.0 & 0.0 & 0.0 & 27.6 & -27.6 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 \\
-Insecure cookie & 614 & 24/15 & 0.0 & 0.0 & 0.0 & 100.0 & 100.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 \\
-Insecure deserialization & 502 & 18/36 & 72.2 & 19.4 & 52.8 & 100.0 & 33.3 & 66.7 & 100.0 & 33.3 & 66.7 & 100.0 & 33.3 & 66.7 \\
-LDAP injection & 90 & 16/13 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 \\
-Open redirect & 601 & 13/21 & 0.0 & 0.0 & 0.0 & 7.7 & 4.8 & 2.9 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 \\
-Path traversal & 22 & 65/103 & 0.0 & 0.0 & 0.0 & 3.1 & 1.9 & 1.1 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 \\
-SQL injection & 89 & 5/11 & 100.0 & 100.0 & 0.0 & 100.0 & 0.0 & 100.0 & 100.0 & 0.0 & 100.0 & 100.0 & 0.0 & 100.0 \\
-Trust boundary violation & 501 & 18/19 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 \\
-Weak hashing & 328 & 71/80 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 100.0 & 0.0 & 100.0 & 100.0 & 0.0 & 100.0 \\
-Weak randomness & 330 & 99/227 & 77.8 & 0.0 & 77.8 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 \\
-XML external entities & 611 & 8/20 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 \\
-XPath injection & 643 & 51/135 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 \\
+Code injection & 94 & 20/33 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 100.0 & 100.0 & 0.0 & 100.0 & 100.0 & 0.0 & 100.0 & 18.2 & 81.8 \\
+Command injection & 78 & 13/7 & 100.0 & 100.0 & 0.0 & 53.8 & 100.0 & -46.2 & 53.8 & 100.0 & -46.2 & 53.8 & 100.0 & -46.2 & 100.0 & 14.3 & 85.7 \\
+Cross-site scripting & 79 & 31/58 & 0.0 & 0.0 & 0.0 & 0.0 & 27.6 & -27.6 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 100.0 & 5.2 & 94.8 \\
+Insecure cookie & 614 & 24/15 & 0.0 & 0.0 & 0.0 & 100.0 & 100.0 & 0.0 & 0.0 & 0.0 & 0.0 & 100.0 & 0.0 & 100.0 & 100.0 & 0.0 & 100.0 \\
+Insecure deserialization & 502 & 18/36 & 72.2 & 19.4 & 52.8 & 100.0 & 33.3 & 66.7 & 100.0 & 33.3 & 66.7 & 100.0 & 33.3 & 66.7 & 100.0 & 5.6 & 94.4 \\
+LDAP injection & 90 & 16/13 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 100.0 & 15.4 & 84.6 \\
+Open redirect & 601 & 13/21 & 0.0 & 0.0 & 0.0 & 7.7 & 4.8 & 2.9 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 100.0 & 4.8 & 95.2 \\
+Path traversal & 22 & 65/103 & 0.0 & 0.0 & 0.0 & 3.1 & 1.9 & 1.1 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 100.0 & 3.9 & 96.1 \\
+SQL injection & 89 & 5/11 & 100.0 & 100.0 & 0.0 & 100.0 & 0.0 & 100.0 & 100.0 & 0.0 & 100.0 & 100.0 & 0.0 & 100.0 & 100.0 & 0.0 & 100.0 \\
+Trust boundary violation & 501 & 18/19 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 100.0 & 10.5 & 89.5 \\
+Weak hashing & 328 & 71/80 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 100.0 & 0.0 & 100.0 & 100.0 & 0.0 & 100.0 & 100.0 & 0.0 & 100.0 \\
+Weak randomness & 330 & 99/227 & 77.8 & 0.0 & 77.8 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 100.0 & 0.0 & 100.0 & 100.0 & 0.0 & 100.0 \\
+XML external entities & 611 & 8/20 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 100.0 & 0.0 & 100.0 \\
+XPath injection & 643 & 51/135 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 100.0 & 0.7 & 99.3 \\
 \midrule
-Average & & & 25.0 & 15.7 & \textbf{9.3} & 26.0 & 19.1 & \textbf{6.9} & 32.4 & 16.7 & \textbf{15.8} & 32.4 & 16.7 & \textbf{15.8} \\
+Average & & & 25.0 & 15.7 & \textbf{9.3} & 26.0 & 19.1 & \textbf{6.9} & 32.4 & 16.7 & \textbf{15.8} & 46.7 & 16.7 & \textbf{30.0} & 100.0 & 5.6 & \textbf{94.4} \\
 \bottomrule
 \end{tabular}
 \end{table*}

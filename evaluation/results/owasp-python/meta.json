@@ -3,7 +3,7 @@
  "benchmark_version": "v0.1",
  "benchmark_commit": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba",
  "scorer_commit": "95344dde3531e073adc36030dc530b5e1fa034f6",
- "usie_commit": "a1bd0f9911b986fe29a87bd485eb2a70d4ceb8cb",
+ "usie_commit": "d1a12c8d8688f14b721e82db9ae594affee1f07e",
  "tools": {
   "bandit": "1.9.4",
   "semgrep": "1.187.0",
@@ -11,11 +11,13 @@
  },
  "semgrep_ruleset": "p/default",
  "semgrep_ruleset_sha256": "43b45d8719a2f40ca83a0b88750ca4bd3583baa9b48380ef9d28d4c51bae966e",
+ "usie_baseline_commit": "a1bd0f9911b986fe29a87bd485eb2a70d4ceb8cb",
  "times": {
   "Bandit": 3.34,
-  "Semgrep_OSS": 29.4,
-  "USIE_syntactic": 2.52,
-  "USIE_dataflow": 2.52
+  "Semgrep_OSS": 30.72,
+  "USIE_baseline": 2.72,
+  "USIE_syntactic": 2.69,
+  "USIE_dataflow": 2.68
  },
  "machine": "4 x Intel(R) Xeon(R) Processor @ 2.10GHz, 15 GiB RAM, Linux 6.18.44-fc-v1098"
 }
