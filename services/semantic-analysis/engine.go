@@ -27,6 +27,9 @@ type Engine struct {
 	ParseTimeout time.Duration
 	MaxFileBytes int64
 	Threads      int
+	// NoDataflow turns the data-flow analysis off, leaving the syntactic
+	// rules (used to measure what data-flow adds).
+	NoDataflow bool
 }
 
 type LanguageInfo struct {
@@ -49,6 +52,7 @@ type RuleInfo struct {
 	Category    string   `json:"category"`
 	Severity    string   `json:"severity"`
 	Languages   []string `json:"languages"`
+	CWE         []int    `json:"cwe"`
 	Description string   `json:"description"`
 	Remediation string   `json:"remediation"`
 }
@@ -177,6 +181,9 @@ func (e Engine) Parse(ctx context.Context, root string, requests []ParseRequest,
 	}
 	if e.Threads > 0 {
 		args = append(args, "--threads", fmt.Sprint(e.Threads))
+	}
+	if e.NoDataflow {
+		args = append(args, "--no-dataflow")
 	}
 	received := 0
 	err := e.stream(ctx, args, func(w *bufio.Writer) error {

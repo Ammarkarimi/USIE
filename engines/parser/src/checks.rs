@@ -36,6 +36,9 @@ pub struct Rule {
     /// `blocker`, `critical`, `major`, `minor` or `info`.
     pub severity: &'static str,
     pub languages: &'static [&'static str],
+    /// CWE numbers of the weakness, most specific first (empty when none
+    /// fits). SARIF output and benchmark scoring use the first one.
+    pub cwe: &'static [u32],
     /// What the rule matches, including its known blind spots.
     pub description: &'static str,
     pub remediation: &'static str,
@@ -64,6 +67,7 @@ pub fn rules() -> &'static [Rule] {
 static RULES: &[Rule] = &[
     Rule {
         id: "function-complexity",
+        cwe: &[1121],
         name: "Functions should not be too complex",
         category: "smell",
         severity: "major",
@@ -73,6 +77,7 @@ static RULES: &[Rule] = &[
     },
     Rule {
         id: "function-length",
+        cwe: &[],
         name: "Functions should not be too long",
         category: "smell",
         severity: "minor",
@@ -82,6 +87,7 @@ static RULES: &[Rule] = &[
     },
     Rule {
         id: "too-many-parameters",
+        cwe: &[1064],
         name: "Functions should not have too many parameters",
         category: "smell",
         severity: "minor",
@@ -91,6 +97,7 @@ static RULES: &[Rule] = &[
     },
     Rule {
         id: "deep-nesting",
+        cwe: &[1124],
         name: "Control flow should not be nested too deeply",
         category: "smell",
         severity: "minor",
@@ -100,6 +107,7 @@ static RULES: &[Rule] = &[
     },
     Rule {
         id: "todo-comment",
+        cwe: &[546],
         name: "Track TODO and FIXME comments",
         category: "smell",
         severity: "info",
@@ -109,6 +117,7 @@ static RULES: &[Rule] = &[
     },
     Rule {
         id: "empty-catch",
+        cwe: &[1069],
         name: "Exceptions should not be silently ignored",
         category: "smell",
         severity: "major",
@@ -118,6 +127,7 @@ static RULES: &[Rule] = &[
     },
     Rule {
         id: "bare-except",
+        cwe: &[396],
         name: "Bare except clauses should not be used",
         category: "smell",
         severity: "major",
@@ -127,6 +137,7 @@ static RULES: &[Rule] = &[
     },
     Rule {
         id: "debugger-statement",
+        cwe: &[489],
         name: "Debugger statements should be removed",
         category: "smell",
         severity: "major",
@@ -136,6 +147,7 @@ static RULES: &[Rule] = &[
     },
     Rule {
         id: "loose-equality",
+        cwe: &[],
         name: "Strict equality operators should be used",
         category: "smell",
         severity: "minor",
@@ -145,6 +157,7 @@ static RULES: &[Rule] = &[
     },
     Rule {
         id: "self-comparison",
+        cwe: &[1025],
         name: "Identical expressions should not be on both sides of an operator",
         category: "bug",
         severity: "major",
@@ -154,6 +167,7 @@ static RULES: &[Rule] = &[
     },
     Rule {
         id: "identical-branches",
+        cwe: &[],
         name: "Both branches of a conditional should not be identical",
         category: "bug",
         severity: "major",
@@ -163,6 +177,7 @@ static RULES: &[Rule] = &[
     },
     Rule {
         id: "assignment-in-condition",
+        cwe: &[481],
         name: "Assignments should not be used as conditions",
         category: "bug",
         severity: "major",
@@ -172,6 +187,7 @@ static RULES: &[Rule] = &[
     },
     Rule {
         id: "mutable-default-argument",
+        cwe: &[],
         name: "Default argument values should not be mutable",
         category: "bug",
         severity: "major",
@@ -181,6 +197,7 @@ static RULES: &[Rule] = &[
     },
     Rule {
         id: "unreachable-code",
+        cwe: &[561],
         name: "Code after return, throw, break or continue is unreachable",
         category: "bug",
         severity: "major",
@@ -190,6 +207,7 @@ static RULES: &[Rule] = &[
     },
     Rule {
         id: "sql-injection",
+        cwe: &[89],
         name: "SQL queries should not be built from untrusted strings",
         category: "vulnerability",
         severity: "critical",
@@ -199,6 +217,7 @@ static RULES: &[Rule] = &[
     },
     Rule {
         id: "command-execution",
+        cwe: &[78],
         name: "OS commands built from non-constant values should be reviewed",
         category: "hotspot",
         severity: "critical",
@@ -208,6 +227,7 @@ static RULES: &[Rule] = &[
     },
     Rule {
         id: "dynamic-code-execution",
+        cwe: &[94, 95],
         name: "Dynamically executed code should be reviewed",
         category: "hotspot",
         severity: "critical",
@@ -217,6 +237,7 @@ static RULES: &[Rule] = &[
     },
     Rule {
         id: "weak-hash",
+        cwe: &[328, 327],
         name: "Weak hash algorithms should not be used for security",
         category: "hotspot",
         severity: "major",
@@ -226,6 +247,7 @@ static RULES: &[Rule] = &[
     },
     Rule {
         id: "tls-verification-disabled",
+        cwe: &[295],
         name: "TLS certificate verification should not be disabled",
         category: "vulnerability",
         severity: "critical",
@@ -235,6 +257,7 @@ static RULES: &[Rule] = &[
     },
     Rule {
         id: "unsafe-deserialization",
+        cwe: &[502],
         name: "Deserializing untrusted data should be reviewed",
         category: "hotspot",
         severity: "critical",
@@ -244,6 +267,7 @@ static RULES: &[Rule] = &[
     },
     Rule {
         id: "unbounded-string-copy",
+        cwe: &[120],
         name: "Unbounded string functions should be reviewed",
         category: "hotspot",
         severity: "major",
@@ -253,6 +277,7 @@ static RULES: &[Rule] = &[
     },
     Rule {
         id: "unsafe-block",
+        cwe: &[],
         name: "Unsafe blocks should be reviewed",
         category: "hotspot",
         severity: "minor",

@@ -39,7 +39,7 @@ fn main() -> ExitCode {
             Ok(())
         }
         _ => Err(Failure::usage(
-            "usage: usie-engine <info|parse|resolve>\n  parse --root <dir> [--timeout-ms N] [--max-file-bytes N] [--threads N]",
+            "usage: usie-engine <info|parse|resolve>\n  parse --root <dir> [--timeout-ms N] [--max-file-bytes N] [--threads N] [--no-dataflow]",
         )),
     };
     match result {
@@ -102,6 +102,7 @@ fn info() -> Result<(), Failure> {
             "category": r.category,
             "severity": r.severity,
             "languages": r.languages,
+            "cwe": r.cwe,
             "description": r.description,
             "remediation": r.remediation,
         })).collect::<Vec<_>>(),
@@ -117,6 +118,7 @@ struct ParseArgs {
     timeout: Duration,
     max_file_bytes: u64,
     threads: usize,
+    dataflow: bool,
 }
 
 fn parse_args(args: &[String]) -> Result<ParseArgs, Failure> {
@@ -124,6 +126,7 @@ fn parse_args(args: &[String]) -> Result<ParseArgs, Failure> {
     let mut timeout_ms = 10_000u64;
     let mut max_file_bytes = 2 * 1024 * 1024u64;
     let mut threads = 0usize;
+    let mut dataflow = true;
     let mut it = args.iter();
     while let Some(flag) = it.next() {
         let mut value = || {
@@ -139,6 +142,7 @@ fn parse_args(args: &[String]) -> Result<ParseArgs, Failure> {
             "--timeout-ms" => timeout_ms = number(value()?)?,
             "--max-file-bytes" => max_file_bytes = number(value()?)?,
             "--threads" => threads = number(value()?)? as usize,
+            "--no-dataflow" => dataflow = false,
             other => return Err(Failure::usage(format!("unknown flag `{other}`"))),
         }
     }
@@ -152,6 +156,7 @@ fn parse_args(args: &[String]) -> Result<ParseArgs, Failure> {
         timeout: Duration::from_millis(timeout_ms),
         max_file_bytes,
         threads,
+        dataflow,
     })
 }
 
@@ -195,6 +200,7 @@ fn parse_command(args: ParseArgs) -> Result<(), Failure> {
         })?;
     let options = ParseOptions {
         timeout: args.timeout,
+        dataflow: args.dataflow,
         ..ParseOptions::default()
     };
     let stdin = io::stdin().lock();

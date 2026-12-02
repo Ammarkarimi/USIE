@@ -9,20 +9,12 @@ import (
 	quality "github.com/ammarkarimi/usie/services/code-quality"
 	orchestrator "github.com/ammarkarimi/usie/services/execution-orchestrator"
 	ingestion "github.com/ammarkarimi/usie/services/repository-ingestion"
+	"github.com/ammarkarimi/usie/services/scanner"
 	analysis "github.com/ammarkarimi/usie/services/semantic-analysis"
 )
 
 // RuleCatalog is the full rule catalog: the engine's rules and the text rules.
-func RuleCatalog(info analysis.Info) []quality.Rule {
-	engine := make([]quality.Rule, 0, len(info.Rules))
-	for _, r := range info.Rules {
-		engine = append(engine, quality.Rule{
-			ID: r.ID, Name: r.Name, Category: r.Category, Severity: r.Severity, Languages: r.Languages,
-			Description: r.Description, Remediation: r.Remediation,
-		})
-	}
-	return quality.Catalog(engine)
-}
+func RuleCatalog(info analysis.Info) []quality.Rule { return scanner.Catalog(info) }
 
 // qualityFindings classifies every rule match of the run, adds duplicated
 // blocks, and marks findings whose fingerprint the baseline does not have.

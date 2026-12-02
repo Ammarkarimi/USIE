@@ -683,9 +683,11 @@ export interface QualityRule {
   category: FindingCategory;
   severity: FindingSeverity;
   languages: string[];
+  /** CWE numbers of the weakness, most specific first; empty when none fits. */
+  cwe: number[];
   description: string;
   remediation: string;
-  source: "engine" | "text";
+  source: "engine" | "text" | "advisory";
 }
 
 export interface GateMetric {

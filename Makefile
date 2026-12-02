@@ -15,7 +15,7 @@ engine:
 	cd engines && cargo build --release --locked
 
 services:
-	go build -o bin/ ./services/api-gateway/cmd/usie-api ./services/execution-orchestrator/cmd/usie-worker
+	go build -o bin/ ./services/api-gateway/cmd/usie-api ./services/execution-orchestrator/cmd/usie-worker ./services/scanner/cmd/usie
 
 web:
 	pnpm install --frozen-lockfile

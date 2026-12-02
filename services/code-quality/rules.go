@@ -12,13 +12,15 @@ import "sort"
 
 // Rule describes one rule of the catalog.
 type Rule struct {
-	ID          string   `json:"id"`
-	Name        string   `json:"name"`
-	Category    string   `json:"category"`
-	Severity    string   `json:"severity"`
-	Languages   []string `json:"languages"`
-	Description string   `json:"description"`
-	Remediation string   `json:"remediation"`
+	ID        string   `json:"id"`
+	Name      string   `json:"name"`
+	Category  string   `json:"category"`
+	Severity  string   `json:"severity"`
+	Languages []string `json:"languages"`
+	// CWE numbers of the weakness, most specific first; empty when none fits.
+	CWE         []int  `json:"cwe"`
+	Description string `json:"description"`
+	Remediation string `json:"remediation"`
 	// engine: syntax-tree rule of the analysis engine. text: line-based rule
 	// of this package.
 	Source string `json:"source"`
@@ -43,14 +45,14 @@ const DuplicationWindow = 10
 
 var textRules = []Rule{
 	{
-		ID: RuleSecret, Name: "Credentials should not be committed", Category: "vulnerability", Severity: "blocker",
+		ID: RuleSecret, CWE: []int{798}, Name: "Credentials should not be committed", Category: "vulnerability", Severity: "blocker",
 		Languages: []string{"any"}, Source: "text",
 		Description: "A value has the exact format of a known credential: AWS access key ID, GitHub, GitLab, npm, Slack, Stripe live, SendGrid, Google API, OpenAI or Anthropic key, Slack webhook URL, or a private key block (a PEM header followed by key data). " +
 			"Checked in every text file that is not vendored or generated, tests included. Values containing EXAMPLE or xxxx are treated as documentation. The value is never stored; findings show only its first characters.",
 		Remediation: "Revoke the credential now, since it is in the repository history, then load it from a secret manager or environment variable.",
 	},
 	{
-		ID: RulePassword, Name: "Passwords and keys should not be hard-coded", Category: "vulnerability", Severity: "critical",
+		ID: RulePassword, CWE: []int{259, 798}, Name: "Passwords and keys should not be hard-coded", Category: "vulnerability", Severity: "critical",
 		Languages: []string{"any"}, Source: "text",
 		Description: "A quoted literal of 6 or more characters is assigned to a name containing password, passwd, secret, api_key, access_key, auth_token, access_token, client_secret or private_key " +
 			"(and, in .env, properties, ini, conf and YAML files, an unquoted value). Placeholders (example, changeme, your…, ${…}, <…>), constant names in capitals, and low-entropy values are ignored. " +
@@ -58,7 +60,7 @@ var textRules = []Rule{
 		Remediation: "Load the value from a secret manager or environment variable. If it was ever a real credential, rotate it.",
 	},
 	{
-		ID: RuleVulnerable, Name: "Dependencies should not have known vulnerabilities", Category: "vulnerability", Severity: "critical",
+		ID: RuleVulnerable, CWE: []int{1395}, Name: "Dependencies should not have known vulnerabilities", Category: "vulnerability", Severity: "critical",
 		Languages: []string{"npm", "PyPI", "Go", "crates.io", "Maven", "NuGet"}, Source: "advisory",
 		Description: "An exact dependency version (pinned in a manifest, or recorded in package-lock.json, yarn.lock, pnpm-lock.yaml, Cargo.lock, poetry.lock, Pipfile.lock or packages.lock.json) is affected by an advisory in the OSV database, which includes GitHub Security Advisories and the ecosystem databases. " +
 			"The finding's severity follows the advisory's GitHub rating (critical, high, moderate, low map to blocker, critical, major, minor; unrated advisories are major). " +
@@ -67,7 +69,7 @@ var textRules = []Rule{
 		Remediation: "Upgrade to a fixed version listed in the advisory, or remove the dependency. If the vulnerable function is not used, record that in a review.",
 	},
 	{
-		ID: RuleDuplicated, Name: "Source code should not be duplicated", Category: "smell", Severity: "minor",
+		ID: RuleDuplicated, CWE: []int{1041}, Name: "Source code should not be duplicated", Category: "smell", Severity: "minor",
 		Languages: []string{"any parsed language"}, Source: "text",
 		Description: "At least 10 consecutive code lines are identical (after trimming whitespace) to lines elsewhere in the repository. Blank lines, comments, braces and import lines are ignored. " +
 			"Only non-test source files of languages the engine parses are compared. Renamed variables hide duplication from this rule.",

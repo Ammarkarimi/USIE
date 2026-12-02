@@ -58,6 +58,18 @@ open it once its analysis is ready.
 With Docker: `docker compose -f infrastructure/docker/compose.yaml up --build`.
 To enable AI answers and Fix with AI, set `OPENAI_API_KEY` in the same shell first.
 
+Scanning in CI or on your machine, without a server: `make build` also builds
+`bin/usie`, which runs the same rules on a directory and writes text, JSON or
+SARIF ([ADR 0017](docs/adr/0017-ci-scanner.md)).
+
+```sh
+bin/usie scan .                                  # findings and a pass/fail result
+bin/usie scan . --format sarif --output usie.sarif   # for GitHub code scanning
+```
+
+It exits with 1 when a bug or vulnerability is at or above `--fail-on`
+(default `critical`). `--offline` skips the dependency check.
+
 Programmatic access: create an API token under Settings, then
 
 ```sh
@@ -122,6 +134,7 @@ services/                    Go services (one module)
   code-quality                 secrets, duplication, findings, quality gates
   transformation               AI change proposals: edits, validation, diff
   verification                 sandboxed build-and-test profiles (bubblewrap)
+  scanner                      local scans, text/JSON/SARIF reports, the usie CLI
 internal/                    pipeline, data access, platform packages
 database/migrations          SQL schema
 apps/web                     React + TypeScript web application
@@ -130,6 +143,7 @@ packages/design-system       shared components and design tokens
 infrastructure/docker        container image and compose file
 docs/                        architecture, ADRs, specifications, security, operations
 scripts/                     test database, dev runner
+evaluation/                  benchmarks, scorers and results (see its README)
 ```
 
 ## Testing

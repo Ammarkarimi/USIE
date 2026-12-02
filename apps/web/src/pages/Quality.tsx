@@ -455,6 +455,13 @@ function FindingRow({ f, repoId, versionId, rule, baseline, expanded, onToggle, 
                 <div className="space-y-1">
                   <p><span className="font-medium">What the rule matches: </span><span className="text-muted">{rule.description}</span></p>
                   <p><span className="font-medium">How to fix: </span><span className="text-muted">{rule.remediation}</span></p>
+                  {(rule.cwe ?? []).length > 0 && (
+                    <p><span className="font-medium">Weakness: </span>
+                      {(rule.cwe ?? []).map((n, i) => (
+                        <span key={n}>{i > 0 && ", "}<a className="text-accent hover:underline" href={`https://cwe.mitre.org/data/definitions/${n}.html`} target="_blank" rel="noreferrer">CWE-{n}</a></span>
+                      ))}
+                    </p>
+                  )}
                 </div>
               ) : <p className="text-muted">Rule {f.rule} is not described by this server.</p>)}
               {expanded && f.review?.comment && <p><span className="font-medium">Review comment: </span><span className="text-muted">{f.review.comment}</span></p>}

@@ -17,3 +17,5 @@
 | [0013](0013-code-quality.md) | Rule-based code quality checks in the engine, reviews by fingerprint | accepted |
 | [0014](0014-github-integration.md) | GitHub App for private repositories, push analysis and pull request checks | accepted |
 | [0015](0015-billing.md) | Subscription plans with Stripe, enforced by the API | accepted |
+| [0016](0016-data-flow-analysis.md) | Intra-file taint analysis with constant propagation, starting with Python | accepted |
+| [0017](0017-ci-scanner.md) | A command-line scanner for CI with SARIF output | accepted |

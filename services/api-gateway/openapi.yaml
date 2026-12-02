@@ -6050,6 +6050,11 @@ components:
           type: "array"
           items:
             type: "string"
+        cwe:
+          type: "array"
+          description: "CWE numbers of the weakness, most specific first; empty when none fits."
+          items:
+            type: "integer"
         description:
           type: "string"
         remediation:
@@ -6059,6 +6064,7 @@ components:
           enum:
             - "engine"
             - "text"
+            - "advisory"
       additionalProperties: false
     GateMetric:
       type: "object"

@@ -35,6 +35,9 @@ pub struct ParseOptions {
     /// Wall-clock budget for the tree-sitter parse of one file.
     pub timeout: Duration,
     pub limits: Limits,
+    /// Run the data-flow analysis with the rules. Off leaves the syntactic
+    /// rules only, to measure what data-flow adds.
+    pub dataflow: bool,
 }
 
 impl Default for ParseOptions {
@@ -42,6 +45,7 @@ impl Default for ParseOptions {
         ParseOptions {
             timeout: Duration::from_secs(10),
             limits: Limits::default(),
+            dataflow: true,
         }
     }
 }

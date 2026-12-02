@@ -28,7 +28,7 @@ const finding = {
   message: "`cursor.execute` receives SQL built by interpolation. Use query parameters instead.", function: "remove",
   fingerprint: "0123456789abcdef0123456789abcdef", is_new: true, in_test: false, status: "open", review: null,
 };
-const rules = [{ id: "sql-injection", name: "SQL queries should not be built from untrusted strings", category: "vulnerability", severity: "critical", languages: ["python"],
+const rules = [{ id: "sql-injection", name: "SQL queries should not be built from untrusted strings", category: "vulnerability", severity: "critical", languages: ["python"], cwe: [89],
   description: "A database query method receives SQL built by concatenation.", remediation: "Pass values as query parameters.", source: "engine" }];
 const metrics = [{ metric: "new_vulnerabilities", description: "Open vulnerabilities not present in the previous version", new_code: true },
   { metric: "blocker_findings", description: "Open findings of blocker severity, any category", new_code: false }];
@@ -100,6 +100,7 @@ describe("quality page", () => {
     // Expanding shows what the rule matches.
     fireEvent.click(screen.getByText(finding.message));
     expect(screen.getByText(/A database query method receives SQL/)).toBeTruthy();
+    expect(screen.getByRole("link", { name: "CWE-89" }).getAttribute("href")).toBe("https://cwe.mitre.org/data/definitions/89.html");
 
     fireEvent.click(screen.getByRole("button", { name: "False positive" }));
     const comment = screen.getByLabelText("Review comment") as HTMLInputElement;
