@@ -10,9 +10,9 @@
   "times": {
    "Bandit": 3.34,
    "Semgrep_OSS": 30.72,
-   "USIE_baseline": 2.72,
-   "USIE_dataflow": 2.68,
-   "USIE_syntactic": 2.69
+   "USIE_baseline": 5.46,
+   "USIE_dataflow": 3.61,
+   "USIE_syntactic": 3.73
   },
   "tools": {
    "bandit": "1.9.4",
@@ -20,7 +20,7 @@
    "usie": "0.1.0"
   },
   "usie_baseline_commit": "a1bd0f9911b986fe29a87bd485eb2a70d4ceb8cb",
-  "usie_commit": "d1a12c8d8688f14b721e82db9ae594affee1f07e"
+  "usie_commit": "2d033c4782900412743707f05fc811e89f00e6f8"
  },
  "tools": {
   "Bandit 1.9.4": {

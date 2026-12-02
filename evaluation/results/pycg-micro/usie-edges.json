@@ -1,0 +1,8804 @@
+{
+ "args/arguments_that_cannot_bind": {
+  "status": "ok",
+  "seconds": 0.006612195,
+  "edges": [
+   [
+    "main",
+    "main.make",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "args/assigned_call": {
+  "status": "ok",
+  "seconds": 0.008343398,
+  "edges": [
+   [
+    "main",
+    "main.func",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "args/bound_method": {
+  "status": "ok",
+  "seconds": 0.005487859,
+  "edges": [
+   [
+    "main",
+    "main.run",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "args/call": {
+  "status": "ok",
+  "seconds": 0.004312351,
+  "edges": [
+   [
+    "main",
+    "main.func",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "args/call_site_unpacking": {
+  "status": "ok",
+  "seconds": 0.00550978,
+  "edges": [
+   [
+    "main",
+    "main.call_first",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "args/default_bound_at_definition": {
+  "status": "ok",
+  "seconds": 0.005272047,
+  "edges": [
+   [
+    "main",
+    "main.run",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "args/default_call_result": {
+  "status": "ok",
+  "seconds": 0.00671945,
+  "edges": [
+   [
+    "main",
+    "main.make",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.run",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "args/default_lambda": {
+  "status": "ok",
+  "seconds": 0.005809121,
+  "edges": [
+   [
+    "main",
+    "main.run",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "args/forward_star_args": {
+  "status": "ok",
+  "seconds": 0.00785825,
+  "edges": [
+   [
+    "main",
+    "main.wrapper",
+    "confirmed"
+   ],
+   [
+    "main.wrapper",
+    "main.target",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "args/imported_assigned_call": {
+  "status": "ok",
+  "seconds": 0.011568798,
+  "edges": [
+   [
+    "main",
+    "to_import.func",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "args/imported_call": {
+  "status": "ok",
+  "seconds": 0.006690417,
+  "edges": [
+   [
+    "main",
+    "to_import.func",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "args/keyword_only": {
+  "status": "ok",
+  "seconds": 0.005934093,
+  "edges": [
+   [
+    "main",
+    "main.run",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "args/mixed_kinds": {
+  "status": "ok",
+  "seconds": 0.005729274,
+  "edges": [
+   [
+    "main",
+    "main.run",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "args/multiple_unpacking_call": {
+  "status": "ok",
+  "seconds": 0.005111488,
+  "edges": [
+   [
+    "main",
+    "main.run",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "args/mutable_default_shared": {
+  "status": "ok",
+  "seconds": 0.004121773,
+  "edges": [
+   [
+    "main",
+    "main.register",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "args/nested_call": {
+  "status": "ok",
+  "seconds": 0.004787411,
+  "edges": [
+   [
+    "main",
+    "main.c",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "args/param_call": {
+  "status": "ok",
+  "seconds": 0.005023008,
+  "edges": [
+   [
+    "main",
+    "main.func",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.func2",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "args/passed_through_layers": {
+  "status": "ok",
+  "seconds": 0.004333359,
+  "edges": [
+   [
+    "main",
+    "main.outer",
+    "confirmed"
+   ],
+   [
+    "main.middle",
+    "main.inner",
+    "confirmed"
+   ],
+   [
+    "main.outer",
+    "main.middle",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "args/positional_only_kwargs_collision": {
+  "status": "ok",
+  "seconds": 0.006718581,
+  "edges": [
+   [
+    "main",
+    "main.run",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "args/star_args_index": {
+  "status": "ok",
+  "seconds": 0.00707074,
+  "edges": [
+   [
+    "main",
+    "main.call_second",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "args/star_args_param": {
+  "status": "ok",
+  "seconds": 0.004372664,
+  "edges": [
+   [
+    "main",
+    "main.call_all",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "args/star_args_returned": {
+  "status": "ok",
+  "seconds": 0.006004426,
+  "edges": [
+   [
+    "main",
+    "main.a",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.first",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "assignments/annotated": {
+  "status": "ok",
+  "seconds": 0.005716538,
+  "edges": [
+   [
+    "main",
+    "main.handler",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "assignments/attribute_target": {
+  "status": "ok",
+  "seconds": 0.0055098,
+  "edges": [],
+  "external": 0
+ },
+ "assignments/augmented_list_in_place": {
+  "status": "ok",
+  "seconds": 0.005958775,
+  "edges": [],
+  "external": 0
+ },
+ "assignments/augmented_tuple_rebinds": {
+  "status": "ok",
+  "seconds": 0.005093233,
+  "edges": [],
+  "external": 0
+ },
+ "assignments/boolean_operators": {
+  "status": "ok",
+  "seconds": 0.009577217,
+  "edges": [
+   [
+    "main",
+    "main.first",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.second",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.third",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "assignments/chained": {
+  "status": "ok",
+  "seconds": 0.004849985,
+  "edges": [
+   [
+    "main",
+    "main.a",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.b",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "assignments/conditional_expression": {
+  "status": "ok",
+  "seconds": 0.008201031,
+  "edges": [
+   [
+    "main",
+    "main.handler",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "assignments/del_then_rebind": {
+  "status": "ok",
+  "seconds": 0.005051745,
+  "edges": [
+   [
+    "main",
+    "main.handler",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "assignments/global_rebind": {
+  "status": "ok",
+  "seconds": 0.006253199,
+  "edges": [
+   [
+    "main",
+    "main.handler",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.install",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "assignments/multiple_targets_mixed": {
+  "status": "ok",
+  "seconds": 0.005367552,
+  "edges": [],
+  "external": 0
+ },
+ "assignments/nonlocal_rebind": {
+  "status": "ok",
+  "seconds": 0.011315651,
+  "edges": [
+   [
+    "main",
+    "main.outer",
+    "confirmed"
+   ],
+   [
+    "main.outer",
+    "main.outer.install",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "assignments/recursive_tuple": {
+  "status": "ok",
+  "seconds": 0.005640962,
+  "edges": [
+   [
+    "main",
+    "main.a",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.b",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.c",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.d",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.e",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.f",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "assignments/starred": {
+  "status": "ok",
+  "seconds": 0.006575286,
+  "edges": [
+   [
+    "main",
+    "main.a",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.c",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "assignments/swap": {
+  "status": "ok",
+  "seconds": 0.006090911,
+  "edges": [
+   [
+    "main",
+    "main.a",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "assignments/tuple": {
+  "status": "ok",
+  "seconds": 0.007510378,
+  "edges": [
+   [
+    "main",
+    "main.a",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.b",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.c",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.d",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.e",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "assignments/unpack_returned_tuple": {
+  "status": "ok",
+  "seconds": 0.007475041,
+  "edges": [
+   [
+    "main",
+    "main.pair",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.second",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "assignments/walrus": {
+  "status": "ok",
+  "seconds": 0.005605436,
+  "edges": [
+   [
+    "main",
+    "main.pick",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "async/aiter_anext": {
+  "status": "ok",
+  "seconds": 0.013532958,
+  "edges": [
+   [
+    "main",
+    "main.start",
+    "confirmed"
+   ],
+   [
+    "main.start",
+    "main.ticks",
+    "confirmed"
+   ]
+  ],
+  "external": 1
+ },
+ "async/async_comprehension": {
+  "status": "ok",
+  "seconds": 0.007232701,
+  "edges": [
+   [
+    "main",
+    "main.start",
+    "confirmed"
+   ],
+   [
+    "main.start",
+    "main.double",
+    "confirmed"
+   ],
+   [
+    "main.start",
+    "main.numbers",
+    "confirmed"
+   ]
+  ],
+  "external": 1
+ },
+ "async/async_for": {
+  "status": "ok",
+  "seconds": 0.005551419,
+  "edges": [
+   [
+    "main",
+    "main.start",
+    "confirmed"
+   ],
+   [
+    "main.start",
+    "main.Countdown.__init__",
+    "confirmed"
+   ]
+  ],
+  "external": 1
+ },
+ "async/async_generator": {
+  "status": "ok",
+  "seconds": 0.005086245,
+  "edges": [
+   [
+    "main",
+    "main.start",
+    "confirmed"
+   ],
+   [
+    "main.start",
+    "main.handlers",
+    "confirmed"
+   ]
+  ],
+  "external": 1
+ },
+ "async/async_generator_expression": {
+  "status": "ok",
+  "seconds": 0.006849241,
+  "edges": [
+   [
+    "main",
+    "main.start",
+    "confirmed"
+   ],
+   [
+    "main.start",
+    "main.wait",
+    "confirmed"
+   ]
+  ],
+  "external": 1
+ },
+ "async/async_generator_methods": {
+  "status": "ok",
+  "seconds": 0.006360568,
+  "edges": [
+   [
+    "main",
+    "main.start",
+    "confirmed"
+   ],
+   [
+    "main.start",
+    "main.ticks",
+    "confirmed"
+   ],
+   [
+    "main.ticks",
+    "main.cleanup",
+    "confirmed"
+   ]
+  ],
+  "external": 1
+ },
+ "async/async_with": {
+  "status": "ok",
+  "seconds": 0.011624212,
+  "edges": [
+   [
+    "main",
+    "main.start",
+    "confirmed"
+   ],
+   [
+    "main.start",
+    "main.Session.query",
+    "inferred"
+   ]
+  ],
+  "external": 1
+ },
+ "async/await_call": {
+  "status": "ok",
+  "seconds": 0.00539981,
+  "edges": [
+   [
+    "main",
+    "main.process",
+    "confirmed"
+   ],
+   [
+    "main.process",
+    "main.fetch",
+    "confirmed"
+   ]
+  ],
+  "external": 1
+ },
+ "async/awaitable_object": {
+  "status": "ok",
+  "seconds": 0.006462031,
+  "edges": [
+   [
+    "main",
+    "main.start",
+    "confirmed"
+   ],
+   [
+    "main.Deferred.__await__",
+    "main.Deferred.__await__",
+    "inferred"
+   ],
+   [
+    "main.Deferred.__await__",
+    "main.compute",
+    "confirmed"
+   ]
+  ],
+  "external": 1
+ },
+ "async/call_soon_callback": {
+  "status": "ok",
+  "seconds": 0.005858388,
+  "edges": [
+   [
+    "main",
+    "main.start",
+    "confirmed"
+   ]
+  ],
+  "external": 2
+ },
+ "async/coroutine_awaited_later": {
+  "status": "ok",
+  "seconds": 0.005494432,
+  "edges": [
+   [
+    "main",
+    "main.start",
+    "confirmed"
+   ],
+   [
+    "main.start",
+    "main.fetch",
+    "confirmed"
+   ],
+   [
+    "main.start",
+    "main.wait_for_it",
+    "confirmed"
+   ]
+  ],
+  "external": 1
+ },
+ "async/coroutine_not_awaited": {
+  "status": "ok",
+  "seconds": 0.005374601,
+  "edges": [
+   [
+    "main",
+    "main.start",
+    "confirmed"
+   ],
+   [
+    "main.start",
+    "main.task",
+    "confirmed"
+   ],
+   [
+    "main.task",
+    "main.side_effect",
+    "confirmed"
+   ]
+  ],
+  "external": 1
+ },
+ "async/create_task": {
+  "status": "ok",
+  "seconds": 0.007413355,
+  "edges": [
+   [
+    "main",
+    "main.start",
+    "confirmed"
+   ],
+   [
+    "main.start",
+    "main.work",
+    "confirmed"
+   ],
+   [
+    "main.work",
+    "main.helper",
+    "confirmed"
+   ]
+  ],
+  "external": 2
+ },
+ "async/explicit_event_loop": {
+  "status": "ok",
+  "seconds": 0.005512248,
+  "edges": [
+   [
+    "main",
+    "main.start",
+    "confirmed"
+   ]
+  ],
+  "external": 1
+ },
+ "async/gather": {
+  "status": "ok",
+  "seconds": 0.005524312,
+  "edges": [
+   [
+    "main",
+    "main.start",
+    "confirmed"
+   ],
+   [
+    "main.start",
+    "main.first",
+    "confirmed"
+   ],
+   [
+    "main.start",
+    "main.second",
+    "confirmed"
+   ]
+  ],
+  "external": 2
+ },
+ "async/sync_async_bridge": {
+  "status": "ok",
+  "seconds": 0.005588477,
+  "edges": [
+   [
+    "main",
+    "main.run_sync",
+    "confirmed"
+   ],
+   [
+    "main.load",
+    "main.parse",
+    "confirmed"
+   ],
+   [
+    "main.run_sync",
+    "main.load",
+    "confirmed"
+   ]
+  ],
+  "external": 1
+ },
+ "async/task_group": {
+  "status": "ok",
+  "seconds": 0.007567494,
+  "edges": [
+   [
+    "main",
+    "main.start",
+    "confirmed"
+   ],
+   [
+    "main.start",
+    "main.work",
+    "confirmed"
+   ]
+  ],
+  "external": 2
+ },
+ "builtins/bound_method_callback": {
+  "status": "ok",
+  "seconds": 0.005668715,
+  "edges": [],
+  "external": 0
+ },
+ "builtins/builtin_as_callback": {
+  "status": "ok",
+  "seconds": 0.006714601,
+  "edges": [],
+  "external": 0
+ },
+ "builtins/constructors": {
+  "status": "ok",
+  "seconds": 0.008630529,
+  "edges": [],
+  "external": 0
+ },
+ "builtins/exit_by_bare_name": {
+  "status": "ok",
+  "seconds": 0.004872803,
+  "edges": [
+   [
+    "main",
+    "main.stop",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "builtins/filter_callback": {
+  "status": "ok",
+  "seconds": 0.004563277,
+  "edges": [],
+  "external": 0
+ },
+ "builtins/filter_elements": {
+  "status": "ok",
+  "seconds": 0.005654279,
+  "edges": [
+   [
+    "main.is_ready",
+    "main.Task.ready",
+    "inferred"
+   ]
+  ],
+  "external": 0
+ },
+ "builtins/function_passed_not_called": {
+  "status": "ok",
+  "seconds": 0.004862944,
+  "edges": [],
+  "external": 0
+ },
+ "builtins/functions": {
+  "status": "ok",
+  "seconds": 0.005115046,
+  "edges": [],
+  "external": 0
+ },
+ "builtins/functions_through_iterators": {
+  "status": "ok",
+  "seconds": 0.005744595,
+  "edges": [
+   [
+    "main",
+    "main.via_enumerate",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.via_reversed",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.via_zip",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "builtins/functools_partial": {
+  "status": "ok",
+  "seconds": 0.006203672,
+  "edges": [
+   [
+    "main",
+    "main.hello",
+    "confirmed"
+   ]
+  ],
+  "external": 1
+ },
+ "builtins/functools_reduce": {
+  "status": "ok",
+  "seconds": 0.00910534,
+  "edges": [],
+  "external": 1
+ },
+ "builtins/iter_callable_sentinel": {
+  "status": "ok",
+  "seconds": 0.005312235,
+  "edges": [],
+  "external": 0
+ },
+ "builtins/iter_next_protocol": {
+  "status": "ok",
+  "seconds": 0.004967164,
+  "edges": [],
+  "external": 0
+ },
+ "builtins/itertools_callbacks": {
+  "status": "ok",
+  "seconds": 0.005234762,
+  "edges": [],
+  "external": 1
+ },
+ "builtins/lambda_key": {
+  "status": "ok",
+  "seconds": 0.004827912,
+  "edges": [
+   [
+    "main",
+    "main.weight",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "builtins/length_hint": {
+  "status": "ok",
+  "seconds": 0.008531385,
+  "edges": [
+   [
+    "main",
+    "main.converted",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.displayed",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.extended",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.ordered",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.unpacked",
+    "confirmed"
+   ],
+   [
+    "main.unpacked",
+    "main.collect",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "builtins/list_sort_key": {
+  "status": "ok",
+  "seconds": 0.005361924,
+  "edges": [],
+  "external": 0
+ },
+ "builtins/map": {
+  "status": "ok",
+  "seconds": 0.005915929,
+  "edges": [
+   [
+    "main.func2",
+    "main.func",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "builtins/map_class": {
+  "status": "ok",
+  "seconds": 0.007961021,
+  "edges": [],
+  "external": 0
+ },
+ "builtins/map_not_consumed": {
+  "status": "ok",
+  "seconds": 0.005674809,
+  "edges": [],
+  "external": 0
+ },
+ "builtins/method_chain": {
+  "status": "ok",
+  "seconds": 0.005792674,
+  "edges": [],
+  "external": 0
+ },
+ "builtins/method_on_returned_value": {
+  "status": "ok",
+  "seconds": 0.005110235,
+  "edges": [
+   [
+    "main",
+    "main.make_list",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.make_name",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "builtins/methods_on_variables": {
+  "status": "ok",
+  "seconds": 0.005029462,
+  "edges": [],
+  "external": 0
+ },
+ "builtins/min_max_key": {
+  "status": "ok",
+  "seconds": 0.005299051,
+  "edges": [
+   [
+    "main",
+    "main.last_by_name",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.youngest",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "builtins/same_method_name_builtin_and_snippet": {
+  "status": "ok",
+  "seconds": 0.007087411,
+  "edges": [
+   [
+    "main",
+    "main.use_list",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.use_stack",
+    "confirmed"
+   ],
+   [
+    "main.use_stack",
+    "main.Stack.__init__",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "builtins/sorted_key": {
+  "status": "ok",
+  "seconds": 0.005684373,
+  "edges": [],
+  "external": 0
+ },
+ "builtins/types": {
+  "status": "ok",
+  "seconds": 0.005281142,
+  "edges": [],
+  "external": 0
+ },
+ "classes/assigned_call": {
+  "status": "ok",
+  "seconds": 0.005560512,
+  "edges": [
+   [
+    "main",
+    "main.b",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "classes/assigned_self_call": {
+  "status": "ok",
+  "seconds": 0.005739238,
+  "edges": [
+   [
+    "main",
+    "main.MyClass.func2",
+    "inferred"
+   ],
+   [
+    "main.MyClass.func2",
+    "main.MyClass.func1",
+    "inferred"
+   ]
+  ],
+  "external": 0
+ },
+ "classes/base_class_attr": {
+  "status": "ok",
+  "seconds": 0.005980925,
+  "edges": [
+   [
+    "main",
+    "main.A.B.bfunc",
+    "inferred"
+   ],
+   [
+    "main",
+    "main.C.cfunc",
+    "inferred"
+   ]
+  ],
+  "external": 0
+ },
+ "classes/base_class_calls_child": {
+  "status": "ok",
+  "seconds": 0.006796767,
+  "edges": [
+   [
+    "main",
+    "main.A.func",
+    "inferred"
+   ],
+   [
+    "main",
+    "main.B.__init__",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.C.__init__",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "classes/call": {
+  "status": "ok",
+  "seconds": 0.007987781,
+  "edges": [
+   [
+    "main",
+    "main.MyClass.func",
+    "inferred"
+   ]
+  ],
+  "external": 0
+ },
+ "classes/call_dunder": {
+  "status": "ok",
+  "seconds": 0.005592101,
+  "edges": [
+   [
+    "main",
+    "main.apply",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "classes/class_as_value": {
+  "status": "ok",
+  "seconds": 0.005843627,
+  "edges": [
+   [
+    "main",
+    "main.build",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "classes/class_attribute_function": {
+  "status": "ok",
+  "seconds": 0.009022322,
+  "edges": [
+   [
+    "main",
+    "main.Widget.show",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "classes/class_body_calls": {
+  "status": "ok",
+  "seconds": 0.006947286,
+  "edges": [
+   [
+    "main",
+    "main.build",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.compute",
+    "confirmed"
+   ],
+   [
+    "main.build",
+    "main.compute",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "classes/class_decorator": {
+  "status": "ok",
+  "seconds": 0.007830633,
+  "edges": [],
+  "external": 0
+ },
+ "classes/class_getitem": {
+  "status": "ok",
+  "seconds": 0.004335686,
+  "edges": [
+   [
+    "main.Registry.__class_getitem__",
+    "main.lookup",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "classes/classmethod_alternative_constructor": {
+  "status": "ok",
+  "seconds": 0.005604996,
+  "edges": [
+   [
+    "main",
+    "main.Shape.unit",
+    "probable"
+   ],
+   [
+    "main.Shape.unit",
+    "main.Shape.__init__",
+    "probable"
+   ]
+  ],
+  "external": 0
+ },
+ "classes/classmethod_on_instance": {
+  "status": "ok",
+  "seconds": 0.005439702,
+  "edges": [
+   [
+    "main",
+    "main.Counter.increment",
+    "confirmed"
+   ],
+   [
+    "main.Counter.increment",
+    "main.Counter.report",
+    "probable"
+   ]
+  ],
+  "external": 0
+ },
+ "classes/del_on_last_reference": {
+  "status": "ok",
+  "seconds": 0.00680711,
+  "edges": [
+   [
+    "main.Resource.__del__",
+    "main.release",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "classes/direct_call": {
+  "status": "ok",
+  "seconds": 0.006089195,
+  "edges": [
+   [
+    "main",
+    "main.MyClass.__init__",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.MyClass.func",
+    "inferred"
+   ]
+  ],
+  "external": 0
+ },
+ "classes/imported_attr_access": {
+  "status": "ok",
+  "seconds": 0.005599215,
+  "edges": [
+   [
+    "main",
+    "to_import.func",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "classes/imported_call": {
+  "status": "ok",
+  "seconds": 0.00620054,
+  "edges": [
+   [
+    "main",
+    "to_import.MyClass.__init__",
+    "confirmed"
+   ],
+   [
+    "main",
+    "to_import.MyClass.func",
+    "inferred"
+   ]
+  ],
+  "external": 0
+ },
+ "classes/imported_call_without_init": {
+  "status": "ok",
+  "seconds": 0.004718155,
+  "edges": [
+   [
+    "main",
+    "to_import.MyClass.func",
+    "inferred"
+   ]
+  ],
+  "external": 0
+ },
+ "classes/imported_nested_attr_access": {
+  "status": "ok",
+  "seconds": 0.005227405,
+  "edges": [],
+  "external": 1
+ },
+ "classes/init_subclass": {
+  "status": "ok",
+  "seconds": 0.006052525,
+  "edges": [],
+  "external": 0
+ },
+ "classes/instance": {
+  "status": "ok",
+  "seconds": 0.004959492,
+  "edges": [
+   [
+    "main",
+    "main.MyClass.__init__",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.MyClass.func",
+    "inferred"
+   ]
+  ],
+  "external": 0
+ },
+ "classes/instance_attribute_outside_init": {
+  "status": "ok",
+  "seconds": 0.005001215,
+  "edges": [
+   [
+    "main",
+    "main.Alarm.configure",
+    "inferred"
+   ],
+   [
+    "main",
+    "main.Alarm.trigger",
+    "inferred"
+   ]
+  ],
+  "external": 0
+ },
+ "classes/instance_attribute_shadows_method": {
+  "status": "ok",
+  "seconds": 0.005331748,
+  "edges": [
+   [
+    "main",
+    "main.Speaker.speak",
+    "inferred"
+   ]
+  ],
+  "external": 0
+ },
+ "classes/local_class": {
+  "status": "ok",
+  "seconds": 0.004875511,
+  "edges": [
+   [
+    "main",
+    "main.counter_class",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.make_counter",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.make_counter.Counter.increment",
+    "inferred"
+   ]
+  ],
+  "external": 0
+ },
+ "classes/method_assigned_after_creation": {
+  "status": "ok",
+  "seconds": 0.00809483,
+  "edges": [
+   [
+    "main",
+    "main.Report.render",
+    "inferred"
+   ]
+  ],
+  "external": 0
+ },
+ "classes/method_chaining": {
+  "status": "ok",
+  "seconds": 0.004992208,
+  "edges": [
+   [
+    "main",
+    "main.Query.run",
+    "inferred"
+   ],
+   [
+    "main",
+    "main.Query.select",
+    "inferred"
+   ],
+   [
+    "main",
+    "main.Query.where",
+    "inferred"
+   ]
+  ],
+  "external": 0
+ },
+ "classes/nested_call": {
+  "status": "ok",
+  "seconds": 0.005006434,
+  "edges": [
+   [
+    "main",
+    "main.MyClass.func",
+    "inferred"
+   ],
+   [
+    "main.MyClass.func",
+    "main.MyClass.func.nested",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "classes/nested_class": {
+  "status": "ok",
+  "seconds": 0.00756975,
+  "edges": [
+   [
+    "main",
+    "main.Outer.Inner.work",
+    "inferred"
+   ],
+   [
+    "main",
+    "main.Outer.make",
+    "inferred"
+   ],
+   [
+    "main.Outer.make",
+    "main.Outer.Inner.__init__",
+    "probable"
+   ]
+  ],
+  "external": 0
+ },
+ "classes/nested_class_calls": {
+  "status": "ok",
+  "seconds": 0.011454659,
+  "edges": [
+   [
+    "main",
+    "main.A.__init__",
+    "confirmed"
+   ],
+   [
+    "main.A.func",
+    "main.B.__init__",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "classes/new_and_init": {
+  "status": "ok",
+  "seconds": 0.004896635,
+  "edges": [
+   [
+    "main",
+    "main.Point.__init__",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "classes/new_returns_other_class": {
+  "status": "ok",
+  "seconds": 0.004965049,
+  "edges": [
+   [
+    "main",
+    "main.Proxy.__init__",
+    "confirmed"
+   ],
+   [
+    "main.Proxy.__new__",
+    "main.Real.__init__",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "classes/new_shared_by_subclasses": {
+  "status": "ok",
+  "seconds": 0.007497794,
+  "edges": [],
+  "external": 0
+ },
+ "classes/new_without_init": {
+  "status": "ok",
+  "seconds": 0.006490336,
+  "edges": [
+   [
+    "main",
+    "main.Token.text",
+    "inferred"
+   ]
+  ],
+  "external": 0
+ },
+ "classes/parameter_call": {
+  "status": "ok",
+  "seconds": 0.005303201,
+  "edges": [
+   [
+    "main",
+    "main.MyClass.func1",
+    "inferred"
+   ]
+  ],
+  "external": 0
+ },
+ "classes/per_instance_attributes": {
+  "status": "ok",
+  "seconds": 0.006251746,
+  "edges": [
+   [
+    "main",
+    "main.Button.__init__",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.Button.click",
+    "inferred"
+   ]
+  ],
+  "external": 0
+ },
+ "classes/private_name_mangling": {
+  "status": "ok",
+  "seconds": 0.00487208,
+  "edges": [
+   [
+    "main",
+    "main.Base.run",
+    "inferred"
+   ],
+   [
+    "main.Base.run",
+    "main.Base.__step",
+    "probable"
+   ]
+  ],
+  "external": 0
+ },
+ "classes/return_call": {
+  "status": "ok",
+  "seconds": 0.005953459,
+  "edges": [
+   [
+    "main",
+    "main.MyClass.func1",
+    "inferred"
+   ],
+   [
+    "main",
+    "main.b",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "classes/return_call_direct": {
+  "status": "ok",
+  "seconds": 0.007777879,
+  "edges": [
+   [
+    "main",
+    "main.MyClass.func1",
+    "inferred"
+   ]
+  ],
+  "external": 0
+ },
+ "classes/same_method_name_unrelated_classes": {
+  "status": "ok",
+  "seconds": 0.004740243,
+  "edges": [
+   [
+    "main",
+    "main.talk",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "classes/self_assign_func": {
+  "status": "ok",
+  "seconds": 0.004952518,
+  "edges": [
+   [
+    "main",
+    "main.B.__init__",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "classes/self_assignment": {
+  "status": "ok",
+  "seconds": 0.005332499,
+  "edges": [
+   [
+    "main",
+    "main.A.__init__",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.A.func",
+    "inferred"
+   ]
+  ],
+  "external": 0
+ },
+ "classes/self_call": {
+  "status": "ok",
+  "seconds": 0.005292124,
+  "edges": [
+   [
+    "main",
+    "main.MyClass.__init__",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.MyClass.func2",
+    "inferred"
+   ],
+   [
+    "main.MyClass.__init__",
+    "main.MyClass.func1",
+    "probable"
+   ],
+   [
+    "main.MyClass.func2",
+    "main.MyClass.func1",
+    "probable"
+   ]
+  ],
+  "external": 0
+ },
+ "classes/self_class_call": {
+  "status": "ok",
+  "seconds": 0.005685701,
+  "edges": [
+   [
+    "main",
+    "main.Leaf.__init__",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "classes/slots_attribute_function": {
+  "status": "ok",
+  "seconds": 0.006667203,
+  "edges": [
+   [
+    "main",
+    "main.Task.__init__",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.Task.finish",
+    "inferred"
+   ]
+  ],
+  "external": 0
+ },
+ "classes/slots_skip_getattr": {
+  "status": "ok",
+  "seconds": 0.005325983,
+  "edges": [
+   [
+    "main",
+    "main.Lazy.__init__",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.Lazy.run",
+    "inferred"
+   ]
+  ],
+  "external": 0
+ },
+ "classes/static_method_call": {
+  "status": "ok",
+  "seconds": 0.008886982,
+  "edges": [
+   [
+    "main",
+    "main.MyClass.func",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "classes/staticmethod_call_form": {
+  "status": "ok",
+  "seconds": 0.006155945,
+  "edges": [
+   [
+    "main",
+    "main.Formatter.clean",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.Formatter.run",
+    "inferred"
+   ],
+   [
+    "main.Formatter.run",
+    "main.Formatter.clean",
+    "probable"
+   ]
+  ],
+  "external": 0
+ },
+ "classes/subclasses_listing": {
+  "status": "ok",
+  "seconds": 0.007458273,
+  "edges": [
+   [
+    "main",
+    "main.total",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "classes/super_class_return": {
+  "status": "ok",
+  "seconds": 0.00455131,
+  "edges": [
+   [
+    "main",
+    "main.B.func2",
+    "inferred"
+   ],
+   [
+    "main",
+    "main.fn",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "classes/super_outside_class": {
+  "status": "ok",
+  "seconds": 0.005098835,
+  "edges": [
+   [
+    "main",
+    "main.Results.__init__",
+    "confirmed"
+   ],
+   [
+    "main.Results.__init__",
+    "main.Mixin.__init__",
+    "probable"
+   ]
+  ],
+  "external": 0
+ },
+ "classes/tuple_assignment": {
+  "status": "ok",
+  "seconds": 0.007188744,
+  "edges": [
+   [
+    "main",
+    "main.MyClass.__init__",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.MyClass2.__init__",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.c",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.d",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.e",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "classes/type_of_instance_call": {
+  "status": "ok",
+  "seconds": 0.005375147,
+  "edges": [
+   [
+    "main",
+    "main.Child.__init__",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.duplicate",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "classes/unbound_method_call": {
+  "status": "ok",
+  "seconds": 0.006931273,
+  "edges": [
+   [
+    "main",
+    "main.Base.greet",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "closures/captured_parameter": {
+  "status": "ok",
+  "seconds": 0.005203083,
+  "edges": [
+   [
+    "main",
+    "main.handler",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.make",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "closures/cell_rebound_after_definition": {
+  "status": "ok",
+  "seconds": 0.005556513,
+  "edges": [
+   [
+    "main",
+    "main.outer",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "closures/early_binding_default": {
+  "status": "ok",
+  "seconds": 0.005440879,
+  "edges": [
+   [
+    "main",
+    "main.build",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "closures/factory_choice": {
+  "status": "ok",
+  "seconds": 0.006222338,
+  "edges": [
+   [
+    "main",
+    "main.make",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.op",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "closures/late_binding_loop": {
+  "status": "ok",
+  "seconds": 0.005241632,
+  "edges": [
+   [
+    "main",
+    "main.build",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "closures/nested_wrappers": {
+  "status": "ok",
+  "seconds": 0.007470203,
+  "edges": [
+   [
+    "main",
+    "main.wrap",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.wrapped",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "closures/nonlocal_state": {
+  "status": "ok",
+  "seconds": 0.006105336,
+  "edges": [
+   [
+    "main",
+    "main.call",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.make",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.swap",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "closures/recursive_inner": {
+  "status": "ok",
+  "seconds": 0.005218979,
+  "edges": [
+   [
+    "main",
+    "main.outer",
+    "confirmed"
+   ],
+   [
+    "main.outer",
+    "main.outer.countdown",
+    "confirmed"
+   ],
+   [
+    "main.outer.countdown",
+    "main.func1",
+    "confirmed"
+   ],
+   [
+    "main.outer.countdown",
+    "main.outer.countdown",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "closures/separate_instances": {
+  "status": "ok",
+  "seconds": 0.00563906,
+  "edges": [
+   [
+    "main",
+    "main.first",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.make",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "closures/two_level_capture": {
+  "status": "ok",
+  "seconds": 0.004223762,
+  "edges": [
+   [
+    "main",
+    "main.outer",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "comprehensions/dict_comprehension": {
+  "status": "ok",
+  "seconds": 0.0068443,
+  "edges": [
+   [
+    "main",
+    "main.key",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "comprehensions/dict_comprehension_lookup": {
+  "status": "ok",
+  "seconds": 0.006552249,
+  "edges": [],
+  "external": 0
+ },
+ "comprehensions/filtered_functions": {
+  "status": "ok",
+  "seconds": 0.005755021,
+  "edges": [],
+  "external": 0
+ },
+ "comprehensions/generator_expression": {
+  "status": "ok",
+  "seconds": 0.005195982,
+  "edges": [],
+  "external": 0
+ },
+ "comprehensions/generator_expression_consumed_elsewhere": {
+  "status": "ok",
+  "seconds": 0.005396527,
+  "edges": [
+   [
+    "main",
+    "main.consume",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "comprehensions/generator_short_circuit": {
+  "status": "ok",
+  "seconds": 0.004612085,
+  "edges": [],
+  "external": 0
+ },
+ "comprehensions/in_class_body": {
+  "status": "ok",
+  "seconds": 0.004736493,
+  "edges": [],
+  "external": 0
+ },
+ "comprehensions/iterable_calls": {
+  "status": "ok",
+  "seconds": 0.005007464,
+  "edges": [
+   [
+    "main",
+    "main.inner_source",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.outer_source",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "comprehensions/lambda_in_generator_expression": {
+  "status": "ok",
+  "seconds": 0.005404175,
+  "edges": [
+   [
+    "main",
+    "main.first",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.func1",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.func2",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.second",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "comprehensions/lambda_late_binding": {
+  "status": "ok",
+  "seconds": 0.005055932,
+  "edges": [],
+  "external": 0
+ },
+ "comprehensions/set_comprehension": {
+  "status": "ok",
+  "seconds": 0.005713392,
+  "edges": [],
+  "external": 0
+ },
+ "comprehensions/variable_scope": {
+  "status": "ok",
+  "seconds": 0.005542755,
+  "edges": [
+   [
+    "main",
+    "main.f",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "comprehensions/walrus": {
+  "status": "ok",
+  "seconds": 0.005204648,
+  "edges": [],
+  "external": 0
+ },
+ "context_managers/class_based": {
+  "status": "ok",
+  "seconds": 0.007989866,
+  "edges": [],
+  "external": 0
+ },
+ "context_managers/closing": {
+  "status": "ok",
+  "seconds": 0.005464434,
+  "edges": [],
+  "external": 1
+ },
+ "context_managers/context_decorator": {
+  "status": "ok",
+  "seconds": 0.005654958,
+  "edges": [
+   [
+    "main",
+    "main.work",
+    "confirmed"
+   ],
+   [
+    "main.Tracked.__enter__",
+    "main.start",
+    "confirmed"
+   ],
+   [
+    "main.Tracked.__exit__",
+    "main.stop",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "context_managers/contextmanager_generator": {
+  "status": "ok",
+  "seconds": 0.005284198,
+  "edges": [
+   [
+    "main",
+    "main.managed",
+    "confirmed"
+   ],
+   [
+    "main.managed",
+    "main.acquire",
+    "confirmed"
+   ],
+   [
+    "main.managed",
+    "main.release",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "context_managers/contextmanager_handles_exception": {
+  "status": "ok",
+  "seconds": 0.005984723,
+  "edges": [
+   [
+    "main",
+    "main.fail",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.guarded",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.never",
+    "confirmed"
+   ],
+   [
+    "main.guarded",
+    "main.recover",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "context_managers/enter_returns_other": {
+  "status": "ok",
+  "seconds": 0.005399646,
+  "edges": [],
+  "external": 0
+ },
+ "context_managers/exit_stack_callbacks": {
+  "status": "ok",
+  "seconds": 0.007494852,
+  "edges": [],
+  "external": 1
+ },
+ "context_managers/exit_suppresses": {
+  "status": "ok",
+  "seconds": 0.009259284,
+  "edges": [
+   [
+    "main",
+    "main.fail",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.never",
+    "confirmed"
+   ],
+   [
+    "main.Suppress.__exit__",
+    "main.log_error",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "context_managers/inherited_enter_exit": {
+  "status": "ok",
+  "seconds": 0.006673555,
+  "edges": [
+   [
+    "main.Audited.__exit__",
+    "main.audit",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "context_managers/multiple_items": {
+  "status": "ok",
+  "seconds": 0.012158289,
+  "edges": [
+   [
+    "main",
+    "main.Lock.__init__",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "context_managers/nested_with": {
+  "status": "ok",
+  "seconds": 0.007301715,
+  "edges": [],
+  "external": 0
+ },
+ "context_managers/parenthesized_items": {
+  "status": "ok",
+  "seconds": 0.005543112,
+  "edges": [],
+  "external": 0
+ },
+ "control_flow/assert_message_not_evaluated": {
+  "status": "ok",
+  "seconds": 0.00674325,
+  "edges": [
+   [
+    "main",
+    "main.check",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.describe",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "control_flow/callable_guard": {
+  "status": "ok",
+  "seconds": 0.005900305,
+  "edges": [
+   [
+    "main",
+    "main.run",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.show",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "control_flow/conditional_definition": {
+  "status": "ok",
+  "seconds": 0.005771685,
+  "edges": [
+   [
+    "main",
+    "main.handler",
+    "probable"
+   ],
+   [
+    "main.handler",
+    "main.func1",
+    "confirmed"
+   ],
+   [
+    "main.handler",
+    "main.func2",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "control_flow/constant_condition": {
+  "status": "ok",
+  "seconds": 0.006208315,
+  "edges": [
+   [
+    "main",
+    "main.func1",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.func2",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.func3",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "control_flow/continue_skips": {
+  "status": "ok",
+  "seconds": 0.005696043,
+  "edges": [],
+  "external": 0
+ },
+ "control_flow/early_return": {
+  "status": "ok",
+  "seconds": 0.006232427,
+  "edges": [
+   [
+    "main",
+    "main.run",
+    "confirmed"
+   ],
+   [
+    "main.run",
+    "main.func1",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "control_flow/finally_after_return": {
+  "status": "ok",
+  "seconds": 0.005292084,
+  "edges": [
+   [
+    "main",
+    "main.run",
+    "confirmed"
+   ],
+   [
+    "main.run",
+    "main.func1",
+    "confirmed"
+   ],
+   [
+    "main.run",
+    "main.func2",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "control_flow/for_else_completes": {
+  "status": "ok",
+  "seconds": 0.006926604,
+  "edges": [
+   [
+    "main",
+    "main.func2",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "control_flow/generator_body_not_run": {
+  "status": "ok",
+  "seconds": 0.005357557,
+  "edges": [
+   [
+    "main",
+    "main.gen",
+    "confirmed"
+   ],
+   [
+    "main.gen",
+    "main.func1",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "control_flow/global_falls_back_to_builtin": {
+  "status": "ok",
+  "seconds": 0.006149004,
+  "edges": [
+   [
+    "main",
+    "main.check",
+    "confirmed"
+   ],
+   [
+    "main.check",
+    "main.callable",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "control_flow/if_else_branch": {
+  "status": "ok",
+  "seconds": 0.005179156,
+  "edges": [
+   [
+    "main",
+    "main.func1",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.func2",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "control_flow/iscoroutine_guard": {
+  "status": "ok",
+  "seconds": 0.005693901,
+  "edges": [
+   [
+    "main",
+    "main.compute",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.release",
+    "confirmed"
+   ]
+  ],
+  "external": 1
+ },
+ "control_flow/isinstance_else_branch": {
+  "status": "ok",
+  "seconds": 0.006013765,
+  "edges": [
+   [
+    "main",
+    "main.show",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "control_flow/isinstance_filters_values": {
+  "status": "ok",
+  "seconds": 0.005822836,
+  "edges": [
+   [
+    "main",
+    "main.round_area",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "control_flow/isinstance_guard": {
+  "status": "ok",
+  "seconds": 0.005732391,
+  "edges": [
+   [
+    "main",
+    "main.load",
+    "confirmed"
+   ]
+  ],
+  "external": 1
+ },
+ "control_flow/lazy_generator_expression": {
+  "status": "ok",
+  "seconds": 0.005324792,
+  "edges": [
+   [
+    "main",
+    "main.source",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "control_flow/loop_rebinds_callee": {
+  "status": "ok",
+  "seconds": 0.011648873,
+  "edges": [
+   [
+    "main",
+    "main.handler",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "control_flow/loop_variable_after_loop": {
+  "status": "ok",
+  "seconds": 0.006981221,
+  "edges": [],
+  "external": 0
+ },
+ "control_flow/main_guard": {
+  "status": "ok",
+  "seconds": 0.005619529,
+  "edges": [
+   [
+    "helper",
+    "helper.selftest",
+    "confirmed"
+   ],
+   [
+    "helper.selftest",
+    "helper.run",
+    "confirmed"
+   ],
+   [
+    "main",
+    "helper.run",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "control_flow/match_case_not_taken": {
+  "status": "ok",
+  "seconds": 0.005450072,
+  "edges": [
+   [
+    "main",
+    "main.func1",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.func2",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.func3",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "control_flow/reassigned_after_call": {
+  "status": "ok",
+  "seconds": 0.005472155,
+  "edges": [
+   [
+    "main",
+    "main.handler",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "control_flow/reassigned_before_call": {
+  "status": "ok",
+  "seconds": 0.005560256,
+  "edges": [
+   [
+    "main",
+    "main.handler",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "control_flow/short_circuit": {
+  "status": "ok",
+  "seconds": 0.006462527,
+  "edges": [
+   [
+    "main",
+    "main.func1",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.func2",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.func3",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.no",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.yes",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "control_flow/try_except_path": {
+  "status": "ok",
+  "seconds": 0.005540086,
+  "edges": [
+   [
+    "main",
+    "main.fail",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.func1",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.func2",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.func3",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.func4",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.func5",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "control_flow/try_no_exception": {
+  "status": "ok",
+  "seconds": 0.006713416,
+  "edges": [
+   [
+    "main",
+    "main.func1",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.func2",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.func3",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.func4",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "control_flow/unbindable_call_ends_path": {
+  "status": "ok",
+  "seconds": 0.005383237,
+  "edges": [
+   [
+    "main",
+    "main.start",
+    "confirmed"
+   ],
+   [
+    "main.start",
+    "main.cleanup",
+    "confirmed"
+   ],
+   [
+    "main.start",
+    "main.warn",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "control_flow/while_break_else": {
+  "status": "ok",
+  "seconds": 0.007251714,
+  "edges": [
+   [
+    "main",
+    "main.func3",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "decorators/assigned": {
+  "status": "ok",
+  "seconds": 0.01041313,
+  "edges": [
+   [
+    "main",
+    "main.func",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "decorators/bound_method_decorator": {
+  "status": "ok",
+  "seconds": 0.006394547,
+  "edges": [
+   [
+    "main",
+    "main.Registry.__init__",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "decorators/call": {
+  "status": "ok",
+  "seconds": 0.005527129,
+  "edges": [
+   [
+    "main",
+    "main.func",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "decorators/class_based_decorator": {
+  "status": "ok",
+  "seconds": 0.00624027,
+  "edges": [
+   [
+    "main",
+    "main.greet",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "decorators/class_decorator_adds_method": {
+  "status": "ok",
+  "seconds": 0.005462539,
+  "edges": [],
+  "external": 0
+ },
+ "decorators/class_decorator_replaces_method": {
+  "status": "ok",
+  "seconds": 0.011917477,
+  "edges": [
+   [
+    "main",
+    "main.Engine.start",
+    "inferred"
+   ]
+  ],
+  "external": 0
+ },
+ "decorators/decorated_classmethod_staticmethod": {
+  "status": "ok",
+  "seconds": 0.006340437,
+  "edges": [
+   [
+    "main",
+    "main.Tool.build",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.Tool.helper",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "decorators/decorator_expression": {
+  "status": "ok",
+  "seconds": 0.005175669,
+  "edges": [
+   [
+    "main",
+    "main.run",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "decorators/decorator_in_class_body": {
+  "status": "ok",
+  "seconds": 0.005332957,
+  "edges": [],
+  "external": 0
+ },
+ "decorators/decorator_on_method": {
+  "status": "ok",
+  "seconds": 0.006228615,
+  "edges": [
+   [
+    "main",
+    "main.Service.start",
+    "inferred"
+   ]
+  ],
+  "external": 0
+ },
+ "decorators/decorator_replaces_function": {
+  "status": "ok",
+  "seconds": 0.005992757,
+  "edges": [
+   [
+    "main",
+    "main.expensive",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "decorators/factory_with_arguments": {
+  "status": "ok",
+  "seconds": 0.006142467,
+  "edges": [
+   [
+    "main",
+    "main.ping",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.repeat",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "decorators/functools_cache": {
+  "status": "ok",
+  "seconds": 0.006599929,
+  "edges": [
+   [
+    "main",
+    "main.square",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "decorators/functools_wraps": {
+  "status": "ok",
+  "seconds": 0.008814711,
+  "edges": [
+   [
+    "main",
+    "main.add",
+    "confirmed"
+   ]
+  ],
+  "external": 1
+ },
+ "decorators/lru_cache_applied_by_call": {
+  "status": "ok",
+  "seconds": 0.007018188,
+  "edges": [
+   [
+    "main",
+    "main.cached",
+    "confirmed"
+   ]
+  ],
+  "external": 1
+ },
+ "decorators/manual_application": {
+  "status": "ok",
+  "seconds": 0.005645843,
+  "edges": [
+   [
+    "main",
+    "main.hello",
+    "probable"
+   ],
+   [
+    "main",
+    "main.shout",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "decorators/nested": {
+  "status": "ok",
+  "seconds": 0.00512426,
+  "edges": [
+   [
+    "main",
+    "main.func",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "decorators/nested_decorators": {
+  "status": "ok",
+  "seconds": 0.009152208,
+  "edges": [
+   [
+    "main",
+    "main.func",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "decorators/param_call": {
+  "status": "ok",
+  "seconds": 0.005199949,
+  "edges": [
+   [
+    "main",
+    "main.func",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "decorators/registry_decorator": {
+  "status": "ok",
+  "seconds": 0.005328715,
+  "edges": [
+   [
+    "main",
+    "main.dispatch",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.handles",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "decorators/return": {
+  "status": "ok",
+  "seconds": 0.005375004,
+  "edges": [
+   [
+    "main",
+    "main.func1",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.func2",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "decorators/return_different_func": {
+  "status": "ok",
+  "seconds": 0.008134369,
+  "edges": [
+   [
+    "main",
+    "main.func2",
+    "confirmed"
+   ],
+   [
+    "main.func2",
+    "main.func",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "decorators/singledispatch": {
+  "status": "ok",
+  "seconds": 0.006103683,
+  "edges": [
+   [
+    "main",
+    "main.describe",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "decorators/stacked_with_arguments": {
+  "status": "ok",
+  "seconds": 0.006368767,
+  "edges": [
+   [
+    "main",
+    "main.render",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.tag",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "descriptors/cached_property": {
+  "status": "ok",
+  "seconds": 0.009153204,
+  "edges": [
+   [
+    "main.Report.data",
+    "main.load",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "descriptors/data_descriptor": {
+  "status": "ok",
+  "seconds": 0.006538892,
+  "edges": [],
+  "external": 0
+ },
+ "descriptors/descriptor_returns_function": {
+  "status": "ok",
+  "seconds": 0.005177369,
+  "edges": [],
+  "external": 0
+ },
+ "descriptors/getattr_fallback": {
+  "status": "ok",
+  "seconds": 0.006036988,
+  "edges": [
+   [
+    "main",
+    "main.use_known",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.use_missing",
+    "confirmed"
+   ],
+   [
+    "main.use_known",
+    "main.Proxy.known",
+    "inferred"
+   ]
+  ],
+  "external": 0
+ },
+ "descriptors/getattribute": {
+  "status": "ok",
+  "seconds": 0.005604778,
+  "edges": [
+   [
+    "main",
+    "main.Traced.run",
+    "inferred"
+   ],
+   [
+    "main.Traced.__getattribute__",
+    "main.record",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "descriptors/non_data_descriptor_shadowed": {
+  "status": "ok",
+  "seconds": 0.005909969,
+  "edges": [
+   [
+    "main",
+    "main.first_read",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.second_read",
+    "confirmed"
+   ],
+   [
+    "main.Lazy.__get__",
+    "main.compute",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "descriptors/object_setattr_runs_set": {
+  "status": "ok",
+  "seconds": 0.006785426,
+  "edges": [
+   [
+    "main",
+    "main.Frozen.__init__",
+    "confirmed"
+   ],
+   [
+    "main.Checked.__set__",
+    "main.check",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "descriptors/outside_descriptor_subclass": {
+  "status": "ok",
+  "seconds": 0.006617791,
+  "edges": [
+   [
+    "main",
+    "main.show",
+    "confirmed"
+   ],
+   [
+    "main.Report.data",
+    "main.load",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "descriptors/own_class_named_property": {
+  "status": "ok",
+  "seconds": 0.005090876,
+  "edges": [],
+  "external": 0
+ },
+ "descriptors/property_call_form": {
+  "status": "ok",
+  "seconds": 0.007264869,
+  "edges": [
+   [
+    "main",
+    "main.Temperature.__init__",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "descriptors/property_calls_methods": {
+  "status": "ok",
+  "seconds": 0.00637115,
+  "edges": [
+   [
+    "main",
+    "main.Order.__init__",
+    "confirmed"
+   ],
+   [
+    "main.Order.total",
+    "main.Order.subtotal",
+    "probable"
+   ],
+   [
+    "main.Order.total",
+    "main.Order.tax",
+    "probable"
+   ]
+  ],
+  "external": 0
+ },
+ "descriptors/property_decorator": {
+  "status": "ok",
+  "seconds": 0.009511839,
+  "edges": [
+   [
+    "main",
+    "main.Account.__init__",
+    "confirmed"
+   ],
+   [
+    "main.Account.balance",
+    "main.clear",
+    "confirmed"
+   ],
+   [
+    "main.Account.balance",
+    "main.read",
+    "confirmed"
+   ],
+   [
+    "main.Account.balance",
+    "main.write",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "descriptors/property_earlier_outside_base": {
+  "status": "ok",
+  "seconds": 0.005769715,
+  "edges": [
+   [
+    "main",
+    "main.show",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "descriptors/property_get_explicit": {
+  "status": "ok",
+  "seconds": 0.008423213,
+  "edges": [
+   [
+    "main",
+    "main.peek",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "descriptors/property_get_forwards_none": {
+  "status": "ok",
+  "seconds": 0.006136176,
+  "edges": [
+   [
+    "main",
+    "main.through_class",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "descriptors/property_get_not_none": {
+  "status": "ok",
+  "seconds": 0.004683561,
+  "edges": [
+   [
+    "main",
+    "main.with_false",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.with_float",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "descriptors/property_get_without_instance": {
+  "status": "ok",
+  "seconds": 0.005848161,
+  "edges": [
+   [
+    "main",
+    "main.read_class",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.read_explicit",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.use",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "descriptors/property_in_instance_dict": {
+  "status": "ok",
+  "seconds": 0.005485948,
+  "edges": [
+   [
+    "main",
+    "main.show",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "descriptors/property_init_invalid": {
+  "status": "ok",
+  "seconds": 0.006207086,
+  "edges": [
+   [
+    "main",
+    "main.show",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "descriptors/property_init_not_called": {
+  "status": "ok",
+  "seconds": 0.00985478,
+  "edges": [
+   [
+    "main",
+    "main.keeps.__init__",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.show",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "descriptors/property_init_unrelated": {
+  "status": "ok",
+  "seconds": 0.013376874,
+  "edges": [],
+  "external": 0
+ },
+ "descriptors/property_on_metaclass": {
+  "status": "ok",
+  "seconds": 0.006804291,
+  "edges": [
+   [
+    "main",
+    "main.use_kind",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.use_label",
+    "confirmed"
+   ],
+   [
+    "main.Meta.kind",
+    "main.made",
+    "confirmed"
+   ],
+   [
+    "main.Meta.label",
+    "main.made",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "descriptors/property_overridden_in_subclass": {
+  "status": "ok",
+  "seconds": 0.00547377,
+  "edges": [],
+  "external": 0
+ },
+ "descriptors/property_set_returns": {
+  "status": "ok",
+  "seconds": 0.007776782,
+  "edges": [
+   [
+    "main",
+    "main.result",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "descriptors/property_store_skips_dict": {
+  "status": "ok",
+  "seconds": 0.007471543,
+  "edges": [
+   [
+    "main",
+    "main.Table.__init__",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "descriptors/property_subclass_call_form": {
+  "status": "ok",
+  "seconds": 0.008195171,
+  "edges": [
+   [
+    "main",
+    "main.measure",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.resize",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "descriptors/property_subclass_classmethod": {
+  "status": "ok",
+  "seconds": 0.008203723,
+  "edges": [
+   [
+    "main",
+    "main.Path.parent",
+    "inferred"
+   ],
+   [
+    "main",
+    "main.Root.__init__",
+    "confirmed"
+   ],
+   [
+    "main.Path.parent",
+    "main.Path.next_class",
+    "probable"
+   ],
+   [
+    "main.classproperty.__get__",
+    "main.classproperty.__get__",
+    "inferred"
+   ]
+  ],
+  "external": 0
+ },
+ "descriptors/property_subclass_copy": {
+  "status": "ok",
+  "seconds": 0.006914867,
+  "edges": [
+   [
+    "main",
+    "main.Item.a",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.use_a",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.use_b",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "descriptors/property_subclass_copy_init": {
+  "status": "ok",
+  "seconds": 0.006341952,
+  "edges": [
+   [
+    "main",
+    "main.add_setter",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.named.__init__",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "descriptors/property_subclass_decorator": {
+  "status": "ok",
+  "seconds": 0.00682756,
+  "edges": [
+   [
+    "main",
+    "main.close",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.show",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.update",
+    "confirmed"
+   ],
+   [
+    "main.Account.balance",
+    "main.clear",
+    "confirmed"
+   ],
+   [
+    "main.Account.balance",
+    "main.read",
+    "confirmed"
+   ],
+   [
+    "main.Account.balance",
+    "main.write",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "descriptors/property_subclass_get_override": {
+  "status": "ok",
+  "seconds": 0.00581307,
+  "edges": [
+   [
+    "main",
+    "main.through_class",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.through_instance",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "descriptors/property_subclass_late_base": {
+  "status": "ok",
+  "seconds": 0.005352764,
+  "edges": [
+   [
+    "main",
+    "main.choose",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.show",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "descriptors/property_subclass_set_override": {
+  "status": "ok",
+  "seconds": 0.006945685,
+  "edges": [
+   [
+    "main",
+    "main.change",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.remove",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "descriptors/property_subclass_super": {
+  "status": "ok",
+  "seconds": 0.005348228,
+  "edges": [
+   [
+    "main.audited.__init__",
+    "main.audit",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "descriptors/property_subclass_two_modules": {
+  "status": "ok",
+  "seconds": 0.006041134,
+  "edges": [
+   [
+    "main",
+    "main.show",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "descriptors/property_subclass_value_is_result": {
+  "status": "ok",
+  "seconds": 0.006442505,
+  "edges": [
+   [
+    "main",
+    "main.show",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "descriptors/setattr_dunder": {
+  "status": "ok",
+  "seconds": 0.006709058,
+  "edges": [
+   [
+    "main",
+    "main.Audited.__init__",
+    "confirmed"
+   ],
+   [
+    "main.Audited.__setattr__",
+    "main.log",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "descriptors/wrapper_get_binds": {
+  "status": "ok",
+  "seconds": 0.008716302,
+  "edges": [
+   [
+    "main",
+    "main.by_class",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.by_empty_star",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.by_false",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.by_instance",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.by_owner",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.by_star",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.outside",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.owner_wins",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.static_false",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.static_instance",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "descriptors/wrapper_get_double_star": {
+  "status": "ok",
+  "seconds": 0.007633865,
+  "edges": [],
+  "external": 0
+ },
+ "descriptors/wrapper_get_invalid": {
+  "status": "ok",
+  "seconds": 0.0063956,
+  "edges": [],
+  "external": 0
+ },
+ "dicts/add_key": {
+  "status": "ok",
+  "seconds": 0.004452348,
+  "edges": [],
+  "external": 0
+ },
+ "dicts/alias_mutation": {
+  "status": "ok",
+  "seconds": 0.006143315,
+  "edges": [],
+  "external": 0
+ },
+ "dicts/assign": {
+  "status": "ok",
+  "seconds": 0.005185924,
+  "edges": [],
+  "external": 0
+ },
+ "dicts/call": {
+  "status": "ok",
+  "seconds": 0.00415358,
+  "edges": [],
+  "external": 0
+ },
+ "dicts/computed_key": {
+  "status": "ok",
+  "seconds": 0.005249862,
+  "edges": [],
+  "external": 0
+ },
+ "dicts/constructor": {
+  "status": "ok",
+  "seconds": 0.004416466,
+  "edges": [],
+  "external": 0
+ },
+ "dicts/defaultdict_factory": {
+  "status": "ok",
+  "seconds": 0.004957134,
+  "edges": [],
+  "external": 1
+ },
+ "dicts/dispatch_table": {
+  "status": "ok",
+  "seconds": 0.007112213,
+  "edges": [
+   [
+    "main",
+    "main.evaluate",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "dicts/equal_keys_overwrite": {
+  "status": "ok",
+  "seconds": 0.006811965,
+  "edges": [],
+  "external": 0
+ },
+ "dicts/ext_key": {
+  "status": "ok",
+  "seconds": 0.007549942,
+  "edges": [],
+  "external": 0
+ },
+ "dicts/fromkeys": {
+  "status": "ok",
+  "seconds": 0.005418592,
+  "edges": [],
+  "external": 0
+ },
+ "dicts/function_keys": {
+  "status": "ok",
+  "seconds": 0.00527666,
+  "edges": [],
+  "external": 0
+ },
+ "dicts/get": {
+  "status": "ok",
+  "seconds": 0.005894709,
+  "edges": [],
+  "external": 0
+ },
+ "dicts/get_compares_key": {
+  "status": "ok",
+  "seconds": 0.005837944,
+  "edges": [
+   [
+    "main",
+    "main.Key.__init__",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "dicts/get_default": {
+  "status": "ok",
+  "seconds": 0.00814634,
+  "edges": [],
+  "external": 0
+ },
+ "dicts/items_iteration": {
+  "status": "ok",
+  "seconds": 0.005716263,
+  "edges": [],
+  "external": 0
+ },
+ "dicts/merge_operator": {
+  "status": "ok",
+  "seconds": 0.005661712,
+  "edges": [],
+  "external": 0
+ },
+ "dicts/mutated_in_function": {
+  "status": "ok",
+  "seconds": 0.006387867,
+  "edges": [
+   [
+    "main",
+    "main.register",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "dicts/nested": {
+  "status": "ok",
+  "seconds": 0.006138658,
+  "edges": [],
+  "external": 0
+ },
+ "dicts/nested_list": {
+  "status": "ok",
+  "seconds": 0.006270349,
+  "edges": [],
+  "external": 0
+ },
+ "dicts/new_key_param": {
+  "status": "ok",
+  "seconds": 0.00659863,
+  "edges": [
+   [
+    "main",
+    "main.func",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "dicts/ordereddict_items": {
+  "status": "ok",
+  "seconds": 0.00506211,
+  "edges": [],
+  "external": 1
+ },
+ "dicts/param": {
+  "status": "ok",
+  "seconds": 0.006728693,
+  "edges": [
+   [
+    "main",
+    "main.func1",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "dicts/param_key": {
+  "status": "ok",
+  "seconds": 0.006581318,
+  "edges": [
+   [
+    "main",
+    "main.func1",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "dicts/pattern_key": {
+  "status": "ok",
+  "seconds": 0.007364583,
+  "edges": [
+   [
+    "main",
+    "main.run",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "dicts/pop": {
+  "status": "ok",
+  "seconds": 0.006819267,
+  "edges": [],
+  "external": 0
+ },
+ "dicts/return": {
+  "status": "ok",
+  "seconds": 0.006947591,
+  "edges": [
+   [
+    "main",
+    "main.func1",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "dicts/return_assign": {
+  "status": "ok",
+  "seconds": 0.008469832,
+  "edges": [
+   [
+    "main",
+    "main.func1",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "dicts/same_key_two_dicts": {
+  "status": "ok",
+  "seconds": 0.005752409,
+  "edges": [],
+  "external": 0
+ },
+ "dicts/setdefault_existing": {
+  "status": "ok",
+  "seconds": 0.004576,
+  "edges": [],
+  "external": 0
+ },
+ "dicts/type_coercion": {
+  "status": "ok",
+  "seconds": 0.004663676,
+  "edges": [],
+  "external": 0
+ },
+ "dicts/unpack_merge": {
+  "status": "ok",
+  "seconds": 0.005792311,
+  "edges": [],
+  "external": 0
+ },
+ "dicts/update": {
+  "status": "ok",
+  "seconds": 0.006823951,
+  "edges": [],
+  "external": 0
+ },
+ "dicts/values_iteration": {
+  "status": "ok",
+  "seconds": 0.007472915,
+  "edges": [],
+  "external": 0
+ },
+ "direct_calls/assigned_call": {
+  "status": "ok",
+  "seconds": 0.009877745,
+  "edges": [
+   [
+    "main",
+    "main.a",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "direct_calls/imported_return_call": {
+  "status": "ok",
+  "seconds": 0.006294448,
+  "edges": [
+   [
+    "main",
+    "to_import.func",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "direct_calls/return_call": {
+  "status": "ok",
+  "seconds": 0.006690535,
+  "edges": [
+   [
+    "main",
+    "main.func",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "direct_calls/with_parameters": {
+  "status": "ok",
+  "seconds": 0.006363806,
+  "edges": [
+   [
+    "main",
+    "main.func3",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "dynamic/compile_exec": {
+  "status": "ok",
+  "seconds": 0.009324225,
+  "edges": [],
+  "external": 0
+ },
+ "dynamic/delattr_restores_method": {
+  "status": "ok",
+  "seconds": 0.007261619,
+  "edges": [
+   [
+    "main",
+    "main.Widget.render",
+    "inferred"
+   ]
+  ],
+  "external": 0
+ },
+ "dynamic/dunder_import": {
+  "status": "ok",
+  "seconds": 0.006383601,
+  "edges": [],
+  "external": 0
+ },
+ "dynamic/eval": {
+  "status": "ok",
+  "seconds": 0.007526656,
+  "edges": [],
+  "external": 0
+ },
+ "dynamic/eval_constructed_string": {
+  "status": "ok",
+  "seconds": 0.005702769,
+  "edges": [],
+  "external": 0
+ },
+ "dynamic/exec_defines_function": {
+  "status": "ok",
+  "seconds": 0.005810486,
+  "edges": [],
+  "external": 0
+ },
+ "dynamic/exec_in_function": {
+  "status": "ok",
+  "seconds": 0.005497278,
+  "edges": [
+   [
+    "main",
+    "main.run",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "dynamic/getattr_annotated_name": {
+  "status": "ok",
+  "seconds": 0.009939377,
+  "edges": [
+   [
+    "main",
+    "main.run",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "dynamic/getattr_class_namespace": {
+  "status": "ok",
+  "seconds": 0.008482448,
+  "edges": [
+   [
+    "main",
+    "main.Record.fields",
+    "inferred"
+   ]
+  ],
+  "external": 0
+ },
+ "dynamic/getattr_concatenated": {
+  "status": "ok",
+  "seconds": 0.010420022,
+  "edges": [
+   [
+    "main",
+    "main.dispatch",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "dynamic/getattr_constant": {
+  "status": "ok",
+  "seconds": 0.00518513,
+  "edges": [],
+  "external": 0
+ },
+ "dynamic/getattr_default": {
+  "status": "ok",
+  "seconds": 0.005998457,
+  "edges": [],
+  "external": 0
+ },
+ "dynamic/getattr_lowered_name": {
+  "status": "ok",
+  "seconds": 0.005759974,
+  "edges": [
+   [
+    "main",
+    "main.Visitor.visit",
+    "inferred"
+   ]
+  ],
+  "external": 0
+ },
+ "dynamic/getattr_on_module": {
+  "status": "ok",
+  "seconds": 0.004244639,
+  "edges": [],
+  "external": 0
+ },
+ "dynamic/getattr_variable": {
+  "status": "ok",
+  "seconds": 0.004954201,
+  "edges": [],
+  "external": 0
+ },
+ "dynamic/globals_lookup": {
+  "status": "ok",
+  "seconds": 0.004518565,
+  "edges": [],
+  "external": 0
+ },
+ "dynamic/hasattr_guard": {
+  "status": "ok",
+  "seconds": 0.005748972,
+  "edges": [
+   [
+    "main",
+    "main.speak",
+    "confirmed"
+   ],
+   [
+    "main.speak",
+    "main.Duck.quack",
+    "inferred"
+   ]
+  ],
+  "external": 0
+ },
+ "dynamic/import_module": {
+  "status": "ok",
+  "seconds": 0.005104544,
+  "edges": [],
+  "external": 1
+ },
+ "dynamic/import_module_constant": {
+  "status": "ok",
+  "seconds": 0.004835084,
+  "edges": [],
+  "external": 1
+ },
+ "dynamic/instance_dict_write": {
+  "status": "ok",
+  "seconds": 0.007868702,
+  "edges": [
+   [
+    "main",
+    "main.Widget.render",
+    "inferred"
+   ]
+  ],
+  "external": 0
+ },
+ "dynamic/locals_lookup": {
+  "status": "ok",
+  "seconds": 0.006022589,
+  "edges": [
+   [
+    "main",
+    "main.run",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "dynamic/monkey_patch_method": {
+  "status": "ok",
+  "seconds": 0.004695404,
+  "edges": [
+   [
+    "main",
+    "main.Greeter.greet",
+    "inferred"
+   ]
+  ],
+  "external": 0
+ },
+ "dynamic/monkey_patch_module_function": {
+  "status": "ok",
+  "seconds": 0.005443111,
+  "edges": [
+   [
+    "mailer.notify",
+    "mailer.send",
+    "confirmed"
+   ],
+   [
+    "main",
+    "mailer.notify",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "dynamic/operator_attrgetter": {
+  "status": "ok",
+  "seconds": 0.004497578,
+  "edges": [
+   [
+    "main",
+    "main.get_run",
+    "confirmed"
+   ]
+  ],
+  "external": 1
+ },
+ "dynamic/operator_itemgetter": {
+  "status": "ok",
+  "seconds": 0.004342327,
+  "edges": [],
+  "external": 1
+ },
+ "dynamic/operator_methodcaller": {
+  "status": "ok",
+  "seconds": 0.004825688,
+  "edges": [
+   [
+    "main",
+    "main.call_run",
+    "confirmed"
+   ]
+  ],
+  "external": 1
+ },
+ "dynamic/setattr_function": {
+  "status": "ok",
+  "seconds": 0.004011643,
+  "edges": [],
+  "external": 0
+ },
+ "dynamic/sys_modules_lookup": {
+  "status": "ok",
+  "seconds": 0.004747735,
+  "edges": [],
+  "external": 0
+ },
+ "dynamic/vars_lookup": {
+  "status": "ok",
+  "seconds": 0.004767975,
+  "edges": [
+   [
+    "main",
+    "main.Job.__init__",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "exceptions/assert_message_not_evaluated": {
+  "status": "ok",
+  "seconds": 0.0051089,
+  "edges": [
+   [
+    "main",
+    "main.explain",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.is_ready",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "exceptions/assert_message_on_failure": {
+  "status": "ok",
+  "seconds": 0.006750866,
+  "edges": [
+   [
+    "main",
+    "main.describe",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.is_empty",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "exceptions/custom_init_super": {
+  "status": "ok",
+  "seconds": 0.005019581,
+  "edges": [
+   [
+    "main",
+    "main.AppError.__init__",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "exceptions/custom_str": {
+  "status": "ok",
+  "seconds": 0.007561213,
+  "edges": [
+   [
+    "main.ParseError.__str__",
+    "main.describe",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "exceptions/except_star": {
+  "status": "ok",
+  "seconds": 0.017508866,
+  "edges": [
+   [
+    "main",
+    "main.on_key",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.on_type",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.on_value",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.run",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "exceptions/exception_carries_callback": {
+  "status": "ok",
+  "seconds": 0.006307342,
+  "edges": [
+   [
+    "main",
+    "main.fetch",
+    "confirmed"
+   ],
+   [
+    "main.fetch",
+    "main.RetryError.__init__",
+    "confirmed"
+   ],
+   [
+    "main.store",
+    "main.RetryError.__init__",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "exceptions/finally_after_return": {
+  "status": "ok",
+  "seconds": 0.005906974,
+  "edges": [
+   [
+    "main",
+    "main.compute",
+    "confirmed"
+   ],
+   [
+    "main.compute",
+    "main.never",
+    "confirmed"
+   ],
+   [
+    "main.compute",
+    "main.prepare",
+    "confirmed"
+   ],
+   [
+    "main.compute",
+    "main.release",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "exceptions/handler_by_class": {
+  "status": "ok",
+  "seconds": 0.00671684,
+  "edges": [
+   [
+    "main",
+    "main.lookup",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.on_key_error",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.on_lookup_error",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.on_value_error",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "exceptions/handler_calls_exception_method": {
+  "status": "ok",
+  "seconds": 0.005638447,
+  "edges": [
+   [
+    "main",
+    "main.query",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "exceptions/inherited_init": {
+  "status": "ok",
+  "seconds": 0.00549173,
+  "edges": [
+   [
+    "main",
+    "main.load",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "exceptions/raise": {
+  "status": "ok",
+  "seconds": 0.00528504,
+  "edges": [],
+  "external": 0
+ },
+ "exceptions/raise_assigned": {
+  "status": "ok",
+  "seconds": 0.007661472,
+  "edges": [],
+  "external": 0
+ },
+ "exceptions/raise_attr": {
+  "status": "ok",
+  "seconds": 0.004434131,
+  "edges": [],
+  "external": 0
+ },
+ "exceptions/raise_from": {
+  "status": "ok",
+  "seconds": 0.005170442,
+  "edges": [
+   [
+    "main.read",
+    "main.StorageError.__init__",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "exceptions/raised_in_callee": {
+  "status": "ok",
+  "seconds": 0.004537271,
+  "edges": [
+   [
+    "main",
+    "main.request",
+    "confirmed"
+   ],
+   [
+    "main.check",
+    "main.audit",
+    "confirmed"
+   ],
+   [
+    "main.request",
+    "main.check",
+    "confirmed"
+   ],
+   [
+    "main.request",
+    "main.deny",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "exceptions/reraise": {
+  "status": "ok",
+  "seconds": 0.006385797,
+  "edges": [
+   [
+    "main",
+    "main.recover",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.run",
+    "confirmed"
+   ],
+   [
+    "main.run",
+    "main.log",
+    "confirmed"
+   ],
+   [
+    "main.run",
+    "main.parse",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "exceptions/try_except_else_finally": {
+  "status": "ok",
+  "seconds": 0.012781582,
+  "edges": [
+   [
+    "main",
+    "main.after_risky",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.after_safe",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.cleanup",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.on_risky_error",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.on_safe_error",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.risky",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.safe",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "external/alias": {
+  "status": "ok",
+  "seconds": 0.004843146,
+  "edges": [
+   [
+    "main",
+    "main.stop",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "external/attribute": {
+  "status": "ok",
+  "seconds": 0.005058317,
+  "edges": [],
+  "external": 1
+ },
+ "external/attribute_assigned": {
+  "status": "ok",
+  "seconds": 0.005070509,
+  "edges": [
+   [
+    "main",
+    "main.fn",
+    "confirmed"
+   ]
+  ],
+  "external": 1
+ },
+ "external/base_class_override": {
+  "status": "ok",
+  "seconds": 0.007454853,
+  "edges": [
+   [
+    "main",
+    "main.Repository.save",
+    "inferred"
+   ],
+   [
+    "main.Repository.save",
+    "main.Repository.validate",
+    "probable"
+   ]
+  ],
+  "external": 0
+ },
+ "external/base_class_super": {
+  "status": "ok",
+  "seconds": 0.00567399,
+  "edges": [
+   [
+    "main",
+    "main.Repository.save",
+    "inferred"
+   ]
+  ],
+  "external": 0
+ },
+ "external/callback_to_external": {
+  "status": "ok",
+  "seconds": 0.009181229,
+  "edges": [],
+  "external": 1
+ },
+ "external/chained_attributes": {
+  "status": "ok",
+  "seconds": 0.006496263,
+  "edges": [],
+  "external": 1
+ },
+ "external/cls_parent": {
+  "status": "ok",
+  "seconds": 0.005091566,
+  "edges": [
+   [
+    "main",
+    "main.A.fn",
+    "inferred"
+   ]
+  ],
+  "external": 0
+ },
+ "external/context_manager": {
+  "status": "ok",
+  "seconds": 0.004862863,
+  "edges": [
+   [
+    "main",
+    "main.work",
+    "confirmed"
+   ]
+  ],
+  "external": 1
+ },
+ "external/decorator": {
+  "status": "ok",
+  "seconds": 0.0054806,
+  "edges": [
+   [
+    "main",
+    "main.handler",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "external/exception_caught": {
+  "status": "ok",
+  "seconds": 0.005984826,
+  "edges": [
+   [
+    "main",
+    "main.recover",
+    "confirmed"
+   ]
+  ],
+  "external": 1
+ },
+ "external/exception_raised": {
+  "status": "ok",
+  "seconds": 0.007059997,
+  "edges": [
+   [
+    "main",
+    "main.recover",
+    "confirmed"
+   ]
+  ],
+  "external": 1
+ },
+ "external/function": {
+  "status": "ok",
+  "seconds": 0.004055358,
+  "edges": [],
+  "external": 1
+ },
+ "external/function_asname": {
+  "status": "ok",
+  "seconds": 0.004957198,
+  "edges": [],
+  "external": 1
+ },
+ "external/function_assigned": {
+  "status": "ok",
+  "seconds": 0.005101622,
+  "edges": [
+   [
+    "main",
+    "main.a",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "external/iteration": {
+  "status": "ok",
+  "seconds": 0.006692777,
+  "edges": [],
+  "external": 1
+ },
+ "external/local_shadows_external": {
+  "status": "ok",
+  "seconds": 0.008716783,
+  "edges": [
+   [
+    "main",
+    "main.process",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "external/passed_to_snippet_function": {
+  "status": "ok",
+  "seconds": 0.005688755,
+  "edges": [
+   [
+    "main",
+    "main.apply",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "external/returned_through_function": {
+  "status": "ok",
+  "seconds": 0.005827135,
+  "edges": [
+   [
+    "main",
+    "main.get_client",
+    "confirmed"
+   ]
+  ],
+  "external": 1
+ },
+ "external/stored_in_attribute": {
+  "status": "ok",
+  "seconds": 0.005401254,
+  "edges": [
+   [
+    "main",
+    "main.Service.__init__",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.Service.run",
+    "inferred"
+   ]
+  ],
+  "external": 1
+ },
+ "external/stored_in_container": {
+  "status": "ok",
+  "seconds": 0.004201063,
+  "edges": [],
+  "external": 1
+ },
+ "external/submodule_function": {
+  "status": "ok",
+  "seconds": 0.00422873,
+  "edges": [],
+  "external": 1
+ },
+ "functions/assigned_call": {
+  "status": "ok",
+  "seconds": 0.005338471,
+  "edges": [
+   [
+    "main",
+    "main.a",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "functions/assigned_call_lit_param": {
+  "status": "ok",
+  "seconds": 0.004502944,
+  "edges": [
+   [
+    "main",
+    "main.x",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "functions/call": {
+  "status": "ok",
+  "seconds": 0.004431988,
+  "edges": [
+   [
+    "main",
+    "main.func",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "functions/defined_not_called": {
+  "status": "ok",
+  "seconds": 0.004483988,
+  "edges": [
+   [
+    "main",
+    "main.func1",
+    "confirmed"
+   ],
+   [
+    "main.unused",
+    "main.func2",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "functions/function_attribute": {
+  "status": "ok",
+  "seconds": 0.004599855,
+  "edges": [],
+  "external": 0
+ },
+ "functions/generic_function": {
+  "status": "ok",
+  "seconds": 0.004867401,
+  "edges": [
+   [
+    "main",
+    "main.apply",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "functions/global_def_in_function": {
+  "status": "ok",
+  "seconds": 0.007333916,
+  "edges": [
+   [
+    "main",
+    "main.install",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "functions/higher_order_compose": {
+  "status": "ok",
+  "seconds": 0.004619032,
+  "edges": [
+   [
+    "main",
+    "main.compose",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "functions/imported_call": {
+  "status": "ok",
+  "seconds": 0.004957892,
+  "edges": [
+   [
+    "main",
+    "main.a",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "functions/method_type_binding": {
+  "status": "ok",
+  "seconds": 0.004966121,
+  "edges": [],
+  "external": 1
+ },
+ "functions/module_attribute": {
+  "status": "ok",
+  "seconds": 0.004095455,
+  "edges": [
+   [
+    "main",
+    "helpers.run",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "functions/mutual_recursion": {
+  "status": "ok",
+  "seconds": 0.00883628,
+  "edges": [
+   [
+    "main",
+    "main.is_even",
+    "confirmed"
+   ],
+   [
+    "main.is_even",
+    "main.is_odd",
+    "confirmed"
+   ],
+   [
+    "main.is_odd",
+    "main.is_even",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "functions/nested_shadows_global": {
+  "status": "ok",
+  "seconds": 0.004449787,
+  "edges": [
+   [
+    "main",
+    "main.helper",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.outer",
+    "confirmed"
+   ],
+   [
+    "main.outer",
+    "main.outer.helper",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "functions/recursion": {
+  "status": "ok",
+  "seconds": 0.004568691,
+  "edges": [
+   [
+    "main",
+    "main.countdown",
+    "confirmed"
+   ],
+   [
+    "main.countdown",
+    "main.countdown",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "functions/redefined": {
+  "status": "ok",
+  "seconds": 0.00515747,
+  "edges": [
+   [
+    "main",
+    "main.handler",
+    "probable"
+   ],
+   [
+    "main.handler",
+    "main.func1",
+    "confirmed"
+   ],
+   [
+    "main.handler",
+    "main.func2",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "functions/same_name_two_scopes": {
+  "status": "ok",
+  "seconds": 0.005557678,
+  "edges": [
+   [
+    "main",
+    "main.first",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.second",
+    "confirmed"
+   ],
+   [
+    "main.first",
+    "main.first.helper",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "generators/close_runs_finally": {
+  "status": "ok",
+  "seconds": 0.005007297,
+  "edges": [
+   [
+    "main",
+    "main.gen",
+    "confirmed"
+   ],
+   [
+    "main.gen",
+    "main.cleanup",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "generators/infinite_break": {
+  "status": "ok",
+  "seconds": 0.005344149,
+  "edges": [
+   [
+    "main",
+    "main.alternate",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "generators/iter_param": {
+  "status": "ok",
+  "seconds": 0.004959833,
+  "edges": [
+   [
+    "main",
+    "main.Cls.__init__",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.func",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "generators/iter_return": {
+  "status": "ok",
+  "seconds": 0.005667084,
+  "edges": [
+   [
+    "main",
+    "main.Cls.__init__",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "generators/iterable": {
+  "status": "ok",
+  "seconds": 0.00542218,
+  "edges": [
+   [
+    "main",
+    "main.func.__init__",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "generators/iterable_assigned": {
+  "status": "ok",
+  "seconds": 0.009166473,
+  "edges": [
+   [
+    "main",
+    "main.Cls.__init__",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "generators/list_consumption": {
+  "status": "ok",
+  "seconds": 0.006062492,
+  "edges": [
+   [
+    "main",
+    "main.gen",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "generators/method": {
+  "status": "ok",
+  "seconds": 0.005578851,
+  "edges": [
+   [
+    "main",
+    "main.Registry.__init__",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.Registry.each",
+    "inferred"
+   ]
+  ],
+  "external": 0
+ },
+ "generators/next_call": {
+  "status": "ok",
+  "seconds": 0.006887357,
+  "edges": [
+   [
+    "main",
+    "main.gen",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "generators/no_iter": {
+  "status": "ok",
+  "seconds": 0.005051127,
+  "edges": [
+   [
+    "main",
+    "main.Cls.__init__",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "generators/passed_to_function": {
+  "status": "ok",
+  "seconds": 0.005116895,
+  "edges": [
+   [
+    "main",
+    "main.consume",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.gen",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "generators/send": {
+  "status": "ok",
+  "seconds": 0.006217581,
+  "edges": [
+   [
+    "main",
+    "main.worker",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "generators/throw": {
+  "status": "ok",
+  "seconds": 0.007376319,
+  "edges": [
+   [
+    "main",
+    "main.gen",
+    "confirmed"
+   ],
+   [
+    "main.gen",
+    "main.recover",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "generators/unpacking": {
+  "status": "ok",
+  "seconds": 0.007366553,
+  "edges": [
+   [
+    "main",
+    "main.gen",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.second",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "generators/yield": {
+  "status": "ok",
+  "seconds": 0.004928879,
+  "edges": [
+   [
+    "main",
+    "main.func1",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "generators/yield_from": {
+  "status": "ok",
+  "seconds": 0.005650772,
+  "edges": [
+   [
+    "main",
+    "main.outer",
+    "confirmed"
+   ],
+   [
+    "main.outer",
+    "main.inner",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "generators/yield_from_return_value": {
+  "status": "ok",
+  "seconds": 0.00533514,
+  "edges": [
+   [
+    "main",
+    "main.outer",
+    "confirmed"
+   ],
+   [
+    "main.outer",
+    "main.inner",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "imports/chained_import": {
+  "status": "ok",
+  "seconds": 0.007715753,
+  "edges": [
+   [
+    "from_import.func2",
+    "chained_import.func1",
+    "confirmed"
+   ],
+   [
+    "main",
+    "from_import.func2",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "imports/conditional_import": {
+  "status": "ok",
+  "seconds": 0.005845263,
+  "edges": [
+   [
+    "main",
+    "slow.compute",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "imports/cyclic_import": {
+  "status": "ok",
+  "seconds": 0.007331371,
+  "edges": [
+   [
+    "main",
+    "ping.start",
+    "confirmed"
+   ],
+   [
+    "ping.back",
+    "pong.bounce",
+    "confirmed"
+   ],
+   [
+    "ping.start",
+    "pong.bounce",
+    "confirmed"
+   ],
+   [
+    "pong.bounce",
+    "ping.back",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "imports/dotted_import_call": {
+  "status": "ok",
+  "seconds": 0.006911054,
+  "edges": [
+   [
+    "main",
+    "shop.cart.pricing.total",
+    "confirmed"
+   ],
+   [
+    "main",
+    "shop.greet",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "imports/from_import_as": {
+  "status": "ok",
+  "seconds": 0.008466366,
+  "edges": [
+   [
+    "main",
+    "formatting.render",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "imports/import_all": {
+  "status": "ok",
+  "seconds": 0.004698514,
+  "edges": [
+   [
+    "main",
+    "from_module.func1",
+    "probable"
+   ],
+   [
+    "main",
+    "from_module.func2",
+    "probable"
+   ]
+  ],
+  "external": 0
+ },
+ "imports/import_all_outside_module": {
+  "status": "ok",
+  "seconds": 0.005957864,
+  "edges": [
+   [
+    "main",
+    "main.build",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "imports/import_all_skips_private": {
+  "status": "ok",
+  "seconds": 0.006724733,
+  "edges": [
+   [
+    "main",
+    "main._reset",
+    "confirmed"
+   ],
+   [
+    "main",
+    "tools.start",
+    "probable"
+   ]
+  ],
+  "external": 0
+ },
+ "imports/import_all_with_dunder_all": {
+  "status": "ok",
+  "seconds": 0.007950233,
+  "edges": [
+   [
+    "main",
+    "main.helper",
+    "confirmed"
+   ],
+   [
+    "main",
+    "tools.run",
+    "probable"
+   ]
+  ],
+  "external": 0
+ },
+ "imports/import_as": {
+  "status": "ok",
+  "seconds": 0.006994607,
+  "edges": [],
+  "external": 0
+ },
+ "imports/import_error_fallback": {
+  "status": "ok",
+  "seconds": 0.009601052,
+  "edges": [
+   [
+    "main",
+    "accel.pure.compute",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "imports/import_from": {
+  "status": "ok",
+  "seconds": 0.00774019,
+  "edges": [
+   [
+    "main",
+    "from_module.func",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "imports/import_in_function": {
+  "status": "ok",
+  "seconds": 0.006197247,
+  "edges": [
+   [
+    "main",
+    "main.load",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.run",
+    "confirmed"
+   ],
+   [
+    "main.load",
+    "plugin.activate",
+    "confirmed"
+   ],
+   [
+    "main.run",
+    "plugin.deactivate",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "imports/import_shadowed_by_def": {
+  "status": "ok",
+  "seconds": 0.007482221,
+  "edges": [
+   [
+    "main",
+    "main.process",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "imports/init_func_import": {
+  "status": "ok",
+  "seconds": 0.006629863,
+  "edges": [
+   [
+    "main",
+    "nested.func",
+    "confirmed"
+   ],
+   [
+    "main",
+    "nested.mod.func2",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "imports/init_import": {
+  "status": "ok",
+  "seconds": 0.006097232,
+  "edges": [
+   [
+    "main",
+    "nested.nested.Smth.func",
+    "inferred"
+   ]
+  ],
+  "external": 0
+ },
+ "imports/init_reexport_attribute": {
+  "status": "ok",
+  "seconds": 0.01002513,
+  "edges": [
+   [
+    "main",
+    "geometry.shapes.area",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "imports/main_guard": {
+  "status": "ok",
+  "seconds": 0.008226119,
+  "edges": [
+   [
+    "main",
+    "main.run",
+    "confirmed"
+   ],
+   [
+    "main.run",
+    "tool.work",
+    "confirmed"
+   ],
+   [
+    "tool",
+    "tool.selftest",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "imports/module_attribute_assigned": {
+  "status": "ok",
+  "seconds": 0.005559371,
+  "edges": [
+   [
+    "main",
+    "hooks.notify",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "imports/module_dict": {
+  "status": "ok",
+  "seconds": 0.00714761,
+  "edges": [],
+  "external": 1
+ },
+ "imports/module_getattr": {
+  "status": "ok",
+  "seconds": 0.005164644,
+  "edges": [],
+  "external": 0
+ },
+ "imports/module_top_level_calls": {
+  "status": "ok",
+  "seconds": 0.005728666,
+  "edges": [
+   [
+    "main",
+    "pkg.sub.work",
+    "confirmed"
+   ],
+   [
+    "pkg",
+    "pkg.setup",
+    "confirmed"
+   ],
+   [
+    "pkg.sub",
+    "pkg.sub.register",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "imports/namespace_package": {
+  "status": "ok",
+  "seconds": 0.005702,
+  "edges": [],
+  "external": 1
+ },
+ "imports/package_attribute_shadows_submodule": {
+  "status": "ok",
+  "seconds": 0.006944136,
+  "edges": [
+   [
+    "main",
+    "pkg.x",
+    "confirmed"
+   ],
+   [
+    "pkg.x",
+    "pkg.x.hit",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "imports/parent_import": {
+  "status": "ok",
+  "seconds": 0.005779072,
+  "edges": [],
+  "external": 0
+ },
+ "imports/relative_dot_init_name": {
+  "status": "ok",
+  "seconds": 0.004996312,
+  "edges": [
+   [
+    "app.service.start",
+    "app.configure",
+    "confirmed"
+   ],
+   [
+    "main",
+    "app.service.start",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "imports/relative_dot_submodule": {
+  "status": "ok",
+  "seconds": 0.005546227,
+  "edges": [
+   [
+    "app.runner.run",
+    "app.helpers.prepare",
+    "confirmed"
+   ],
+   [
+    "main",
+    "app.runner.run",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "imports/relative_import": {
+  "status": "ok",
+  "seconds": 0.005485777,
+  "edges": [],
+  "external": 0
+ },
+ "imports/relative_import_with_name": {
+  "status": "ok",
+  "seconds": 0.005033532,
+  "edges": [
+   [
+    "main",
+    "nested.to_import.func1",
+    "confirmed"
+   ],
+   [
+    "nested.to_import.func1",
+    "nested.relative.func2",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "imports/relative_parent": {
+  "status": "ok",
+  "seconds": 0.00909214,
+  "edges": [
+   [
+    "app.jobs.nightly.run",
+    "app.util.clean",
+    "confirmed"
+   ],
+   [
+    "main",
+    "app.jobs.nightly.run",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "imports/relative_parent_sibling": {
+  "status": "ok",
+  "seconds": 0.006480392,
+  "edges": [
+   [
+    "app.api.handlers.handle",
+    "app.storage.disk.save",
+    "confirmed"
+   ],
+   [
+    "main",
+    "app.api.handlers.handle",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "imports/same_function_two_names": {
+  "status": "ok",
+  "seconds": 0.006452696,
+  "edges": [
+   [
+    "main",
+    "main.first",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.second",
+    "confirmed"
+   ],
+   [
+    "main.first",
+    "tasks.run",
+    "confirmed"
+   ],
+   [
+    "main.second",
+    "tasks.run",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "imports/same_name_two_modules": {
+  "status": "ok",
+  "seconds": 0.006449491,
+  "edges": [
+   [
+    "main",
+    "jsonout.write",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "imports/shadow_stdlib_module": {
+  "status": "ok",
+  "seconds": 0.008360513,
+  "edges": [
+   [
+    "colorsys.to_gray",
+    "colorsys.average",
+    "confirmed"
+   ],
+   [
+    "main",
+    "colorsys.to_gray",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "imports/simple_import": {
+  "status": "ok",
+  "seconds": 0.006807201,
+  "edges": [],
+  "external": 0
+ },
+ "imports/submodule_bound_by_other_import": {
+  "status": "ok",
+  "seconds": 0.015784725,
+  "edges": [
+   [
+    "main",
+    "pkg.extra.run",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "imports/submodule_import": {
+  "status": "ok",
+  "seconds": 0.00667073,
+  "edges": [],
+  "external": 0
+ },
+ "imports/submodule_import_all": {
+  "status": "ok",
+  "seconds": 0.005828456,
+  "edges": [
+   [
+    "main",
+    "from_module.nested_module.func1",
+    "probable"
+   ],
+   [
+    "main",
+    "from_module.nested_module.func2",
+    "probable"
+   ]
+  ],
+  "external": 0
+ },
+ "imports/submodule_import_as": {
+  "status": "ok",
+  "seconds": 0.008254199,
+  "edges": [],
+  "external": 0
+ },
+ "imports/submodule_import_as_call": {
+  "status": "ok",
+  "seconds": 0.007850287,
+  "edges": [
+   [
+    "main",
+    "shop.pricing.total",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "imports/submodule_import_from": {
+  "status": "ok",
+  "seconds": 0.009457622,
+  "edges": [
+   [
+    "main",
+    "from_module.nested_module.func1",
+    "confirmed"
+   ],
+   [
+    "main",
+    "from_module.nested_module.func2",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "imports/sys_modules_lookup": {
+  "status": "ok",
+  "seconds": 0.00545266,
+  "edges": [],
+  "external": 0
+ },
+ "kwargs/assigned_call": {
+  "status": "ok",
+  "seconds": 0.009327363,
+  "edges": [
+   [
+    "main",
+    "main.a",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "kwargs/call": {
+  "status": "ok",
+  "seconds": 0.006478537,
+  "edges": [
+   [
+    "main",
+    "main.func",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "kwargs/chained_call": {
+  "status": "ok",
+  "seconds": 0.00568809,
+  "edges": [
+   [
+    "main",
+    "main.func1",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "kwargs/dict_unpacking_call": {
+  "status": "ok",
+  "seconds": 0.007404348,
+  "edges": [
+   [
+    "main",
+    "main.run",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "kwargs/double_star_param": {
+  "status": "ok",
+  "seconds": 0.005893398,
+  "edges": [
+   [
+    "main",
+    "main.run",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "kwargs/forwarded_kwargs": {
+  "status": "ok",
+  "seconds": 0.00610104,
+  "edges": [
+   [
+    "main",
+    "main.outer",
+    "confirmed"
+   ],
+   [
+    "main.outer",
+    "main.inner",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "lambdas/call": {
+  "status": "ok",
+  "seconds": 0.008050288,
+  "edges": [
+   [
+    "main",
+    "main.x",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "lambdas/calls_parameter": {
+  "status": "ok",
+  "seconds": 0.005195332,
+  "edges": [
+   [
+    "main",
+    "main.x",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "lambdas/chained_calls": {
+  "status": "ok",
+  "seconds": 0.004631535,
+  "edges": [
+   [
+    "main",
+    "main.func1",
+    "confirmed"
+   ],
+   [
+    "main.func1",
+    "main.func2",
+    "confirmed"
+   ],
+   [
+    "main.func2",
+    "main.func3",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "lambdas/default_is_lambda": {
+  "status": "ok",
+  "seconds": 0.007489613,
+  "edges": [
+   [
+    "main",
+    "main.func1",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.run",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "lambdas/default_parameter": {
+  "status": "ok",
+  "seconds": 0.00542195,
+  "edges": [
+   [
+    "main",
+    "main.run",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "lambdas/immediately_invoked": {
+  "status": "ok",
+  "seconds": 0.006448889,
+  "edges": [
+   [
+    "main",
+    "main.func1",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "lambdas/in_dict": {
+  "status": "ok",
+  "seconds": 0.005524565,
+  "edges": [
+   [
+    "main",
+    "main.func1",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.func2",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "lambdas/parameter_call": {
+  "status": "ok",
+  "seconds": 0.006080086,
+  "edges": [
+   [
+    "main",
+    "main.func",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "lambdas/recursive": {
+  "status": "ok",
+  "seconds": 0.005322921,
+  "edges": [
+   [
+    "main",
+    "main.countdown",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "lambdas/return_call": {
+  "status": "ok",
+  "seconds": 0.005511433,
+  "edges": [
+   [
+    "main",
+    "main.func",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.y",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "lambdas/returns_lambda": {
+  "status": "ok",
+  "seconds": 0.005790396,
+  "edges": [
+   [
+    "main",
+    "main.make",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "lambdas/same_line_numbering": {
+  "status": "ok",
+  "seconds": 0.007309561,
+  "edges": [
+   [
+    "main",
+    "main.func1",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.func2",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "lists/alias_mutation": {
+  "status": "ok",
+  "seconds": 0.006883751,
+  "edges": [],
+  "external": 0
+ },
+ "lists/append": {
+  "status": "ok",
+  "seconds": 0.004432964,
+  "edges": [],
+  "external": 0
+ },
+ "lists/comprehension_if": {
+  "status": "ok",
+  "seconds": 0.005148093,
+  "edges": [
+   [
+    "main",
+    "main.func",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "lists/comprehension_val": {
+  "status": "ok",
+  "seconds": 0.004998098,
+  "edges": [
+   [
+    "main",
+    "main.func",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "lists/concatenation": {
+  "status": "ok",
+  "seconds": 0.005709865,
+  "edges": [],
+  "external": 0
+ },
+ "lists/constructor": {
+  "status": "ok",
+  "seconds": 0.00714203,
+  "edges": [],
+  "external": 0
+ },
+ "lists/copy": {
+  "status": "ok",
+  "seconds": 0.007482644,
+  "edges": [],
+  "external": 0
+ },
+ "lists/del_element": {
+  "status": "ok",
+  "seconds": 0.007175489,
+  "edges": [],
+  "external": 0
+ },
+ "lists/enumerate": {
+  "status": "ok",
+  "seconds": 0.006168909,
+  "edges": [],
+  "external": 0
+ },
+ "lists/ext_index": {
+  "status": "ok",
+  "seconds": 0.006236042,
+  "edges": [],
+  "external": 0
+ },
+ "lists/extend": {
+  "status": "ok",
+  "seconds": 0.008096783,
+  "edges": [],
+  "external": 0
+ },
+ "lists/insert": {
+  "status": "ok",
+  "seconds": 0.005553078,
+  "edges": [],
+  "external": 0
+ },
+ "lists/iterate": {
+  "status": "ok",
+  "seconds": 0.008620863,
+  "edges": [],
+  "external": 0
+ },
+ "lists/mutated_in_function": {
+  "status": "ok",
+  "seconds": 0.005857635,
+  "edges": [
+   [
+    "main",
+    "main.register",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "lists/negative_index": {
+  "status": "ok",
+  "seconds": 0.008556391,
+  "edges": [],
+  "external": 0
+ },
+ "lists/nested": {
+  "status": "ok",
+  "seconds": 0.006270236,
+  "edges": [],
+  "external": 0
+ },
+ "lists/nested_comprehension": {
+  "status": "ok",
+  "seconds": 0.005573978,
+  "edges": [
+   [
+    "main",
+    "main.func1",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.func2",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "lists/param_index": {
+  "status": "ok",
+  "seconds": 0.006974856,
+  "edges": [
+   [
+    "main",
+    "main.func1",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "lists/pop": {
+  "status": "ok",
+  "seconds": 0.006180314,
+  "edges": [],
+  "external": 0
+ },
+ "lists/repetition": {
+  "status": "ok",
+  "seconds": 0.007588415,
+  "edges": [],
+  "external": 0
+ },
+ "lists/reverse": {
+  "status": "ok",
+  "seconds": 0.007208452,
+  "edges": [],
+  "external": 0
+ },
+ "lists/same_index_two_lists": {
+  "status": "ok",
+  "seconds": 0.006081559,
+  "edges": [],
+  "external": 0
+ },
+ "lists/simple": {
+  "status": "ok",
+  "seconds": 0.007380639,
+  "edges": [],
+  "external": 0
+ },
+ "lists/slice": {
+  "status": "ok",
+  "seconds": 0.004985707,
+  "edges": [],
+  "external": 0
+ },
+ "lists/slice_assignment": {
+  "status": "ok",
+  "seconds": 0.007192476,
+  "edges": [],
+  "external": 0
+ },
+ "lists/sort_key": {
+  "status": "ok",
+  "seconds": 0.005324935,
+  "edges": [],
+  "external": 0
+ },
+ "lists/starred_display": {
+  "status": "ok",
+  "seconds": 0.006097166,
+  "edges": [],
+  "external": 0
+ },
+ "lists/zip": {
+  "status": "ok",
+  "seconds": 0.005281022,
+  "edges": [],
+  "external": 0
+ },
+ "match/as_pattern": {
+  "status": "ok",
+  "seconds": 0.010302038,
+  "edges": [],
+  "external": 0
+ },
+ "match/capture_pattern": {
+  "status": "ok",
+  "seconds": 0.010187284,
+  "edges": [
+   [
+    "main",
+    "main.run",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "match/class_pattern_match_args": {
+  "status": "ok",
+  "seconds": 0.005553417,
+  "edges": [
+   [
+    "main",
+    "main.Command.__init__",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "match/class_pattern_property": {
+  "status": "ok",
+  "seconds": 0.008378985,
+  "edges": [],
+  "external": 0
+ },
+ "match/guard_call": {
+  "status": "ok",
+  "seconds": 0.005013921,
+  "edges": [
+   [
+    "main",
+    "main.choose",
+    "confirmed"
+   ],
+   [
+    "main.choose",
+    "main.accepts",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "match/literal_pattern": {
+  "status": "ok",
+  "seconds": 0.007399888,
+  "edges": [
+   [
+    "main",
+    "main.choose",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "match/mapping_custom": {
+  "status": "ok",
+  "seconds": 0.005221128,
+  "edges": [],
+  "external": 0
+ },
+ "match/mapping_pattern": {
+  "status": "ok",
+  "seconds": 0.005451288,
+  "edges": [],
+  "external": 0
+ },
+ "match/mapping_rest": {
+  "status": "ok",
+  "seconds": 0.005151181,
+  "edges": [],
+  "external": 0
+ },
+ "match/or_pattern": {
+  "status": "ok",
+  "seconds": 0.005944122,
+  "edges": [],
+  "external": 0
+ },
+ "match/sequence_custom": {
+  "status": "ok",
+  "seconds": 0.007248077,
+  "edges": [],
+  "external": 0
+ },
+ "match/sequence_pattern": {
+  "status": "ok",
+  "seconds": 0.00596178,
+  "edges": [],
+  "external": 0
+ },
+ "match/string_not_sequence": {
+  "status": "ok",
+  "seconds": 0.005869713,
+  "edges": [
+   [
+    "main",
+    "main.classify",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "match/value_pattern_eq": {
+  "status": "ok",
+  "seconds": 0.006133986,
+  "edges": [
+   [
+    "main",
+    "main.func1",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "metaclasses/instancecheck": {
+  "status": "ok",
+  "seconds": 0.005813379,
+  "edges": [
+   [
+    "main",
+    "main.check_duck",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.check_number",
+    "confirmed"
+   ],
+   [
+    "main.Meta.__instancecheck__",
+    "main.check",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "metaclasses/metaclass_call": {
+  "status": "ok",
+  "seconds": 0.012331823,
+  "edges": [
+   [
+    "main",
+    "main.Config.__init__",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "metaclasses/metaclass_dunder_on_class": {
+  "status": "ok",
+  "seconds": 0.005722315,
+  "edges": [],
+  "external": 0
+ },
+ "metaclasses/metaclass_getattr": {
+  "status": "ok",
+  "seconds": 0.009930244,
+  "edges": [],
+  "external": 0
+ },
+ "metaclasses/metaclass_getitem_beats_class_getitem": {
+  "status": "ok",
+  "seconds": 0.006221302,
+  "edges": [],
+  "external": 0
+ },
+ "metaclasses/metaclass_method_on_class": {
+  "status": "ok",
+  "seconds": 0.007311618,
+  "edges": [
+   [
+    "main",
+    "main.Model.__init__",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "metaclasses/metaclass_new_init": {
+  "status": "ok",
+  "seconds": 0.005761716,
+  "edges": [],
+  "external": 0
+ },
+ "metaclasses/metaclass_prepare": {
+  "status": "ok",
+  "seconds": 0.005995071,
+  "edges": [
+   [
+    "main.Meta.__prepare__",
+    "main.make_namespace",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "metaclasses/metaclass_registry": {
+  "status": "ok",
+  "seconds": 0.005992659,
+  "edges": [],
+  "external": 0
+ },
+ "metaclasses/type_three_args": {
+  "status": "ok",
+  "seconds": 0.007866329,
+  "edges": [
+   [
+    "main",
+    "main.Dynamic",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "mro/base_from_conditional": {
+  "status": "ok",
+  "seconds": 0.005955014,
+  "edges": [],
+  "external": 0
+ },
+ "mro/base_from_function_call": {
+  "status": "ok",
+  "seconds": 0.006220463,
+  "edges": [
+   [
+    "main",
+    "main.Engine.start",
+    "inferred"
+   ],
+   [
+    "main",
+    "main.pick_base",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "mro/basic": {
+  "status": "ok",
+  "seconds": 0.006278135,
+  "edges": [
+   [
+    "main",
+    "main.A.func",
+    "inferred"
+   ]
+  ],
+  "external": 0
+ },
+ "mro/basic_init": {
+  "status": "ok",
+  "seconds": 0.010416936,
+  "edges": [
+   [
+    "main",
+    "main.B.func",
+    "inferred"
+   ]
+  ],
+  "external": 0
+ },
+ "mro/class_attribute_from_base": {
+  "status": "ok",
+  "seconds": 0.005689225,
+  "edges": [],
+  "external": 0
+ },
+ "mro/deep_hierarchy": {
+  "status": "ok",
+  "seconds": 0.007250971,
+  "edges": [
+   [
+    "main",
+    "main.A.ping",
+    "inferred"
+   ],
+   [
+    "main.A.ping",
+    "main.A.pong",
+    "probable"
+   ]
+  ],
+  "external": 0
+ },
+ "mro/diamond_cooperative": {
+  "status": "ok",
+  "seconds": 0.010007695,
+  "edges": [
+   [
+    "main.Both.setup",
+    "main.Left.setup",
+    "probable"
+   ],
+   [
+    "main.Left.setup",
+    "main.Root.setup",
+    "probable"
+   ],
+   [
+    "main.Right.setup",
+    "main.Root.setup",
+    "probable"
+   ]
+  ],
+  "external": 0
+ },
+ "mro/dynamic_dispatch_base_parameter": {
+  "status": "ok",
+  "seconds": 0.005570136,
+  "edges": [
+   [
+    "main",
+    "main.report",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "mro/mixin": {
+  "status": "ok",
+  "seconds": 0.006013157,
+  "edges": [
+   [
+    "main",
+    "main.JsonMixin.to_json",
+    "inferred"
+   ]
+  ],
+  "external": 0
+ },
+ "mro/parents_same_superclass": {
+  "status": "ok",
+  "seconds": 0.005577892,
+  "edges": [],
+  "external": 0
+ },
+ "mro/self_assignment": {
+  "status": "ok",
+  "seconds": 0.010321272,
+  "edges": [
+   [
+    "main",
+    "main.A.funca",
+    "inferred"
+   ],
+   [
+    "main",
+    "main.B.funcb",
+    "inferred"
+   ]
+  ],
+  "external": 0
+ },
+ "mro/super_call": {
+  "status": "ok",
+  "seconds": 0.00622458,
+  "edges": [
+   [
+    "main",
+    "main.C.__init__",
+    "confirmed"
+   ],
+   [
+    "main.B.__init__",
+    "main.A.__init__",
+    "probable"
+   ],
+   [
+    "main.C.__init__",
+    "main.B.__init__",
+    "probable"
+   ]
+  ],
+  "external": 0
+ },
+ "mro/super_depends_on_receiver": {
+  "status": "ok",
+  "seconds": 0.010450355,
+  "edges": [
+   [
+    "main.Left.setup",
+    "main.Root.setup",
+    "probable"
+   ]
+  ],
+  "external": 0
+ },
+ "mro/super_in_classmethod": {
+  "status": "ok",
+  "seconds": 0.006904739,
+  "edges": [
+   [
+    "main",
+    "main.Child.create",
+    "confirmed"
+   ],
+   [
+    "main.Child.create",
+    "main.Base.create",
+    "probable"
+   ]
+  ],
+  "external": 0
+ },
+ "mro/super_in_lambda": {
+  "status": "ok",
+  "seconds": 0.01048747,
+  "edges": [
+   [
+    "main.Child.load",
+    "main.Base.load",
+    "probable"
+   ]
+  ],
+  "external": 0
+ },
+ "mro/super_in_method": {
+  "status": "ok",
+  "seconds": 0.005549118,
+  "edges": [
+   [
+    "main.Dog.describe",
+    "main.Animal.describe",
+    "probable"
+   ]
+  ],
+  "external": 0
+ },
+ "mro/super_in_nested_function": {
+  "status": "ok",
+  "seconds": 0.006231965,
+  "edges": [
+   [
+    "main.Child.load",
+    "main.Child.load.helper",
+    "confirmed"
+   ],
+   [
+    "main.Child.load.helper",
+    "main.Base.load",
+    "probable"
+   ]
+  ],
+  "external": 0
+ },
+ "mro/super_skips_parent_without_method": {
+  "status": "ok",
+  "seconds": 0.007305036,
+  "edges": [
+   [
+    "main.Leaf.close",
+    "main.Base.close",
+    "probable"
+   ]
+  ],
+  "external": 0
+ },
+ "mro/super_two_argument": {
+  "status": "ok",
+  "seconds": 0.005057298,
+  "edges": [
+   [
+    "main.Child.save",
+    "main.Middle.save",
+    "probable"
+   ]
+  ],
+  "external": 0
+ },
+ "mro/super_two_argument_receiver_check": {
+  "status": "ok",
+  "seconds": 0.0062918,
+  "edges": [
+   [
+    "main",
+    "main.pick",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "mro/template_method": {
+  "status": "ok",
+  "seconds": 0.006350103,
+  "edges": [
+   [
+    "main",
+    "main.Pipeline.run",
+    "inferred"
+   ],
+   [
+    "main.Pipeline.run",
+    "main.Pipeline.load",
+    "probable"
+   ],
+   [
+    "main.Pipeline.run",
+    "main.Pipeline.transform",
+    "probable"
+   ]
+  ],
+  "external": 0
+ },
+ "mro/two_parents": {
+  "status": "ok",
+  "seconds": 0.006446407,
+  "edges": [],
+  "external": 0
+ },
+ "mro/two_parents_method_defined": {
+  "status": "ok",
+  "seconds": 0.008542833,
+  "edges": [
+   [
+    "main",
+    "main.C.__init__",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "new_syntax/comprehension_unpacking": {
+  "status": "ok",
+  "seconds": 0.006199438,
+  "edges": [],
+  "external": 0
+ },
+ "new_syntax/copy_replace": {
+  "status": "ok",
+  "seconds": 0.009213629,
+  "edges": [
+   [
+    "main",
+    "main.Point.__init__",
+    "confirmed"
+   ],
+   [
+    "main.Point.__replace__",
+    "main.Point.__init__",
+    "confirmed"
+   ]
+  ],
+  "external": 1
+ },
+ "new_syntax/except_without_parentheses": {
+  "status": "ok",
+  "seconds": 0.012827446,
+  "edges": [
+   [
+    "main",
+    "main.connect",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.retry",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "new_syntax/frozendict_dispatch": {
+  "status": "ok",
+  "seconds": 0.007614889,
+  "edges": [],
+  "external": 0
+ },
+ "new_syntax/int_ignores_trunc": {
+  "status": "ok",
+  "seconds": 0.007163781,
+  "edges": [],
+  "external": 1
+ },
+ "new_syntax/json_array_hook": {
+  "status": "ok",
+  "seconds": 0.016494875,
+  "edges": [],
+  "external": 1
+ },
+ "new_syntax/lazy_from_import_in_function": {
+  "status": "ok",
+  "seconds": 0.006378128,
+  "edges": [
+   [
+    "helpers",
+    "helpers.init",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.run",
+    "confirmed"
+   ],
+   [
+    "main.run",
+    "helpers.compute",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "new_syntax/lazy_import_unused": {
+  "status": "ok",
+  "seconds": 0.006026712,
+  "edges": [
+   [
+    "audit",
+    "audit.record",
+    "confirmed"
+   ],
+   [
+    "main",
+    "report.build",
+    "confirmed"
+   ],
+   [
+    "report",
+    "report.setup",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "new_syntax/lazy_modules_list": {
+  "status": "ok",
+  "seconds": 0.005251884,
+  "edges": [
+   [
+    "audit",
+    "audit.record",
+    "confirmed"
+   ],
+   [
+    "main",
+    "report.build",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "new_syntax/match_unary_plus": {
+  "status": "ok",
+  "seconds": 0.006073834,
+  "edges": [
+   [
+    "main",
+    "main.negative",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.positive",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "new_syntax/partial_placeholder": {
+  "status": "ok",
+  "seconds": 0.004517099,
+  "edges": [
+   [
+    "main",
+    "main.halve",
+    "confirmed"
+   ]
+  ],
+  "external": 1
+ },
+ "new_syntax/pow_three_args_rpow": {
+  "status": "ok",
+  "seconds": 0.006173989,
+  "edges": [],
+  "external": 0
+ },
+ "new_syntax/sentinel_default": {
+  "status": "ok",
+  "seconds": 0.005569109,
+  "edges": [
+   [
+    "main",
+    "main.get",
+    "confirmed"
+   ],
+   [
+    "main.get",
+    "main.compute",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "operators/augmented_subscript": {
+  "status": "ok",
+  "seconds": 0.010439118,
+  "edges": [],
+  "external": 0
+ },
+ "operators/binary_arithmetic": {
+  "status": "ok",
+  "seconds": 0.006196391,
+  "edges": [],
+  "external": 0
+ },
+ "operators/call_chain": {
+  "status": "ok",
+  "seconds": 0.00973266,
+  "edges": [],
+  "external": 0
+ },
+ "operators/comparison_reflection": {
+  "status": "ok",
+  "seconds": 0.006798104,
+  "edges": [],
+  "external": 0
+ },
+ "operators/contains_iter_fallback": {
+  "status": "ok",
+  "seconds": 0.008816475,
+  "edges": [],
+  "external": 0
+ },
+ "operators/contains_operator": {
+  "status": "ok",
+  "seconds": 0.007144024,
+  "edges": [],
+  "external": 0
+ },
+ "operators/copy_protocol": {
+  "status": "ok",
+  "seconds": 0.008972548,
+  "edges": [],
+  "external": 1
+ },
+ "operators/dict_identity_skips_eq": {
+  "status": "ok",
+  "seconds": 0.005160529,
+  "edges": [],
+  "external": 0
+ },
+ "operators/eq_via_list_search": {
+  "status": "ok",
+  "seconds": 0.005987564,
+  "edges": [],
+  "external": 0
+ },
+ "operators/format_spec": {
+  "status": "ok",
+  "seconds": 0.020043974,
+  "edges": [],
+  "external": 0
+ },
+ "operators/getitem_iteration_fallback": {
+  "status": "ok",
+  "seconds": 0.008658773,
+  "edges": [],
+  "external": 0
+ },
+ "operators/hash_eq_dict": {
+  "status": "ok",
+  "seconds": 0.006892546,
+  "edges": [
+   [
+    "main",
+    "main.Key.__init__",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "operators/index_and_int": {
+  "status": "ok",
+  "seconds": 0.005487067,
+  "edges": [],
+  "external": 0
+ },
+ "operators/inplace_fallback": {
+  "status": "ok",
+  "seconds": 0.005288441,
+  "edges": [],
+  "external": 0
+ },
+ "operators/len_builtin": {
+  "status": "ok",
+  "seconds": 0.00970889,
+  "edges": [
+   [
+    "main",
+    "main.Playlist.__init__",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "operators/missing_dict_subclass": {
+  "status": "ok",
+  "seconds": 0.006959449,
+  "edges": [
+   [
+    "main",
+    "main.lookup",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.safe_lookup",
+    "confirmed"
+   ],
+   [
+    "main.Defaults.__missing__",
+    "main.make_default",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "operators/ne_falls_back_to_eq": {
+  "status": "ok",
+  "seconds": 0.005393497,
+  "edges": [],
+  "external": 0
+ },
+ "operators/operator_dispatch_by_type": {
+  "status": "ok",
+  "seconds": 0.006208748,
+  "edges": [
+   [
+    "main",
+    "main.combine",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "operators/operator_module": {
+  "status": "ok",
+  "seconds": 0.006656194,
+  "edges": [],
+  "external": 2
+ },
+ "operators/reflected_operand": {
+  "status": "ok",
+  "seconds": 0.006555746,
+  "edges": [],
+  "external": 0
+ },
+ "operators/reflected_subclass_first": {
+  "status": "ok",
+  "seconds": 0.005803148,
+  "edges": [],
+  "external": 0
+ },
+ "operators/reversed_not_reversible": {
+  "status": "ok",
+  "seconds": 0.006529558,
+  "edges": [
+   [
+    "main",
+    "main.backwards",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "operators/reversed_protocol": {
+  "status": "ok",
+  "seconds": 0.005011655,
+  "edges": [],
+  "external": 0
+ },
+ "operators/short_circuit_bool": {
+  "status": "ok",
+  "seconds": 0.00645664,
+  "edges": [
+   [
+    "main",
+    "main.fallback",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.never",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "operators/sorted_max_comparisons": {
+  "status": "ok",
+  "seconds": 0.00569483,
+  "edges": [
+   [
+    "main",
+    "main.Score.__init__",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "operators/str_repr": {
+  "status": "ok",
+  "seconds": 0.00660916,
+  "edges": [],
+  "external": 0
+ },
+ "operators/subscript_protocol": {
+  "status": "ok",
+  "seconds": 0.005966625,
+  "edges": [],
+  "external": 0
+ },
+ "operators/truthiness": {
+  "status": "ok",
+  "seconds": 0.005196286,
+  "edges": [],
+  "external": 0
+ },
+ "operators/unary_operators": {
+  "status": "ok",
+  "seconds": 0.006159167,
+  "edges": [],
+  "external": 0
+ },
+ "operators/unpacking_iter": {
+  "status": "ok",
+  "seconds": 0.007352966,
+  "edges": [],
+  "external": 0
+ },
+ "returns/bound_method": {
+  "status": "ok",
+  "seconds": 0.006647526,
+  "edges": [
+   [
+    "main",
+    "main.get_greeter",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "returns/call": {
+  "status": "ok",
+  "seconds": 0.007844929,
+  "edges": [
+   [
+    "main",
+    "main.a",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.func",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "returns/chained_calls": {
+  "status": "ok",
+  "seconds": 0.006570438,
+  "edges": [
+   [
+    "main",
+    "main.level1",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "returns/fluent_self": {
+  "status": "ok",
+  "seconds": 0.010168981,
+  "edges": [
+   [
+    "main",
+    "main.Pipeline.__init__",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.Pipeline.run",
+    "inferred"
+   ]
+  ],
+  "external": 0
+ },
+ "returns/imported_call": {
+  "status": "ok",
+  "seconds": 0.005414548,
+  "edges": [
+   [
+    "main",
+    "main.a",
+    "confirmed"
+   ],
+   [
+    "main",
+    "to_import.func",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "returns/multiple_returns": {
+  "status": "ok",
+  "seconds": 0.005504997,
+  "edges": [
+   [
+    "main",
+    "main.pick",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "returns/nested_import_call": {
+  "status": "ok",
+  "seconds": 0.005327846,
+  "edges": [
+   [
+    "main",
+    "main.a",
+    "confirmed"
+   ],
+   [
+    "main",
+    "to_import.func",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "returns/return_complex": {
+  "status": "ok",
+  "seconds": 0.009421646,
+  "edges": [
+   [
+    "main",
+    "main.func",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.func4",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.func5",
+    "confirmed"
+   ],
+   [
+    "main.func4",
+    "main.func3",
+    "confirmed"
+   ],
+   [
+    "main.func5",
+    "main.func2",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "sets/add": {
+  "status": "ok",
+  "seconds": 0.005503651,
+  "edges": [],
+  "external": 0
+ },
+ "sets/difference": {
+  "status": "ok",
+  "seconds": 0.006101709,
+  "edges": [],
+  "external": 0
+ },
+ "sets/discard": {
+  "status": "ok",
+  "seconds": 0.007729922,
+  "edges": [],
+  "external": 0
+ },
+ "sets/frozenset": {
+  "status": "ok",
+  "seconds": 0.005995078,
+  "edges": [],
+  "external": 0
+ },
+ "sets/iterate": {
+  "status": "ok",
+  "seconds": 0.006705477,
+  "edges": [],
+  "external": 0
+ },
+ "sets/pop": {
+  "status": "ok",
+  "seconds": 0.008841153,
+  "edges": [],
+  "external": 0
+ },
+ "stdlib/argparse_action": {
+  "status": "ok",
+  "seconds": 0.007905737,
+  "edges": [],
+  "external": 1
+ },
+ "stdlib/callable_stub_variables": {
+  "status": "ok",
+  "seconds": 0.006352621,
+  "edges": [],
+  "external": 3
+ },
+ "stdlib/class_method_alias": {
+  "status": "ok",
+  "seconds": 0.007235904,
+  "edges": [
+   [
+    "main",
+    "main.archive",
+    "confirmed"
+   ]
+  ],
+  "external": 2
+ },
+ "stdlib/cmp_to_key": {
+  "status": "ok",
+  "seconds": 0.005617695,
+  "edges": [],
+  "external": 1
+ },
+ "stdlib/copy_returns_same_class": {
+  "status": "ok",
+  "seconds": 0.005685031,
+  "edges": [
+   [
+    "main",
+    "main.Widget.render",
+    "inferred"
+   ]
+  ],
+  "external": 1
+ },
+ "stdlib/counter_methods": {
+  "status": "ok",
+  "seconds": 0.006451879,
+  "edges": [],
+  "external": 1
+ },
+ "stdlib/ctypes_callback_function": {
+  "status": "ok",
+  "seconds": 0.005367473,
+  "edges": [
+   [
+    "main",
+    "main.Prototype",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.callback",
+    "confirmed"
+   ]
+  ],
+  "external": 1
+ },
+ "stdlib/ctypes_foreign_function": {
+  "status": "ok",
+  "seconds": 0.005050465,
+  "edges": [],
+  "external": 1
+ },
+ "stdlib/ctypes_structure_fields": {
+  "status": "ok",
+  "seconds": 0.007610193,
+  "edges": [
+   [
+    "main",
+    "main.Point.describe",
+    "inferred"
+   ]
+  ],
+  "external": 0
+ },
+ "stdlib/datetime_methods": {
+  "status": "ok",
+  "seconds": 0.006214966,
+  "edges": [],
+  "external": 1
+ },
+ "stdlib/deque_popleft": {
+  "status": "ok",
+  "seconds": 0.005020258,
+  "edges": [],
+  "external": 1
+ },
+ "stdlib/exit_stack_callback": {
+  "status": "ok",
+  "seconds": 0.005704747,
+  "edges": [],
+  "external": 1
+ },
+ "stdlib/heapq_bisect_key": {
+  "status": "ok",
+  "seconds": 0.006612997,
+  "edges": [],
+  "external": 2
+ },
+ "stdlib/html_parser_subclass": {
+  "status": "ok",
+  "seconds": 0.006975415,
+  "edges": [
+   [
+    "main.LinkParser.handle_starttag",
+    "main.record",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "stdlib/itertools_eager": {
+  "status": "ok",
+  "seconds": 0.009361163,
+  "edges": [
+   [
+    "main",
+    "main.consume",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.dot",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.make",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.total",
+    "confirmed"
+   ],
+   [
+    "main.Numbers.__iter__",
+    "main.Countdown.__init__",
+    "confirmed"
+   ]
+  ],
+  "external": 3
+ },
+ "stdlib/itertools_lazy_advance": {
+  "status": "ok",
+  "seconds": 0.007168912,
+  "edges": [
+   [
+    "main",
+    "main.consume",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.make",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.returned",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.step",
+    "confirmed"
+   ],
+   [
+    "main.Source.__iter__",
+    "main.Countdown.__init__",
+    "confirmed"
+   ],
+   [
+    "main.consume",
+    "main.Item.ping",
+    "inferred"
+   ]
+  ],
+  "external": 3
+ },
+ "stdlib/itertools_not_iterated": {
+  "status": "ok",
+  "seconds": 0.008921567,
+  "edges": [
+   [
+    "main",
+    "main.chained",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.heap",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.repeated",
+    "confirmed"
+   ]
+  ],
+  "external": 3
+ },
+ "stdlib/itertools_repeat_items": {
+  "status": "ok",
+  "seconds": 0.005134471,
+  "edges": [],
+  "external": 1
+ },
+ "stdlib/json_default_hook": {
+  "status": "ok",
+  "seconds": 0.008060191,
+  "edges": [],
+  "external": 1
+ },
+ "stdlib/json_encoder_subclass": {
+  "status": "ok",
+  "seconds": 0.007199913,
+  "edges": [
+   [
+    "main",
+    "main.dump_list",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.dump_set",
+    "confirmed"
+   ]
+  ],
+  "external": 2
+ },
+ "stdlib/json_object_hook": {
+  "status": "ok",
+  "seconds": 0.006065121,
+  "edges": [],
+  "external": 1
+ },
+ "stdlib/logger_methods": {
+  "status": "ok",
+  "seconds": 0.005336973,
+  "edges": [],
+  "external": 1
+ },
+ "stdlib/logging_handler_emit": {
+  "status": "ok",
+  "seconds": 0.007979879,
+  "edges": [],
+  "external": 1
+ },
+ "stdlib/module_function_import_forms": {
+  "status": "ok",
+  "seconds": 0.007668095,
+  "edges": [
+   [
+    "main",
+    "main.via_alias",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.via_as",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.via_from",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.via_module",
+    "confirmed"
+   ],
+   [
+    "main.via_alias",
+    "main.join",
+    "confirmed"
+   ]
+  ],
+  "external": 3
+ },
+ "stdlib/pathlib_methods": {
+  "status": "ok",
+  "seconds": 0.007810169,
+  "edges": [],
+  "external": 1
+ },
+ "stdlib/re_sub_function": {
+  "status": "ok",
+  "seconds": 0.005278183,
+  "edges": [],
+  "external": 1
+ },
+ "stdlib/regex_methods": {
+  "status": "ok",
+  "seconds": 0.006565225,
+  "edges": [],
+  "external": 1
+ },
+ "stdlib/sched_callbacks": {
+  "status": "ok",
+  "seconds": 0.005134563,
+  "edges": [],
+  "external": 1
+ },
+ "stdlib/standard_streams": {
+  "status": "ok",
+  "seconds": 0.004887841,
+  "edges": [
+   [
+    "main",
+    "main.log",
+    "confirmed"
+   ]
+  ],
+  "external": 1
+ },
+ "stdlib/stringio_methods": {
+  "status": "ok",
+  "seconds": 0.006018064,
+  "edges": [],
+  "external": 1
+ },
+ "stdlib/thread_subclass_run": {
+  "status": "ok",
+  "seconds": 0.005009584,
+  "edges": [],
+  "external": 0
+ },
+ "stdlib/thread_target": {
+  "status": "ok",
+  "seconds": 0.006056604,
+  "edges": [],
+  "external": 1
+ },
+ "stdlib/unittest_runner": {
+  "status": "ok",
+  "seconds": 0.007054309,
+  "edges": [
+   [
+    "main.HelperTest.test_helper",
+    "main.helper",
+    "confirmed"
+   ]
+  ],
+  "external": 2
+ },
+ "stdlib_classes/abc_abstractmethod": {
+  "status": "ok",
+  "seconds": 0.010564478,
+  "edges": [
+   [
+    "main",
+    "main.Shape.describe",
+    "inferred"
+   ],
+   [
+    "main.Shape.describe",
+    "main.Shape.area",
+    "probable"
+   ]
+  ],
+  "external": 0
+ },
+ "stdlib_classes/abc_async_iterator_returns_self": {
+  "status": "ok",
+  "seconds": 0.006824557,
+  "edges": [
+   [
+    "main",
+    "main.start",
+    "confirmed"
+   ],
+   [
+    "main.start",
+    "main.Once.__init__",
+    "confirmed"
+   ]
+  ],
+  "external": 1
+ },
+ "stdlib_classes/abc_iterator_returns_self": {
+  "status": "ok",
+  "seconds": 0.007082319,
+  "edges": [
+   [
+    "main",
+    "main.Countdown.__init__",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "stdlib_classes/dataclass_default_factory": {
+  "status": "ok",
+  "seconds": 0.006037262,
+  "edges": [],
+  "external": 2
+ },
+ "stdlib_classes/dataclass_order": {
+  "status": "ok",
+  "seconds": 0.005388064,
+  "edges": [
+   [
+    "main",
+    "main.Part.__init__",
+    "confirmed"
+   ]
+  ],
+  "external": 1
+ },
+ "stdlib_classes/dataclass_post_init": {
+  "status": "ok",
+  "seconds": 0.006821808,
+  "edges": [
+   [
+    "main.Item.__post_init__",
+    "main.normalize",
+    "confirmed"
+   ]
+  ],
+  "external": 1
+ },
+ "stdlib_classes/dict_subclass_update_skips_setitem": {
+  "status": "ok",
+  "seconds": 0.006593293,
+  "edges": [
+   [
+    "main",
+    "main.assign",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.bulk",
+    "confirmed"
+   ],
+   [
+    "main.Tracked.__setitem__",
+    "main.record",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "stdlib_classes/enum_auto_generate_value": {
+  "status": "ok",
+  "seconds": 0.006029903,
+  "edges": [],
+  "external": 1
+ },
+ "stdlib_classes/enum_member_function_values": {
+  "status": "ok",
+  "seconds": 0.006431598,
+  "edges": [],
+  "external": 1
+ },
+ "stdlib_classes/enum_methods": {
+  "status": "ok",
+  "seconds": 0.006331322,
+  "edges": [
+   [
+    "main",
+    "main.Color.default",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.Color.describe",
+    "inferred"
+   ]
+  ],
+  "external": 0
+ },
+ "stdlib_classes/enum_missing": {
+  "status": "ok",
+  "seconds": 0.00509515,
+  "edges": [
+   [
+    "main",
+    "main.parse_known",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.parse_unknown",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "stdlib_classes/namedtuple_methods": {
+  "status": "ok",
+  "seconds": 0.005612203,
+  "edges": [
+   [
+    "main",
+    "main.Point.norm",
+    "inferred"
+   ]
+  ],
+  "external": 1
+ },
+ "stdlib_classes/partial_on_method": {
+  "status": "ok",
+  "seconds": 0.005202207,
+  "edges": [
+   [
+    "main",
+    "main.warn",
+    "confirmed"
+   ]
+  ],
+  "external": 1
+ },
+ "stdlib_classes/partialmethod": {
+  "status": "ok",
+  "seconds": 0.00602456,
+  "edges": [],
+  "external": 1
+ },
+ "stdlib_classes/protocol_structural": {
+  "status": "ok",
+  "seconds": 0.006487653,
+  "edges": [
+   [
+    "main",
+    "main.welcome",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "stdlib_classes/total_ordering": {
+  "status": "ok",
+  "seconds": 0.007609074,
+  "edges": [
+   [
+    "main",
+    "main.Version.__init__",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "stdlib_classes/typing_alias_base": {
+  "status": "ok",
+  "seconds": 0.00605647,
+  "edges": [
+   [
+    "main",
+    "main.Empty.__iter__",
+    "inferred"
+   ]
+  ],
+  "external": 0
+ },
+ "stdlib_classes/typing_namedtuple_methods": {
+  "status": "ok",
+  "seconds": 0.007858139,
+  "edges": [
+   [
+    "main",
+    "main.Point.shifted",
+    "inferred"
+   ],
+   [
+    "main",
+    "main.Point.total",
+    "inferred"
+   ]
+  ],
+  "external": 0
+ },
+ "stdlib_classes/userdict_update_calls_setitem": {
+  "status": "ok",
+  "seconds": 0.006894282,
+  "edges": [
+   [
+    "main",
+    "main.bulk",
+    "confirmed"
+   ],
+   [
+    "main.Tracked.__setitem__",
+    "main.record",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "strings/container_repr": {
+  "status": "ok",
+  "seconds": 0.007166355,
+  "edges": [],
+  "external": 0
+ },
+ "strings/format_builtin": {
+  "status": "ok",
+  "seconds": 0.006730295,
+  "edges": [],
+  "external": 0
+ },
+ "strings/format_field_property": {
+  "status": "ok",
+  "seconds": 0.010605946,
+  "edges": [],
+  "external": 0
+ },
+ "strings/fstring_call": {
+  "status": "ok",
+  "seconds": 0.004996094,
+  "edges": [
+   [
+    "main",
+    "main.name",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "strings/fstring_conversions": {
+  "status": "ok",
+  "seconds": 0.006213016,
+  "edges": [],
+  "external": 0
+ },
+ "strings/fstring_debug_repr": {
+  "status": "ok",
+  "seconds": 0.006105971,
+  "edges": [],
+  "external": 0
+ },
+ "strings/fstring_format_spec_call": {
+  "status": "ok",
+  "seconds": 0.00569617,
+  "edges": [
+   [
+    "main",
+    "main.width",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "strings/fstring_lambda": {
+  "status": "ok",
+  "seconds": 0.003931081,
+  "edges": [
+   [
+    "main",
+    "main.func1",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "strings/fstring_nested_quotes": {
+  "status": "ok",
+  "seconds": 0.005414425,
+  "edges": [
+   [
+    "main",
+    "main.inner",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.outer",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "strings/fstring_str_fallback": {
+  "status": "ok",
+  "seconds": 0.008680399,
+  "edges": [],
+  "external": 0
+ },
+ "strings/module_name": {
+  "status": "ok",
+  "seconds": 0.004739769,
+  "edges": [
+   [
+    "main",
+    "pkg.mod.parent",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "strings/operation_on_constant": {
+  "status": "ok",
+  "seconds": 0.005801852,
+  "edges": [
+   [
+    "main",
+    "main.shout",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.tail",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "strings/percent_format_variable": {
+  "status": "ok",
+  "seconds": 0.005454664,
+  "edges": [
+   [
+    "main",
+    "main.describe",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "strings/percent_formatting": {
+  "status": "ok",
+  "seconds": 0.008731747,
+  "edges": [],
+  "external": 0
+ },
+ "strings/str_format_method": {
+  "status": "ok",
+  "seconds": 0.008104895,
+  "edges": [],
+  "external": 0
+ },
+ "strings/str_subclass_repr": {
+  "status": "ok",
+  "seconds": 0.006775053,
+  "edges": [
+   [
+    "main",
+    "main.show",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "strings/template_string": {
+  "status": "ok",
+  "seconds": 0.005373473,
+  "edges": [
+   [
+    "main",
+    "main.name",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "tuples/concatenation": {
+  "status": "ok",
+  "seconds": 0.010507242,
+  "edges": [],
+  "external": 0
+ },
+ "tuples/constructor": {
+  "status": "ok",
+  "seconds": 0.005536136,
+  "edges": [],
+  "external": 0
+ },
+ "tuples/index": {
+  "status": "ok",
+  "seconds": 0.006476217,
+  "edges": [],
+  "external": 0
+ },
+ "tuples/nested_index": {
+  "status": "ok",
+  "seconds": 0.006765165,
+  "edges": [],
+  "external": 0
+ },
+ "tuples/returned_and_indexed": {
+  "status": "ok",
+  "seconds": 0.005276041,
+  "edges": [
+   [
+    "main",
+    "main.pair",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "tuples/slice": {
+  "status": "ok",
+  "seconds": 0.005582465,
+  "edges": [],
+  "external": 0
+ },
+ "tuples/unpack_in_for": {
+  "status": "ok",
+  "seconds": 0.005947575,
+  "edges": [],
+  "external": 0
+ },
+ "type_hints/abstract_class_annotation": {
+  "status": "ok",
+  "seconds": 0.005185859,
+  "edges": [
+   [
+    "main",
+    "main.first",
+    "confirmed"
+   ]
+  ],
+  "external": 1
+ },
+ "type_hints/annotated_assignment_declares": {
+  "status": "ok",
+  "seconds": 0.007935425,
+  "edges": [
+   [
+    "main",
+    "main.Registry.__init__",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.Registry.run",
+    "inferred"
+   ]
+  ],
+  "external": 2
+ },
+ "type_hints/annotated_base_at_import": {
+  "status": "ok",
+  "seconds": 0.00661106,
+  "edges": [
+   [
+    "main",
+    "main.with_typehint",
+    "confirmed"
+   ],
+   [
+    "main.Table.insert",
+    "main.Table.storage",
+    "probable"
+   ]
+  ],
+  "external": 0
+ },
+ "type_hints/annotated_metadata": {
+  "status": "ok",
+  "seconds": 0.006450832,
+  "edges": [],
+  "external": 1
+ },
+ "type_hints/annotation_resolves_call": {
+  "status": "ok",
+  "seconds": 0.005688626,
+  "edges": [
+   [
+    "main",
+    "main.process",
+    "confirmed"
+   ],
+   [
+    "main.process",
+    "main.Handler.handle",
+    "inferred"
+   ]
+  ],
+  "external": 1
+ },
+ "type_hints/builtin_protocol_annotation": {
+  "status": "ok",
+  "seconds": 0.009494871,
+  "edges": [
+   [
+    "main",
+    "main.Line.__init__",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.drain",
+    "confirmed"
+   ]
+  ],
+  "external": 1
+ },
+ "type_hints/deferred_annotation_call": {
+  "status": "ok",
+  "seconds": 0.005692691,
+  "edges": [
+   [
+    "main",
+    "main.make_type",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.scale",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "type_hints/deferred_annotation_evaluated": {
+  "status": "ok",
+  "seconds": 0.006081379,
+  "edges": [
+   [
+    "main",
+    "main.inspect_scale",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.make_type",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "type_hints/future_annotations_call": {
+  "status": "ok",
+  "seconds": 0.00927568,
+  "edges": [
+   [
+    "main",
+    "main.make_type",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.scale",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "type_hints/generic_alias_instantiation": {
+  "status": "ok",
+  "seconds": 0.005988005,
+  "edges": [],
+  "external": 1
+ },
+ "type_hints/isinstance_declares_class": {
+  "status": "ok",
+  "seconds": 0.007835138,
+  "edges": [
+   [
+    "main",
+    "main.start",
+    "confirmed"
+   ],
+   [
+    "main.start",
+    "main.Plugin.run",
+    "inferred"
+   ]
+  ],
+  "external": 1
+ },
+ "type_hints/local_variable_annotation": {
+  "status": "ok",
+  "seconds": 0.007551309,
+  "edges": [
+   [
+    "main",
+    "main.compute",
+    "confirmed"
+   ],
+   [
+    "main.compute",
+    "main.make_type",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "type_hints/newtype_call": {
+  "status": "ok",
+  "seconds": 0.006209914,
+  "edges": [
+   [
+    "main",
+    "main.UserId",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.lookup",
+    "confirmed"
+   ]
+  ],
+  "external": 1
+ },
+ "type_hints/outside_class_annotation": {
+  "status": "ok",
+  "seconds": 0.006752753,
+  "edges": [
+   [
+    "main",
+    "main.Countdown.__init__",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.drain",
+    "confirmed"
+   ]
+  ],
+  "external": 1
+ },
+ "type_hints/overload": {
+  "status": "ok",
+  "seconds": 0.006161685,
+  "edges": [
+   [
+    "main",
+    "main.parse",
+    "probable"
+   ],
+   [
+    "main.parse",
+    "main.convert",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "type_hints/own_stub_alias": {
+  "status": "ok",
+  "seconds": 0.007738461,
+  "edges": [
+   [
+    "main",
+    "mod.Job.__init__",
+    "confirmed"
+   ],
+   [
+    "main",
+    "mod.Peek.__init__",
+    "confirmed"
+   ],
+   [
+    "main",
+    "mod.drain",
+    "confirmed"
+   ],
+   [
+    "main",
+    "mod.work",
+    "confirmed"
+   ],
+   [
+    "mod.work",
+    "mod.Job.run",
+    "inferred"
+   ]
+  ],
+  "external": 1
+ },
+ "type_hints/own_stub_protocol_base": {
+  "status": "ok",
+  "seconds": 0.006576056,
+  "edges": [
+   [
+    "main",
+    "mod.Bag.__init__",
+    "confirmed"
+   ],
+   [
+    "main",
+    "mod.Peek.__init__",
+    "confirmed"
+   ],
+   [
+    "main",
+    "mod.drain",
+    "confirmed"
+   ],
+   [
+    "main",
+    "mod.has",
+    "confirmed"
+   ]
+  ],
+  "external": 1
+ },
+ "type_hints/pep695_generic_class": {
+  "status": "ok",
+  "seconds": 0.007235709,
+  "edges": [
+   [
+    "main",
+    "main.Box.__init__",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.Tool.use",
+    "inferred"
+   ]
+  ],
+  "external": 0
+ },
+ "type_hints/pep695_generic_function": {
+  "status": "ok",
+  "seconds": 0.007247182,
+  "edges": [
+   [
+    "main",
+    "main.Job.run",
+    "inferred"
+   ],
+   [
+    "main",
+    "main.first",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "type_hints/self_type": {
+  "status": "ok",
+  "seconds": 0.005531599,
+  "edges": [
+   [
+    "main",
+    "main.Builder.step",
+    "inferred"
+   ]
+  ],
+  "external": 0
+ },
+ "type_hints/string_annotation_evaluated": {
+  "status": "ok",
+  "seconds": 0.006132282,
+  "edges": [],
+  "external": 1
+ },
+ "type_hints/subclass_behind_base_annotation": {
+  "status": "ok",
+  "seconds": 0.005598076,
+  "edges": [
+   [
+    "main",
+    "main.talk",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "type_hints/type_alias_never_evaluated": {
+  "status": "ok",
+  "seconds": 0.00958955,
+  "edges": [
+   [
+    "main",
+    "main.handle",
+    "confirmed"
+   ],
+   [
+    "main",
+    "main.make_handler_type",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "type_hints/type_checking_import": {
+  "status": "ok",
+  "seconds": 0.004608159,
+  "edges": [
+   [
+    "main",
+    "main.run",
+    "confirmed"
+   ],
+   [
+    "plugins",
+    "plugins.setup",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ },
+ "type_hints/typed_dict_call": {
+  "status": "ok",
+  "seconds": 0.005843909,
+  "edges": [],
+  "external": 0
+ },
+ "type_hints/typing_cast": {
+  "status": "ok",
+  "seconds": 0.006726488,
+  "edges": [
+   [
+    "main",
+    "main.execute",
+    "confirmed"
+   ]
+  ],
+  "external": 1
+ },
+ "type_hints/wrong_annotation": {
+  "status": "ok",
+  "seconds": 0.00551754,
+  "edges": [
+   [
+    "main",
+    "main.talk",
+    "confirmed"
+   ]
+  ],
+  "external": 0
+ }
+}

@@ -53,8 +53,8 @@ Test cases: all 1230, dev 624, test 606
 |---|---|
 | Bandit 1.9.4 | 3.3 |
 | Semgrep CE 1.187.0 (p/default) | 30.7 |
-| USIE, rules before this work | 2.7 |
-| USIE, syntactic rules | 2.7 |
-| USIE, data-flow | 2.7 |
+| USIE, rules before this work | 5.5 |
+| USIE, syntactic rules | 3.7 |
+| USIE, data-flow | 3.6 |
 
 Machine: 4 x Intel(R) Xeon(R) Processor @ 2.10GHz, 15 GiB RAM, Linux 6.18.44-fc-v1098.

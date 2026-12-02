@@ -1,0 +1,1092 @@
+{
+ "cases": 696,
+ "finished": 696,
+ "meta": {
+  "benchmark": "PyCG micro-benchmark",
+  "benchmark_commit": "a159b6d8ee83542bef260c18472f47ff386268e4",
+  "usie_commit": "2d033c4782900412743707f05fc811e89f00e6f8"
+ },
+ "seconds": 4.51288526,
+ "usie": {
+  "all (+ inferred)": {
+   "all": {
+    "fn": 1474,
+    "fp": 164,
+    "precision": 0.8028846153846154,
+    "recall": 0.3118580765639589,
+    "tp": 668
+   },
+   "all_by_category": {
+    "args": {
+     "fn": 36,
+     "fp": 2,
+     "tp": 26
+    },
+    "assignments": {
+     "fn": 30,
+     "fp": 24,
+     "tp": 5
+    },
+    "async": {
+     "fn": 45,
+     "fp": 2,
+     "tp": 38
+    },
+    "builtins": {
+     "fn": 116,
+     "fp": 2,
+     "tp": 19
+    },
+    "classes": {
+     "fn": 67,
+     "fp": 11,
+     "tp": 77
+    },
+    "closures": {
+     "fn": 22,
+     "fp": 6,
+     "tp": 13
+    },
+    "comprehensions": {
+     "fn": 26,
+     "fp": 5,
+     "tp": 4
+    },
+    "context_managers": {
+     "fn": 45,
+     "fp": 2,
+     "tp": 13
+    },
+    "control_flow": {
+     "fn": 25,
+     "fp": 23,
+     "tp": 33
+    },
+    "decorators": {
+     "fn": 66,
+     "fp": 13,
+     "tp": 16
+    },
+    "descriptors": {
+     "fn": 173,
+     "fp": 4,
+     "tp": 73
+    },
+    "dicts": {
+     "fn": 58,
+     "fp": 0,
+     "tp": 9
+    },
+    "direct_calls": {
+     "fn": 7,
+     "fp": 1,
+     "tp": 3
+    },
+    "dynamic": {
+     "fn": 69,
+     "fp": 5,
+     "tp": 11
+    },
+    "exceptions": {
+     "fn": 23,
+     "fp": 9,
+     "tp": 30
+    },
+    "external": {
+     "fn": 33,
+     "fp": 4,
+     "tp": 12
+    },
+    "functions": {
+     "fn": 12,
+     "fp": 5,
+     "tp": 19
+    },
+    "generators": {
+     "fn": 31,
+     "fp": 1,
+     "tp": 24
+    },
+    "imports": {
+     "fn": 14,
+     "fp": 4,
+     "tp": 56
+    },
+    "kwargs": {
+     "fn": 10,
+     "fp": 1,
+     "tp": 6
+    },
+    "lambdas": {
+     "fn": 25,
+     "fp": 13,
+     "tp": 5
+    },
+    "lists": {
+     "fn": 48,
+     "fp": 0,
+     "tp": 6
+    },
+    "match": {
+     "fn": 20,
+     "fp": 0,
+     "tp": 7
+    },
+    "metaclasses": {
+     "fn": 34,
+     "fp": 2,
+     "tp": 5
+    },
+    "mro": {
+     "fn": 41,
+     "fp": 5,
+     "tp": 25
+    },
+    "new_syntax": {
+     "fn": 20,
+     "fp": 3,
+     "tp": 14
+    },
+    "operators": {
+     "fn": 81,
+     "fp": 1,
+     "tp": 9
+    },
+    "returns": {
+     "fn": 12,
+     "fp": 3,
+     "tp": 13
+    },
+    "sets": {
+     "fn": 13,
+     "fp": 0,
+     "tp": 0
+    },
+    "stdlib": {
+     "fn": 126,
+     "fp": 3,
+     "tp": 26
+    },
+    "stdlib_classes": {
+     "fn": 55,
+     "fp": 3,
+     "tp": 20
+    },
+    "strings": {
+     "fn": 31,
+     "fp": 1,
+     "tp": 10
+    },
+    "tuples": {
+     "fn": 9,
+     "fp": 0,
+     "tp": 1
+    },
+    "type_hints": {
+     "fn": 51,
+     "fp": 6,
+     "tp": 40
+    }
+   },
+   "inside": {
+    "fn": 835,
+    "fp": 164,
+    "precision": 0.8028846153846154,
+    "recall": 0.4444444444444444,
+    "tp": 668
+   },
+   "inside_by_category": {
+    "args": {
+     "fn": 35,
+     "fp": 2,
+     "tp": 26
+    },
+    "assignments": {
+     "fn": 30,
+     "fp": 24,
+     "tp": 5
+    },
+    "async": {
+     "fn": 10,
+     "fp": 2,
+     "tp": 38
+    },
+    "builtins": {
+     "fn": 47,
+     "fp": 2,
+     "tp": 19
+    },
+    "classes": {
+     "fn": 47,
+     "fp": 11,
+     "tp": 77
+    },
+    "closures": {
+     "fn": 20,
+     "fp": 6,
+     "tp": 13
+    },
+    "comprehensions": {
+     "fn": 22,
+     "fp": 5,
+     "tp": 4
+    },
+    "context_managers": {
+     "fn": 33,
+     "fp": 2,
+     "tp": 13
+    },
+    "control_flow": {
+     "fn": 14,
+     "fp": 23,
+     "tp": 33
+    },
+    "decorators": {
+     "fn": 52,
+     "fp": 13,
+     "tp": 16
+    },
+    "descriptors": {
+     "fn": 84,
+     "fp": 4,
+     "tp": 73
+    },
+    "dicts": {
+     "fn": 42,
+     "fp": 0,
+     "tp": 9
+    },
+    "direct_calls": {
+     "fn": 7,
+     "fp": 1,
+     "tp": 3
+    },
+    "dynamic": {
+     "fn": 35,
+     "fp": 5,
+     "tp": 11
+    },
+    "exceptions": {
+     "fn": 9,
+     "fp": 9,
+     "tp": 30
+    },
+    "external": {
+     "fn": 0,
+     "fp": 4,
+     "tp": 12
+    },
+    "functions": {
+     "fn": 11,
+     "fp": 5,
+     "tp": 19
+    },
+    "generators": {
+     "fn": 22,
+     "fp": 1,
+     "tp": 24
+    },
+    "imports": {
+     "fn": 5,
+     "fp": 4,
+     "tp": 56
+    },
+    "kwargs": {
+     "fn": 10,
+     "fp": 1,
+     "tp": 6
+    },
+    "lambdas": {
+     "fn": 25,
+     "fp": 13,
+     "tp": 5
+    },
+    "lists": {
+     "fn": 33,
+     "fp": 0,
+     "tp": 6
+    },
+    "match": {
+     "fn": 19,
+     "fp": 0,
+     "tp": 7
+    },
+    "metaclasses": {
+     "fn": 18,
+     "fp": 2,
+     "tp": 5
+    },
+    "mro": {
+     "fn": 26,
+     "fp": 5,
+     "tp": 25
+    },
+    "new_syntax": {
+     "fn": 9,
+     "fp": 3,
+     "tp": 14
+    },
+    "operators": {
+     "fn": 52,
+     "fp": 1,
+     "tp": 9
+    },
+    "returns": {
+     "fn": 11,
+     "fp": 3,
+     "tp": 13
+    },
+    "sets": {
+     "fn": 8,
+     "fp": 0,
+     "tp": 0
+    },
+    "stdlib": {
+     "fn": 32,
+     "fp": 3,
+     "tp": 26
+    },
+    "stdlib_classes": {
+     "fn": 21,
+     "fp": 3,
+     "tp": 20
+    },
+    "strings": {
+     "fn": 16,
+     "fp": 1,
+     "tp": 10
+    },
+    "tuples": {
+     "fn": 8,
+     "fp": 0,
+     "tp": 1
+    },
+    "type_hints": {
+     "fn": 22,
+     "fp": 6,
+     "tp": 40
+    }
+   }
+  },
+  "confirmed": {
+   "all": {
+    "fn": 1576,
+    "fp": 147,
+    "precision": 0.7938288920056101,
+    "recall": 0.2642390289449113,
+    "tp": 566
+   },
+   "all_by_category": {
+    "args": {
+     "fn": 36,
+     "fp": 2,
+     "tp": 26
+    },
+    "assignments": {
+     "fn": 30,
+     "fp": 24,
+     "tp": 5
+    },
+    "async": {
+     "fn": 46,
+     "fp": 1,
+     "tp": 37
+    },
+    "builtins": {
+     "fn": 117,
+     "fp": 2,
+     "tp": 18
+    },
+    "classes": {
+     "fn": 107,
+     "fp": 9,
+     "tp": 37
+    },
+    "closures": {
+     "fn": 22,
+     "fp": 6,
+     "tp": 13
+    },
+    "comprehensions": {
+     "fn": 26,
+     "fp": 5,
+     "tp": 4
+    },
+    "context_managers": {
+     "fn": 45,
+     "fp": 2,
+     "tp": 13
+    },
+    "control_flow": {
+     "fn": 26,
+     "fp": 23,
+     "tp": 32
+    },
+    "decorators": {
+     "fn": 66,
+     "fp": 10,
+     "tp": 16
+    },
+    "descriptors": {
+     "fn": 178,
+     "fp": 2,
+     "tp": 68
+    },
+    "dicts": {
+     "fn": 58,
+     "fp": 0,
+     "tp": 9
+    },
+    "direct_calls": {
+     "fn": 7,
+     "fp": 1,
+     "tp": 3
+    },
+    "dynamic": {
+     "fn": 73,
+     "fp": 3,
+     "tp": 7
+    },
+    "exceptions": {
+     "fn": 23,
+     "fp": 9,
+     "tp": 30
+    },
+    "external": {
+     "fn": 38,
+     "fp": 4,
+     "tp": 7
+    },
+    "functions": {
+     "fn": 13,
+     "fp": 5,
+     "tp": 18
+    },
+    "generators": {
+     "fn": 32,
+     "fp": 1,
+     "tp": 23
+    },
+    "imports": {
+     "fn": 21,
+     "fp": 4,
+     "tp": 49
+    },
+    "kwargs": {
+     "fn": 10,
+     "fp": 1,
+     "tp": 6
+    },
+    "lambdas": {
+     "fn": 25,
+     "fp": 13,
+     "tp": 5
+    },
+    "lists": {
+     "fn": 48,
+     "fp": 0,
+     "tp": 6
+    },
+    "match": {
+     "fn": 20,
+     "fp": 0,
+     "tp": 7
+    },
+    "metaclasses": {
+     "fn": 34,
+     "fp": 2,
+     "tp": 5
+    },
+    "mro": {
+     "fn": 59,
+     "fp": 0,
+     "tp": 7
+    },
+    "new_syntax": {
+     "fn": 20,
+     "fp": 3,
+     "tp": 14
+    },
+    "operators": {
+     "fn": 81,
+     "fp": 1,
+     "tp": 9
+    },
+    "returns": {
+     "fn": 13,
+     "fp": 3,
+     "tp": 12
+    },
+    "sets": {
+     "fn": 13,
+     "fp": 0,
+     "tp": 0
+    },
+    "stdlib": {
+     "fn": 129,
+     "fp": 3,
+     "tp": 23
+    },
+    "stdlib_classes": {
+     "fn": 60,
+     "fp": 1,
+     "tp": 15
+    },
+    "strings": {
+     "fn": 31,
+     "fp": 1,
+     "tp": 10
+    },
+    "tuples": {
+     "fn": 9,
+     "fp": 0,
+     "tp": 1
+    },
+    "type_hints": {
+     "fn": 60,
+     "fp": 6,
+     "tp": 31
+    }
+   },
+   "inside": {
+    "fn": 937,
+    "fp": 147,
+    "precision": 0.7938288920056101,
+    "recall": 0.37658017298735863,
+    "tp": 566
+   },
+   "inside_by_category": {
+    "args": {
+     "fn": 35,
+     "fp": 2,
+     "tp": 26
+    },
+    "assignments": {
+     "fn": 30,
+     "fp": 24,
+     "tp": 5
+    },
+    "async": {
+     "fn": 11,
+     "fp": 1,
+     "tp": 37
+    },
+    "builtins": {
+     "fn": 48,
+     "fp": 2,
+     "tp": 18
+    },
+    "classes": {
+     "fn": 87,
+     "fp": 9,
+     "tp": 37
+    },
+    "closures": {
+     "fn": 20,
+     "fp": 6,
+     "tp": 13
+    },
+    "comprehensions": {
+     "fn": 22,
+     "fp": 5,
+     "tp": 4
+    },
+    "context_managers": {
+     "fn": 33,
+     "fp": 2,
+     "tp": 13
+    },
+    "control_flow": {
+     "fn": 15,
+     "fp": 23,
+     "tp": 32
+    },
+    "decorators": {
+     "fn": 52,
+     "fp": 10,
+     "tp": 16
+    },
+    "descriptors": {
+     "fn": 89,
+     "fp": 2,
+     "tp": 68
+    },
+    "dicts": {
+     "fn": 42,
+     "fp": 0,
+     "tp": 9
+    },
+    "direct_calls": {
+     "fn": 7,
+     "fp": 1,
+     "tp": 3
+    },
+    "dynamic": {
+     "fn": 39,
+     "fp": 3,
+     "tp": 7
+    },
+    "exceptions": {
+     "fn": 9,
+     "fp": 9,
+     "tp": 30
+    },
+    "external": {
+     "fn": 5,
+     "fp": 4,
+     "tp": 7
+    },
+    "functions": {
+     "fn": 12,
+     "fp": 5,
+     "tp": 18
+    },
+    "generators": {
+     "fn": 23,
+     "fp": 1,
+     "tp": 23
+    },
+    "imports": {
+     "fn": 12,
+     "fp": 4,
+     "tp": 49
+    },
+    "kwargs": {
+     "fn": 10,
+     "fp": 1,
+     "tp": 6
+    },
+    "lambdas": {
+     "fn": 25,
+     "fp": 13,
+     "tp": 5
+    },
+    "lists": {
+     "fn": 33,
+     "fp": 0,
+     "tp": 6
+    },
+    "match": {
+     "fn": 19,
+     "fp": 0,
+     "tp": 7
+    },
+    "metaclasses": {
+     "fn": 18,
+     "fp": 2,
+     "tp": 5
+    },
+    "mro": {
+     "fn": 44,
+     "fp": 0,
+     "tp": 7
+    },
+    "new_syntax": {
+     "fn": 9,
+     "fp": 3,
+     "tp": 14
+    },
+    "operators": {
+     "fn": 52,
+     "fp": 1,
+     "tp": 9
+    },
+    "returns": {
+     "fn": 12,
+     "fp": 3,
+     "tp": 12
+    },
+    "sets": {
+     "fn": 8,
+     "fp": 0,
+     "tp": 0
+    },
+    "stdlib": {
+     "fn": 35,
+     "fp": 3,
+     "tp": 23
+    },
+    "stdlib_classes": {
+     "fn": 26,
+     "fp": 1,
+     "tp": 15
+    },
+    "strings": {
+     "fn": 16,
+     "fp": 1,
+     "tp": 10
+    },
+    "tuples": {
+     "fn": 8,
+     "fp": 0,
+     "tp": 1
+    },
+    "type_hints": {
+     "fn": 31,
+     "fp": 6,
+     "tp": 31
+    }
+   }
+  },
+  "confirmed + probable": {
+   "all": {
+    "fn": 1545,
+    "fp": 156,
+    "precision": 0.7928286852589641,
+    "recall": 0.27871148459383754,
+    "tp": 597
+   },
+   "all_by_category": {
+    "args": {
+     "fn": 36,
+     "fp": 2,
+     "tp": 26
+    },
+    "assignments": {
+     "fn": 30,
+     "fp": 24,
+     "tp": 5
+    },
+    "async": {
+     "fn": 46,
+     "fp": 1,
+     "tp": 37
+    },
+    "builtins": {
+     "fn": 117,
+     "fp": 2,
+     "tp": 18
+    },
+    "classes": {
+     "fn": 99,
+     "fp": 10,
+     "tp": 45
+    },
+    "closures": {
+     "fn": 22,
+     "fp": 6,
+     "tp": 13
+    },
+    "comprehensions": {
+     "fn": 26,
+     "fp": 5,
+     "tp": 4
+    },
+    "context_managers": {
+     "fn": 45,
+     "fp": 2,
+     "tp": 13
+    },
+    "control_flow": {
+     "fn": 25,
+     "fp": 23,
+     "tp": 33
+    },
+    "decorators": {
+     "fn": 66,
+     "fp": 11,
+     "tp": 16
+    },
+    "descriptors": {
+     "fn": 176,
+     "fp": 3,
+     "tp": 70
+    },
+    "dicts": {
+     "fn": 58,
+     "fp": 0,
+     "tp": 9
+    },
+    "direct_calls": {
+     "fn": 7,
+     "fp": 1,
+     "tp": 3
+    },
+    "dynamic": {
+     "fn": 73,
+     "fp": 3,
+     "tp": 7
+    },
+    "exceptions": {
+     "fn": 23,
+     "fp": 9,
+     "tp": 30
+    },
+    "external": {
+     "fn": 37,
+     "fp": 4,
+     "tp": 8
+    },
+    "functions": {
+     "fn": 12,
+     "fp": 5,
+     "tp": 19
+    },
+    "generators": {
+     "fn": 32,
+     "fp": 1,
+     "tp": 23
+    },
+    "imports": {
+     "fn": 15,
+     "fp": 4,
+     "tp": 55
+    },
+    "kwargs": {
+     "fn": 10,
+     "fp": 1,
+     "tp": 6
+    },
+    "lambdas": {
+     "fn": 25,
+     "fp": 13,
+     "tp": 5
+    },
+    "lists": {
+     "fn": 48,
+     "fp": 0,
+     "tp": 6
+    },
+    "match": {
+     "fn": 20,
+     "fp": 0,
+     "tp": 7
+    },
+    "metaclasses": {
+     "fn": 34,
+     "fp": 2,
+     "tp": 5
+    },
+    "mro": {
+     "fn": 49,
+     "fp": 5,
+     "tp": 17
+    },
+    "new_syntax": {
+     "fn": 20,
+     "fp": 3,
+     "tp": 14
+    },
+    "operators": {
+     "fn": 81,
+     "fp": 1,
+     "tp": 9
+    },
+    "returns": {
+     "fn": 13,
+     "fp": 3,
+     "tp": 12
+    },
+    "sets": {
+     "fn": 13,
+     "fp": 0,
+     "tp": 0
+    },
+    "stdlib": {
+     "fn": 129,
+     "fp": 3,
+     "tp": 23
+    },
+    "stdlib_classes": {
+     "fn": 60,
+     "fp": 2,
+     "tp": 15
+    },
+    "strings": {
+     "fn": 31,
+     "fp": 1,
+     "tp": 10
+    },
+    "tuples": {
+     "fn": 9,
+     "fp": 0,
+     "tp": 1
+    },
+    "type_hints": {
+     "fn": 58,
+     "fp": 6,
+     "tp": 33
+    }
+   },
+   "inside": {
+    "fn": 906,
+    "fp": 156,
+    "precision": 0.7928286852589641,
+    "recall": 0.3972055888223553,
+    "tp": 597
+   },
+   "inside_by_category": {
+    "args": {
+     "fn": 35,
+     "fp": 2,
+     "tp": 26
+    },
+    "assignments": {
+     "fn": 30,
+     "fp": 24,
+     "tp": 5
+    },
+    "async": {
+     "fn": 11,
+     "fp": 1,
+     "tp": 37
+    },
+    "builtins": {
+     "fn": 48,
+     "fp": 2,
+     "tp": 18
+    },
+    "classes": {
+     "fn": 79,
+     "fp": 10,
+     "tp": 45
+    },
+    "closures": {
+     "fn": 20,
+     "fp": 6,
+     "tp": 13
+    },
+    "comprehensions": {
+     "fn": 22,
+     "fp": 5,
+     "tp": 4
+    },
+    "context_managers": {
+     "fn": 33,
+     "fp": 2,
+     "tp": 13
+    },
+    "control_flow": {
+     "fn": 14,
+     "fp": 23,
+     "tp": 33
+    },
+    "decorators": {
+     "fn": 52,
+     "fp": 11,
+     "tp": 16
+    },
+    "descriptors": {
+     "fn": 87,
+     "fp": 3,
+     "tp": 70
+    },
+    "dicts": {
+     "fn": 42,
+     "fp": 0,
+     "tp": 9
+    },
+    "direct_calls": {
+     "fn": 7,
+     "fp": 1,
+     "tp": 3
+    },
+    "dynamic": {
+     "fn": 39,
+     "fp": 3,
+     "tp": 7
+    },
+    "exceptions": {
+     "fn": 9,
+     "fp": 9,
+     "tp": 30
+    },
+    "external": {
+     "fn": 4,
+     "fp": 4,
+     "tp": 8
+    },
+    "functions": {
+     "fn": 11,
+     "fp": 5,
+     "tp": 19
+    },
+    "generators": {
+     "fn": 23,
+     "fp": 1,
+     "tp": 23
+    },
+    "imports": {
+     "fn": 6,
+     "fp": 4,
+     "tp": 55
+    },
+    "kwargs": {
+     "fn": 10,
+     "fp": 1,
+     "tp": 6
+    },
+    "lambdas": {
+     "fn": 25,
+     "fp": 13,
+     "tp": 5
+    },
+    "lists": {
+     "fn": 33,
+     "fp": 0,
+     "tp": 6
+    },
+    "match": {
+     "fn": 19,
+     "fp": 0,
+     "tp": 7
+    },
+    "metaclasses": {
+     "fn": 18,
+     "fp": 2,
+     "tp": 5
+    },
+    "mro": {
+     "fn": 34,
+     "fp": 5,
+     "tp": 17
+    },
+    "new_syntax": {
+     "fn": 9,
+     "fp": 3,
+     "tp": 14
+    },
+    "operators": {
+     "fn": 52,
+     "fp": 1,
+     "tp": 9
+    },
+    "returns": {
+     "fn": 12,
+     "fp": 3,
+     "tp": 12
+    },
+    "sets": {
+     "fn": 8,
+     "fp": 0,
+     "tp": 0
+    },
+    "stdlib": {
+     "fn": 35,
+     "fp": 3,
+     "tp": 23
+    },
+    "stdlib_classes": {
+     "fn": 26,
+     "fp": 2,
+     "tp": 15
+    },
+    "strings": {
+     "fn": 16,
+     "fp": 1,
+     "tp": 10
+    },
+    "tuples": {
+     "fn": 8,
+     "fp": 0,
+     "tp": 1
+    },
+    "type_hints": {
+     "fn": 29,
+     "fp": 6,
+     "tp": 33
+    }
+   }
+  }
+ }
+}
