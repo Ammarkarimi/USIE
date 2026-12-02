@@ -1,8 +1,10 @@
 # Evaluation
 
-> Status: RQ1, RQ2 and RQ4 on the OWASP Benchmark for Python are measured:
-> [results/owasp-python/tables.md](results/owasp-python/tables.md). RQ3
-> (PyCG micro-benchmark) and CodeQL as a baseline are planned.
+> Status: RQ1 to RQ4 are measured:
+> [results/owasp-python/tables.md](results/owasp-python/tables.md) (OWASP
+> Benchmark for Python) and
+> [results/pycg-micro/tables.md](results/pycg-micro/tables.md) (PyCG
+> micro-benchmark). CodeQL as a baseline is planned.
 
 This directory measures USIE against public benchmarks so that the claims in
 the README, and in any paper about USIE, rest on numbers that anyone can
@@ -149,22 +151,22 @@ as LaTeX in `table1.tex`):
 - **Table 4.** Wall-clock time of every tool on the whole benchmark.
 - **Table A1.** Semgrep with each registry ruleset tried.
 
-Planned:
-
-**Table 3.** Call relationships on the PyCG micro-benchmark (696 programs).
-
-| Tool | Edges kept | Precision | Recall |
-|---|---|---|---|
-| USIE | confirmed | — | — |
-| USIE | confirmed + probable | — | — |
-| USIE | all (+ inferred) | — | — |
-| PyCG (quoted) | all | — | — |
-| PyCG 2021 (quoted) | all | — | — |
-| pyan3 (quoted) | all | — | — |
-| JARVIS (quoted) | all | — | — |
-
-A per-category version of Table 3 goes in the appendix, and Table 4 gains
-a column for the PyCG micro-benchmark.
+`run.sh` also writes Table 3 (and Table A2, per category) for the PyCG
+micro-benchmark to
+[results/pycg-micro/tables.md](results/pycg-micro/tables.md), with USIE's
+converted edges in `usie-edges.json`.
+[pycg/callgraph](pycg/callgraph/main.go) runs the engine on each program
+and names its `CALLS` and `INSTANTIATES` edges in the benchmark's scheme:
+modules by dotted path, functions by qualified name, a call of a class as a
+call of its `__init__` when the program defines one, calls in a class body
+as calls of the enclosing scope, and a name USIE numbers because it is
+defined again (`handler~2`) as the one name. Edges to external packages
+have no function name and are counted, not converted. An edge whose callee
+is a variable keeps the variable's name, so it counts as wrong.
+[pycg/score.py](pycg/score.py) scores the edges as PyCG's evaluation does,
+at each confidence level, inside the program and overall. The rows of the
+other tools are quoted from PyCG's comparison at the pinned commit, which
+reports all edges only.
 
 ## Threats to validity
 
@@ -175,6 +177,14 @@ a column for the PyCG micro-benchmark.
   from their arguments to their result. On the benchmark this finds every
   vulnerable case; on real code the same choice reports flows through
   functions that do not actually return their input.
+- **Call graphs.** On the PyCG micro-benchmark USIE finds fewer than half
+  of the calls inside the programs. It resolves names, not values: imports
+  (recall 0.92), exceptions and async code do well, while calls through
+  assigned variables, containers, lambdas, decorators and operators (recall
+  0.14 to 0.24, Table A2) are missed or attributed to the variable. Its precision barely changes across
+  confidence levels, so the levels do not separate right from wrong edges
+  on this benchmark. The ground truth holds the calls Python makes when the
+  program runs; a static tool also reports calls in branches that never run.
 - **Single file.** Data flow is not followed across files. Every remaining
   false positive in the development half comes from a helper in another
   module that returns a constant.

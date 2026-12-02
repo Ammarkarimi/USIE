@@ -108,6 +108,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 -m unittest discover -s evaluation/owasp -v
+      - run: python3 -m unittest discover -s evaluation/pycg -v
 
   image:
     runs-on: ubuntu-latest

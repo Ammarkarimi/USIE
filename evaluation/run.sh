@@ -165,3 +165,22 @@ python3 "$EVAL/owasp/tables.py" --expected "$BENCH/expectedresults-0.1.csv" --sc
   "${EXTRA[@]}" --meta "$RUN/meta.json" --out "$OUT"
 cp "$RUN/meta.json" "$OUT/meta.json"
 echo "results: $OUT/tables.md"
+
+# ---- RQ3: call relationships on the PyCG micro-benchmark -----------------------
+echo "running USIE on the PyCG micro-benchmark"
+PYCG=$W/PyCG/evaluation/micro-benchmark/snippets
+PYCG_OUT=$EVAL/results/pycg-micro
+mkdir -p "$PYCG_OUT"
+(cd "$ROOT" && go run ./evaluation/pycg/callgraph -engine "$W/bin/usie-engine" -snippets "$PYCG" -out "$W/pycg-usie.json" >/dev/null)
+python3 - "$W/pycg-meta.json" <<PY
+import json, sys
+json.dump({
+  "benchmark": "PyCG micro-benchmark",
+  "benchmark_commit": "$(git -C "$W/PyCG" rev-parse HEAD)",
+  "usie_commit": "$(git -C "$ROOT" rev-parse HEAD)$(git -C "$ROOT" diff --quiet HEAD -- engines services internal evaluation/pycg || echo '+changes')",
+}, open(sys.argv[1], "w"), indent=1)
+PY
+python3 "$EVAL/pycg/score.py" --snippets "$PYCG" --usie "$W/pycg-usie.json" --out "$PYCG_OUT" \
+  --comparison "$W/PyCG/evaluation/comparison/README.md" --meta "$W/pycg-meta.json"
+cp "$W/pycg-usie.json" "$PYCG_OUT/usie-edges.json"
+echo "results: $PYCG_OUT/tables.md"
