@@ -29,10 +29,17 @@ traps (about 60% of its cases are safe code written to look vulnerable).
   - for lists, tuples, dictionaries and `configparser` objects, the values
     stored under constant indexes and keys, so `conf.set(s, "b", param)` then
     `conf.get(s, "a")` is not tainted.
-- **Functions defined in the same file get summaries**: which parameters
-  reach the return value, and which parameters reach a sink. Calls inside the
-  file use them; calls to unknown code pass taint from their arguments to
-  their result.
+- **Calls the analysis does not model pass taint through**: the result of
+  an unknown function or method carries the taint of its arguments and its
+  receiver, and is "unknown" when none of them carries user input. Pure
+  library functions (base64, urllib.parse, json, ...) are not unknown.
+  Methods that store their arguments (`write`, `append`, `add`, ...) taint
+  the object they are called on. Functions defined in the same file are
+  analysed on their own but not summarised yet, so calls to them are treated
+  the same way.
+- **Unreachable code is not reported**: a sink call the analysis never
+  reaches (behind a constant condition, after a return) does not get the
+  syntactic finding it replaces.
 - **Three outcomes at a sink**, so the analysis never hides what it cannot
   see:
   - the value carries user input not sanitised for this sink: a
@@ -42,9 +49,16 @@ traps (about 60% of its cases are safe code written to look vulnerable).
   - otherwise (a parameter, an unknown call): the syntactic rule reports as
     before, as code to review.
 - **Sources, sinks and sanitisers are library APIs** (Flask's `request`,
-  `subprocess`, `sqlite3`, `lxml`, `yaml`, `html.escape`, ...), listed in one
-  table in the engine and in the rule catalog, never names that only a
-  benchmark uses.
+  `subprocess`, `sqlite3`, `lxml`, `yaml`, `html.escape`, ...), listed in the
+  engine and described in the rule catalog, never names that only a
+  benchmark uses. The Flask request object itself counts as user input when
+  it is passed to other code; its routing attributes (`request.path`,
+  `request.method`, ...) do not, since the matched route fixes them. A
+  function whose name contains "escape" and "html" (or "xml") is taken as an
+  HTML escaper. An early return guarded by a content check of a value (a
+  membership test against a string or a list of constants, an equality with
+  a constant, `startswith`, `isalnum`, a regular expression match) validates
+  that value and the values it was computed from for what follows.
 - **New rules** cover what the syntactic rules did not: path traversal, open
   redirect, cross-site scripting, LDAP and XPath injection, trust boundary
   violations, code injection from user input, weak random numbers, cookies
@@ -57,12 +71,20 @@ traps (about 60% of its cases are safe code written to look vulnerable).
 ## Consequences
 
 - Fewer false positives on code that only looks dangerous, and findings for
-  flows that the syntactic rules could not see. The improvement is measured
-  on the OWASP Benchmark with a development/test split
-  ([evaluation](../../evaluation/README.md)).
+  flows that the syntactic rules could not see. On the OWASP Benchmark for
+  Python the Benchmark score goes from 15.8 (the rules before this work) and
+  30.0 (with the two new pattern rules, data-flow off) to 94.4, with 97.1 on
+  the development half used to build the analysis and 91.2 on the test half
+  it was never tuned on ([results](../../evaluation/results/owasp-python/tables.md),
+  [protocol](../../evaluation/README.md)). It adds about 12% to the time of a
+  scan.
 - Flows across files are not followed yet: a value that passes through a
-  function in another module is "unknown", so the syntactic rule decides.
-  Project-wide summaries during resolution are the next step.
+  function in another module keeps the taint of its arguments, so a helper
+  that returns a constant (`get_safe_value(request)`) is still reported.
+  All 8 false positives left in the benchmark's development half are of
+  this kind (the test half was not inspected).
+  Function summaries, first within a file and then project-wide during
+  resolution, are the next step.
 - Python only at first. Java follows the same design for the OWASP Benchmark
   for Java.
 - The analysis is not sound: reflection, `getattr` with computed names,

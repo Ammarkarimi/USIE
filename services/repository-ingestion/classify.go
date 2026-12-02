@@ -22,6 +22,8 @@ const (
 var vendoredDirs = map[string]bool{
 	"node_modules": true, "vendor": true, "third_party": true, "third-party": true, "bower_components": true,
 	".venv": true, "venv": true, "site-packages": true, "Pods": true, ".yarn": true,
+	// Python's convention for bundled dependencies (pip, setuptools, pkg_resources).
+	"_vendor": true,
 }
 
 var testDirs = map[string]bool{"test": true, "tests": true, "__tests__": true, "spec": true, "specs": true, "testdata": true, "e2e": true, "__mocks__": true}

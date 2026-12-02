@@ -62,7 +62,7 @@ func TestCategorize(t *testing.T) {
 			t.Errorf("Categorize(%q) = %q, want %q", p, got, want)
 		}
 	}
-	if !IsVendored("web/node_modules/x/index.js") || !IsVendored("vendor/lib/a.go") || IsVendored("src/vendor.go") {
+	if !IsVendored("web/node_modules/x/index.js") || !IsVendored("vendor/lib/a.go") || IsVendored("src/vendor.go") || !IsVendored("pip/_vendor/requests/api.py") {
 		t.Error("IsVendored")
 	}
 }

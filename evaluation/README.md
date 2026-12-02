@@ -1,7 +1,8 @@
 # Evaluation
 
-> Status: the harness runs end to end (`run.sh`). The data-flow analysis is
-> being built; the tables below are filled when its results are recorded.
+> Status: RQ1, RQ2 and RQ4 on the OWASP Benchmark for Python are measured:
+> [results/owasp-python/tables.md](results/owasp-python/tables.md). RQ3
+> (PyCG micro-benchmark) and CodeQL as a baseline are planned.
 
 This directory measures USIE against public benchmarks so that the claims in
 the README, and in any paper about USIE, rest on numbers that anyone can
@@ -50,8 +51,9 @@ Why these:
 
 | Tool | What runs | Why |
 |---|---|---|
-| USIE, syntactic rules | `usie scan --no-dataflow` | The ablation baseline: USIE before data-flow analysis |
-| USIE, with data-flow | `usie scan` | The system under evaluation |
+| USIE, rules before this work | `usie scan` built from commit `a1bd0f9` | USIE before the data-flow work (the first version whose rules carry CWEs) |
+| USIE, syntactic rules | `usie scan --no-dataflow` | The current engine with data-flow off: it adds two pattern rules (pseudorandom numbers, cookies without `secure`) written with the data-flow work |
+| USIE, data-flow | `usie scan` | The system under evaluation |
 | Bandit | `bandit -f json`, default rules, pinned version | The standard open-source security linter for Python; the benchmark ships a script for it |
 | Semgrep Community Edition | `semgrep --config p/default --sarif`, pinned version, with a snapshot of the registry ruleset whose SHA-256 is recorded | A widely used open-source analyser with taint rules for Flask. Five registry rulesets were tried (`p/default`, `p/python`, `p/security-audit`, `p/owasp-top-ten`, `p/flask`); Table 1 uses the one with the highest score and Table A1 lists all five |
 | CodeQL (planned) | `codeql database analyze ... python-security-extended` | The strongest freely available analyser for open source and research use. Not run yet: its download needs approval in this environment |
@@ -134,38 +136,20 @@ To measure that risk:
 
 ## Final tables
 
-These are the layouts the harness fills in. Values marked "—" are not yet
-measured.
+`run.sh` writes Tables 1, 2, 4 and A1 for the OWASP Benchmark to
+[results/owasp-python/tables.md](results/owasp-python/tables.md) (and Table 1
+as LaTeX in `table1.tex`):
 
-**Table 1.** OWASP Benchmark for Python v0.1, all 1,230 test cases.
-TPR / FPR / score in %.
+- **Table 1.** Per category (with its CWE and the number of vulnerable and
+  safe test cases): TPR / FPR / score of every tool, then the average row
+  (the Benchmark score) and precision / F1 both as category averages (as in
+  the official scorecards) and pooled over all test cases.
+- **Table 2.** The Benchmark score of every tool on the development half,
+  the test half and all test cases.
+- **Table 4.** Wall-clock time of every tool on the whole benchmark.
+- **Table A1.** Semgrep with each registry ruleset tried.
 
-| Category | CWE | Vulnerable / safe | Bandit | Semgrep CE | USIE, syntactic rules | USIE, data-flow |
-|---|---|---|---|---|---|---|
-| Command injection | 78 | 13 / 7 | — | — | — | — |
-| Code injection | 94 | 20 / 33 | — | — | — | — |
-| Insecure deserialization | 502 | 18 / 36 | — | — | — | — |
-| Weak hashing | 328 | 71 / 80 | — | — | — | — |
-| LDAP injection | 90 | 16 / 13 | — | — | — | — |
-| Path traversal | 22 | 65 / 103 | — | — | — | — |
-| Open redirect | 601 | 13 / 21 | — | — | — | — |
-| Insecure cookie | 614 | 24 / 15 | — | — | — | — |
-| SQL injection | 89 | 5 / 11 | — | — | — | — |
-| Trust boundary violation | 501 | 18 / 19 | — | — | — | — |
-| Weak randomness | 330 | 99 / 227 | — | — | — | — |
-| XPath injection | 643 | 51 / 135 | — | — | — | — |
-| Cross-site scripting | 79 | 31 / 58 | — | — | — | — |
-| XML external entities | 611 | 8 / 20 | — | — | — | — |
-| **Average (Benchmark score)** | | 452 / 778 | — | — | — | — |
-| Precision / F1 | | | — | — | — | — |
-
-**Table 2.** Over-fitting check: the data-flow analysis on each half.
-
-| Split | Test cases | TPR | FPR | Score |
-|---|---|---|---|---|
-| Development | — | — | — | — |
-| Test (never inspected) | — | — | — | — |
-| All | 1,230 | — | — | — |
+Planned:
 
 **Table 3.** Call relationships on the PyCG micro-benchmark (696 programs).
 
@@ -179,17 +163,21 @@ TPR / FPR / score in %.
 | pyan3 (quoted) | all | — | — |
 | JARVIS (quoted) | all | — | — |
 
-A per-category version of Table 3 goes in the appendix.
-
-**Table 4.** Analysis time.
-
-| Tool | OWASP Benchmark for Python | PyCG micro-benchmark |
-|---|---|---|
-| Bandit | — | n/a |
-| Semgrep CE | — | n/a |
-| USIE | — | — |
+A per-category version of Table 3 goes in the appendix, and Table 4 gains
+a column for the PyCG micro-benchmark.
 
 ## Threats to validity
+
+- **Over-fitting.** The data-flow analysis scores 97.1 on the development
+  half and 91.2 on the test half (Table 2): part of its score on the
+  development half comes from fitting the cases that were inspected.
+- **Recall by construction.** Calls the analysis does not model pass taint
+  from their arguments to their result. On the benchmark this finds every
+  vulnerable case; on real code the same choice reports flows through
+  functions that do not actually return their input.
+- **Single file.** Data flow is not followed across files. Every remaining
+  false positive in the development half comes from a helper in another
+  module that returns a constant.
 
 - **Synthetic code.** Both benchmarks are small programs written to test
   tools. Real applications mix features and cross many files; the results

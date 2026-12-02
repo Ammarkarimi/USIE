@@ -18,6 +18,7 @@ mod java;
 mod kotlin;
 mod python;
 mod rust;
+mod taint;
 
 pub use common::Limits;
 
@@ -164,7 +165,7 @@ pub fn parse(
         Language::Rust => rust::extract(root, source, options.limits),
         Language::C | Language::Cpp => cfamily::extract(root, source, language, options.limits),
     };
-    let checked = checks::run(root, source, language);
+    let checked = checks::run(root, source, language, options.dataflow);
 
     Ok(FileIr {
         schema_version: IR_SCHEMA_VERSION,

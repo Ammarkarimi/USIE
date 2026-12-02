@@ -53,6 +53,9 @@ func TestHardcodedPasswords(t *testing.T) {
 		{"test_db.py", "test", `password = "k8#Qz!v2Lm"`, false},
 		{"README.md", "documentation", `password: "k8#Qz!v2Lm"`, false},
 		{"app.tsx", "source", `<Input type="password" autoComplete="new-password" />`, false},
+		// Status messages are prose, not credentials.
+		{"users.py", "source", `responseObject = {'status': 'success', 'Password': 'Updated.'}`, false},
+		{"users.py", "source", `password_message = "Password changed successfully"`, false},
 	}
 	for _, c := range cases {
 		got := len(ScanSecrets(c.path, c.category, []byte(c.src))) > 0

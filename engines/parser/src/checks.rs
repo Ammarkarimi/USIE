@@ -15,7 +15,7 @@ use usie_ir::{CodeMetrics, Finding, Language, Span};
 
 /// Version of the rule set. Part of the parser fingerprint, so changing a
 /// rule invalidates cached analyses.
-pub const CHECKS_VERSION: &str = "1";
+pub const CHECKS_VERSION: &str = "2";
 
 pub const COMPLEXITY_LIMIT: u32 = 15;
 pub const LENGTH_LIMIT: u32 = 100;
@@ -212,7 +212,7 @@ static RULES: &[Rule] = &[
         category: "vulnerability",
         severity: "critical",
         languages: &["python", "javascript", "typescript", "tsx", "go", "java", "csharp", "kotlin", "rust"],
-        description: "A database query method (execute, query, Query, executeQuery, rawQuery, ExecuteSqlRaw, ...) receives SQL that is built by concatenation, interpolation or string formatting, directly or through a local variable assigned in the same function. Only strings whose literal parts look like SQL are reported. Values that are constants or already validated are reported too, since the rule cannot see where they come from.",
+        description: "A database query method (execute, query, Query, executeQuery, rawQuery, ExecuteSqlRaw, ...) receives SQL that is built by concatenation, interpolation or string formatting, directly or through a local variable assigned in the same function. Only strings whose literal parts look like SQL are reported. In Python, data-flow analysis decides when it can: a query built only from constants or sanitized values is not reported, and a query or SQL text that carries request data is reported with the line the data comes from, even without string building. Elsewhere, values that are constants or already validated are reported too, since the rule cannot see where they come from.",
         remediation: "Pass values as query parameters (placeholders such as ?, $1 or :name) instead of putting them in the SQL text.",
     },
     Rule {
@@ -285,6 +285,126 @@ static RULES: &[Rule] = &[
         description: "An `unsafe` block disables some of the compiler's memory-safety checks.",
         remediation: "Keep unsafe blocks small, document the invariant that makes them sound in a SAFETY comment, and prefer safe abstractions.",
     },
+    Rule {
+        id: "command-injection",
+        cwe: &[78],
+        name: "OS commands should not be built from user input",
+        category: "vulnerability",
+        severity: "critical",
+        languages: &["python"],
+        description: "Data-flow analysis (Python): user input (Flask's request data or a route parameter) reaches a command run through a shell (os.system, os.popen, subprocess with shell=True), or becomes the program or the command of a shell in a subprocess argument list, without shlex.quote. Flows through functions in other files are not followed.",
+        remediation: "Pass the program and its arguments as a list without a shell, and check values against an allow-list.",
+    },
+    Rule {
+        id: "code-injection",
+        cwe: &[94, 95],
+        name: "Code should not be built from user input",
+        category: "vulnerability",
+        severity: "critical",
+        languages: &["python"],
+        description: "Data-flow analysis (Python): user input reaches eval, exec or compile. A check that rejects unexpected characters before the call (for example an early return when a quote is present) counts as validation.",
+        remediation: "Do not evaluate input. Parse it with a data-only parser such as json.loads or ast.literal_eval.",
+    },
+    Rule {
+        id: "untrusted-deserialization",
+        cwe: &[502],
+        name: "User input should not be deserialized with unsafe deserializers",
+        category: "vulnerability",
+        severity: "critical",
+        languages: &["python"],
+        description: "Data-flow analysis (Python): user input reaches pickle, marshal, dill, jsonpickle or yaml.load without a safe loader.",
+        remediation: "Use a data-only format (JSON, yaml.safe_load) for anything that crosses a trust boundary.",
+    },
+    Rule {
+        id: "path-traversal",
+        cwe: &[22],
+        name: "File paths should not be built from user input",
+        category: "vulnerability",
+        severity: "critical",
+        languages: &["python"],
+        description: "Data-flow analysis (Python): user input reaches open, codecs.open, os and shutil file functions, os.path.exists, flask.send_file or a pathlib.Path operation, without os.path.basename, secure_filename or a check before the access (for example an early return when the path contains ../ or does not start with the base directory).",
+        remediation: "Resolve the path and check it stays inside the intended directory, or map user input to file names through an allow-list.",
+    },
+    Rule {
+        id: "open-redirect",
+        cwe: &[601],
+        name: "Redirects should not go to URLs from user input",
+        category: "vulnerability",
+        severity: "major",
+        languages: &["python"],
+        description: "Data-flow analysis (Python): user input reaches flask.redirect (or Werkzeug's or Django's redirect) without a check of the URL, such as its host against an allow-list before the call.",
+        remediation: "Redirect only to relative paths or to hosts on an allow-list.",
+    },
+    Rule {
+        id: "reflected-xss",
+        cwe: &[79],
+        name: "Responses should not contain unescaped user input",
+        category: "vulnerability",
+        severity: "major",
+        languages: &["python"],
+        description: "Data-flow analysis (Python): a Flask view returns, or passes to make_response or render_template_string, a value that carries user input without HTML escaping (html.escape, markupsafe.escape, or a function whose name says it escapes HTML). Templates rendered with render_template escape by default and are not reported. Values sent in headers are not reported.",
+        remediation: "Render through templates with auto-escaping, or escape the value with html.escape before putting it in HTML.",
+    },
+    Rule {
+        id: "ldap-injection",
+        cwe: &[90],
+        name: "LDAP filters should not be built from user input",
+        category: "vulnerability",
+        severity: "critical",
+        languages: &["python"],
+        description: "Data-flow analysis (Python): user input reaches the filter of an LDAP search (ldap3 Connection.search, python-ldap search_s and related) without escape_filter_chars.",
+        remediation: "Escape values with ldap3.utils.conv.escape_filter_chars (or ldap.filter.escape_filter_chars) before putting them in a filter.",
+    },
+    Rule {
+        id: "xpath-injection",
+        cwe: &[643],
+        name: "XPath expressions should not be built from user input",
+        category: "vulnerability",
+        severity: "major",
+        languages: &["python"],
+        description: "Data-flow analysis (Python): user input is put into an XPath expression evaluated by lxml (xpath, XPath) or elementpath, rather than passed as an XPath variable, without escaping its quotes.",
+        remediation: "Pass values as XPath variables (root.xpath(\"//user[@name=$name]\", name=value)) instead of building the expression.",
+    },
+    Rule {
+        id: "trust-boundary-violation",
+        cwe: &[501],
+        name: "User input should not be stored in the session without validation",
+        category: "vulnerability",
+        severity: "minor",
+        languages: &["python"],
+        description: "Data-flow analysis (Python): user input becomes a key or a value of flask.session without a check, so later code may trust it as if the server had set it.",
+        remediation: "Validate the value before storing it, or keep it separate from data the server trusts.",
+    },
+    Rule {
+        id: "xml-external-entities",
+        cwe: &[611],
+        name: "XML parsers that resolve external entities should not parse user input",
+        category: "vulnerability",
+        severity: "critical",
+        languages: &["python"],
+        description: "Data-flow analysis (Python): user input is parsed by a parser on which external entities were enabled (xml.sax feature_external_ges or feature_external_pes, lxml XMLParser with resolve_entities=True). Python's parsers do not resolve external entities by default, so parsers left at their defaults are not reported.",
+        remediation: "Keep external entity resolution off, or parse untrusted XML with defusedxml.",
+    },
+    Rule {
+        id: "weak-random",
+        cwe: &[330, 338],
+        name: "Pseudorandom numbers should not be used where values must be unpredictable",
+        category: "hotspot",
+        severity: "major",
+        languages: &["python"],
+        description: "A function of Python's random module (random, randint, choice, getrandbits, randbytes, ...) is called. Its generator is predictable from its output, which matters for tokens, session ids, passwords and keys; it is fine for simulations and sampling. random.SystemRandom and the secrets module are not reported.",
+        remediation: "Use the secrets module (secrets.token_hex, secrets.randbelow) for anything security-related.",
+    },
+    Rule {
+        id: "insecure-cookie",
+        cwe: &[614],
+        name: "Cookies should be set with the secure flag",
+        category: "vulnerability",
+        severity: "minor",
+        languages: &["python"],
+        description: "Python: set_cookie is called with secure=False, or without secure (Flask, Werkzeug and Django then send the cookie over plain HTTP too).",
+        remediation: "Pass secure=True (and httponly=True for cookies scripts do not need).",
+    },
 ];
 
 /// Results of the checks for one file.
@@ -293,7 +413,7 @@ pub struct Checked {
     pub metrics: CodeMetrics,
 }
 
-pub fn run(root: Node, src: &[u8], language: Language) -> Checked {
+pub fn run(root: Node, src: &[u8], language: Language, dataflow: bool) -> Checked {
     let mut c = Checker {
         src,
         lang: language,
@@ -302,9 +422,27 @@ pub fn run(root: Node, src: &[u8], language: Language) -> Checked {
         scopes: vec![HashMap::new()],
         metrics: CodeMetrics::default(),
         constants: HashSet::new(),
+        random_names: HashMap::new(),
     };
     c.collect_constants(root);
     c.visit(root, 0);
+    if dataflow && language == Language::Python {
+        let out = crate::taint::analyze(root, src, &|rule, context| {
+            fnv(&format!("{rule}\u{0}{context}"))
+        });
+        c.findings.retain(|f| {
+            !out.suppress.iter().any(|(rule, start, end)| {
+                f.rule == *rule
+                    && f.span.start_byte as usize == *start
+                    && f.span.end_byte as usize == *end
+            })
+        });
+        for f in out.findings {
+            if c.findings.len() < MAX_FINDINGS {
+                c.findings.push(f);
+            }
+        }
+    }
     Checked {
         findings: c.findings,
         metrics: c.metrics,
@@ -330,6 +468,8 @@ struct Checker<'s> {
     /// Names declared anywhere in the file as constants with a constant
     /// string value (`const X = "..."`, `static final`, `#define`, ...).
     constants: HashSet<String>,
+    /// Python: functions imported from the random module, by local name.
+    random_names: HashMap<String, String>,
 }
 
 /// A call or constructor invocation, normalized across grammars.
@@ -910,6 +1050,28 @@ impl<'s> Checker<'s> {
             | "property_declaration"
             | "var_spec" => self.record_binding(node),
             "member_access_expression" | "attribute" => self.check_member(node),
+            "import_from_statement" if self.lang == Language::Python => {
+                let from_random = node
+                    .child_by_field_name("module_name")
+                    .map(|m| self.text(m) == "random")
+                    .unwrap_or(false);
+                if from_random {
+                    let mut cursor = node.walk();
+                    for name in node.children_by_field_name("name", &mut cursor) {
+                        let (original, local) = match name.kind() {
+                            "aliased_import" => (
+                                name.child_by_field_name("name"),
+                                name.child_by_field_name("alias"),
+                            ),
+                            _ => (Some(name), Some(name)),
+                        };
+                        if let (Some(o), Some(l)) = (original, local) {
+                            self.random_names
+                                .insert(self.text(l).to_string(), self.text(o).to_string());
+                        }
+                    }
+                }
+            }
             _ => {}
         }
         if BLOCK_KINDS.contains(&kind)
@@ -1558,6 +1720,9 @@ impl<'s> Checker<'s> {
     fn check_call(&mut self, node: Node, call: &Call) {
         let name = call.name.as_str();
         let qual = call.qual.as_str();
+        if self.lang == Language::Python {
+            self.check_python_patterns(node, call);
+        }
         let first = call.args.first().copied();
         let lang = self.lang;
         let family = lang.family();
@@ -1836,6 +2001,57 @@ impl<'s> Checker<'s> {
                 format!("`{name}` does not check the size of its destination buffer.")
             };
             self.report_node("unbounded-string-copy", node, message);
+        }
+    }
+
+    /// Python rules that need no data flow: pseudorandom generators and
+    /// cookies without the secure flag.
+    fn check_python_patterns(&mut self, node: Node, call: &Call) {
+        let name = call.name.as_str();
+        let imported = self.random_names.get(name).map(|o| o.as_str());
+        let from_random = (call.qual == "random" && RANDOM_FUNCTIONS.contains(&name))
+            || (call.qual.is_empty()
+                && imported
+                    .map(|o| RANDOM_FUNCTIONS.contains(&o))
+                    .unwrap_or(false));
+        if from_random {
+            self.report_node(
+                "weak-random",
+                node,
+                format!("`{}` is predictable. If the value must be secret or unguessable, use the secrets module.", shorten(&self.callee_text(call), 60)),
+            );
+        }
+        // The server API is set_cookie(key, value, ...); a cookie jar's
+        // set_cookie(cookie) stores a cookie on the client and is not matched.
+        let server_api = call.args.len() >= 2
+            || call.kwargs.iter().any(|(k, _)| {
+                matches!(
+                    k.as_str(),
+                    "key"
+                        | "value"
+                        | "max_age"
+                        | "expires"
+                        | "path"
+                        | "domain"
+                        | "secure"
+                        | "httponly"
+                        | "samesite"
+                )
+            });
+        if name == "set_cookie" && !call.qual.is_empty() && !call.ctor && server_api {
+            let secure = call
+                .kwargs
+                .iter()
+                .find(|(k, _)| k == "secure")
+                .map(|(_, v)| self.text(*v).trim());
+            let message = match secure {
+                None => Some("`set_cookie` is called without `secure=True`, so the cookie is also sent over plain HTTP."),
+                Some("False") | Some("0") => Some("`set_cookie` is called with `secure=False`, so the cookie is also sent over plain HTTP."),
+                _ => None,
+            };
+            if let Some(m) = message {
+                self.report_node("insecure-cookie", node, m.to_string());
+            }
         }
     }
 
@@ -2222,7 +2438,33 @@ fn first_line(n: Node) -> Span {
     s
 }
 
-fn truncate_bytes(s: &str, max: usize) -> String {
+/// Functions of Python's random module that draw from its pseudorandom
+/// generator.
+const RANDOM_FUNCTIONS: &[&str] = &[
+    "random",
+    "randint",
+    "randrange",
+    "choice",
+    "choices",
+    "sample",
+    "shuffle",
+    "uniform",
+    "getrandbits",
+    "randbytes",
+    "triangular",
+    "betavariate",
+    "binomialvariate",
+    "expovariate",
+    "gammavariate",
+    "gauss",
+    "lognormvariate",
+    "normalvariate",
+    "vonmisesvariate",
+    "paretovariate",
+    "weibullvariate",
+];
+
+pub(crate) fn truncate_bytes(s: &str, max: usize) -> String {
     if s.len() <= max {
         return s.to_string();
     }
@@ -2243,7 +2485,7 @@ fn shorten(s: &str, max: usize) -> String {
 }
 
 /// FNV-1a, 64 bit: stable across platforms and Rust versions.
-fn fnv(s: &str) -> String {
+pub(crate) fn fnv(s: &str) -> String {
     let mut h: u64 = 0xcbf29ce484222325;
     for b in s.bytes() {
         h ^= u64::from(b);

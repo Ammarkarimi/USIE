@@ -15,6 +15,9 @@ ROOT=$(cd "$EVAL/.." && pwd)
 W=$EVAL/.work
 OUT=$EVAL/results/owasp-python
 SEMGREP_RULESET=default
+# USIE before the data-flow work (the first commit whose rules carry CWEs),
+# built from its source for the ablation.
+BASELINE_COMMIT=a1bd0f9911b986fe29a87bd485eb2a70d4ceb8cb
 SEMGREP_APPENDIX_RULESETS="default python security-audit owasp-top-ten flask"
 
 "$EVAL/fetch.sh"
@@ -35,6 +38,16 @@ echo "building USIE"
 (cd "$ROOT" && go build -o "$W/bin/" ./services/scanner/cmd/usie)
 cp "$ROOT/engines/target/release/usie-engine" "$W/bin/usie-engine"
 USIE_VERSION=$("$W/bin/usie-engine" --version | awk '{print $2}')
+
+if [ ! -x "$W/baseline-bin/usie" ] || [ "$(cat "$W/baseline-bin/COMMIT" 2>/dev/null)" != "$BASELINE_COMMIT" ]; then
+  echo "building USIE at $BASELINE_COMMIT (baseline)"
+  mkdir -p "$W/baseline-src" "$W/baseline-bin"
+  git -C "$ROOT" archive "$BASELINE_COMMIT" | tar -x -C "$W/baseline-src"
+  (cd "$W/baseline-src/engines" && CARGO_TARGET_DIR="$W/baseline-target" cargo build -q --release --locked -p usie-engine)
+  (cd "$W/baseline-src" && go build -o "$W/baseline-bin/" ./services/scanner/cmd/usie)
+  cp "$W/baseline-target/release/usie-engine" "$W/baseline-bin/usie-engine"
+  echo "$BASELINE_COMMIT" > "$W/baseline-bin/COMMIT"
+fi
 
 "$EVAL/owasp/install-scorer.sh" >/dev/null
 
@@ -89,6 +102,8 @@ timed Bandit "$W/venv-tools/bin/bandit" -q -x ./venv -f sarif -r . -o "$RUN/resu
 timed Semgrep "$W/venv-tools/bin/semgrep" scan --config "$(semgrep_rules $SEMGREP_RULESET)" --metrics=off --quiet --sarif -o "$RUN/results/Semgrep.sarif" .
 printf 'BANDIT_TIME=%s\nSEMGREP_TIME=%s\n' "${TIMES[Bandit]}" "${TIMES[Semgrep]}" > "$RUN/times-others.env"
 fi
+timed USIE_baseline "$W/baseline-bin/usie" scan . --offline --fail-on none --format sarif --output "$RUN/results/USIE-baseline.sarif" 2> "$RUN/usie-baseline.log"
+rename_tool "$RUN/results/USIE-baseline.sarif" "USIE baseline"
 timed USIE_syntactic "$W/bin/usie" scan . --offline --no-dataflow --fail-on none --format sarif --output "$RUN/results/USIE-syntactic.sarif" 2> "$RUN/usie-syntactic.log"
 rename_tool "$RUN/results/USIE-syntactic.sarif" "USIE syntactic"
 timed USIE_dataflow "$W/bin/usie" scan . --offline --fail-on none --format sarif --output "$RUN/results/USIE-dataflow.sarif" 2> "$RUN/usie-dataflow.log"
@@ -108,10 +123,15 @@ if [ "${SEMGREP_APPENDIX:-1}" = 1 ] && [ "${QUICK:-0}" != 1 ]; then
     rules=$(semgrep_rules "$rs")
     "$W/venv-tools/bin/semgrep" scan --config "$rules" --metrics=off --quiet --sarif -o "$d/results/Semgrep.sarif" . || true
     (cd "$d" && mvn_quiet org.owasp:benchmarkutils-maven-plugin:create-scorecard -DconfigFile=scoringconfig.yaml)
-    n=$(grep -c '^- id:' "$rules")
-    EXTRA+=(--extra "p/$rs=$n=$(ls "$d"/scorecard/Benchmark_*_Scorecard_for_Semgrep*.csv)")
   done
 fi
+# The appendix uses the latest scorecard of each ruleset (QUICK=1 reuses them).
+for rs in $SEMGREP_APPENDIX_RULESETS; do
+  card=$(ls "$W/semgrep-$rs"/scorecard/Benchmark_*_Scorecard_for_Semgrep*.csv 2>/dev/null | head -1)
+  if [ -n "$card" ] && [ -s "$W/semgrep-p-$rs.yaml" ]; then
+    EXTRA+=(--extra "p/$rs=$(grep -c '^- id:' "$W/semgrep-p-$rs.yaml")=$card")
+  fi
+done
 cd "$EVAL"
 
 # ---- tables --------------------------------------------------------------------
@@ -131,13 +151,15 @@ json.dump({
   "tools": {"bandit": "$BANDIT_VERSION", "semgrep": "$SEMGREP_VERSION", "usie": "$USIE_VERSION"},
   "semgrep_ruleset": "p/$SEMGREP_RULESET",
   "semgrep_ruleset_sha256": sha("$(semgrep_rules $SEMGREP_RULESET)"),
-  "times": {"Bandit": ${TIMES[Bandit]}, "Semgrep_OSS": ${TIMES[Semgrep]}, "USIE_syntactic": ${TIMES[USIE_syntactic]}, "USIE_dataflow": ${TIMES[USIE_dataflow]}},
+  "usie_baseline_commit": "$BASELINE_COMMIT",
+  "times": {"Bandit": ${TIMES[Bandit]}, "Semgrep_OSS": ${TIMES[Semgrep]}, "USIE_baseline": ${TIMES[USIE_baseline]}, "USIE_syntactic": ${TIMES[USIE_syntactic]}, "USIE_dataflow": ${TIMES[USIE_dataflow]}},
   "machine": f"{os.cpu_count()} x {cpu}, {mem} GiB RAM, {platform.system()} {platform.release()}",
 }, open(sys.argv[1], "w"), indent=1)
 PY
 python3 "$EVAL/owasp/tables.py" --expected "$BENCH/expectedresults-0.1.csv" --scorecards "$RUN/scorecard" \
   --tool "Bandit=Bandit $BANDIT_VERSION" \
   --tool "Semgrep_OSS=Semgrep CE $SEMGREP_VERSION (p/$SEMGREP_RULESET)" \
+  --tool "USIE_baseline=USIE, rules before this work" \
   --tool "USIE_syntactic=USIE, syntactic rules" \
   --tool "USIE_dataflow=USIE, data-flow" \
   "${EXTRA[@]}" --meta "$RUN/meta.json" --out "$OUT"

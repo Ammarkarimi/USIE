@@ -164,8 +164,17 @@ func likelyCredential(key, value string) bool {
 			return false
 		}
 	}
+	// Prose such as a status message ("Updated.", "Password changed") is
+	// not a credential.
+	if prose.MatchString(value) {
+		return false
+	}
 	return entropy(value) >= 2.5
 }
+
+// prose matches words of letters separated by spaces, ending with sentence
+// punctuation or containing a space.
+var prose = regexp.MustCompile(`^[A-Za-z]+(?:[ ,'-]+[A-Za-z]+)*[.!?]$|^[A-Za-z]+(?:[ ,'-]+[A-Za-z]+)+$`)
 
 // entropy is the Shannon entropy of s in bits per character.
 func entropy(s string) float64 {

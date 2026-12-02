@@ -568,3 +568,85 @@ fn findings_carry_function_and_stable_context() {
     );
     assert_ne!(fa.span.start_line, fb.span.start_line);
 }
+
+#[test]
+fn python_pattern_rules() {
+    let py = Language::Python;
+    // Pseudorandom generators, also through `from random import ...`.
+    assert!(has(
+        py,
+        "import random\ntoken = random.randint(0, 10**6)\n",
+        "weak-random"
+    ));
+    assert!(has(
+        py,
+        "from random import choice as pick\nx = pick('abc')\n",
+        "weak-random"
+    ));
+    assert!(!has(
+        py,
+        "import secrets\ntoken = secrets.randbelow(10**6)\n",
+        "weak-random"
+    ));
+    assert!(!has(
+        py,
+        "import random\nr = random.SystemRandom()\n",
+        "weak-random"
+    ));
+    // Server cookies without the secure flag; a cookie jar's set_cookie is
+    // not the server API.
+    assert!(has(
+        py,
+        "resp.set_cookie('sid', value, secure=False)\n",
+        "insecure-cookie"
+    ));
+    assert!(has(
+        py,
+        "resp.set_cookie('sid', value, httponly=True)\n",
+        "insecure-cookie"
+    ));
+    assert!(!has(
+        py,
+        "resp.set_cookie('sid', value, secure=True, httponly=True)\n",
+        "insecure-cookie"
+    ));
+    assert!(!has(py, "jar.set_cookie(cookie)\n", "insecure-cookie"));
+}
+
+#[test]
+fn dataflow_decides_python_sinks() {
+    let py = Language::Python;
+    let src = "from flask import request\nimport pickle\n\n@app.route('/x', methods=['POST'])\ndef h():\n    name = request.form.get('n')\n    safe = 'constant'\n    pickle.loads(safe)\n    cur.execute(f\"SELECT * FROM t WHERE n = '{name}'\")\n    return open(name).read()\n";
+    let with = |dataflow: bool| -> Vec<String> {
+        let opts = ParseOptions {
+            dataflow,
+            ..ParseOptions::default()
+        };
+        let ir = parse(py, src.as_bytes(), &opts).expect("parse");
+        let mut r: Vec<String> = ir
+            .findings
+            .into_iter()
+            .map(|f| f.rule)
+            .filter(|r| r != "function-length")
+            .collect();
+        r.sort();
+        r
+    };
+    // Without data-flow: the syntactic rules only.
+    assert_eq!(with(false), vec!["sql-injection", "unsafe-deserialization"]);
+    // With data-flow: the constant pickle input is not reported, the SQL
+    // finding names the request data, and the file path is a new finding.
+    assert_eq!(with(true), vec!["path-traversal", "sql-injection"]);
+    let opts = ParseOptions::default();
+    let ir = parse(py, src.as_bytes(), &opts).expect("parse");
+    let sql = ir
+        .findings
+        .iter()
+        .find(|f| f.rule == "sql-injection")
+        .expect("sql finding");
+    assert!(
+        sql.message.contains("request.form (line 6)"),
+        "{}",
+        sql.message
+    );
+}
