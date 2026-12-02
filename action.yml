@@ -1,0 +1,29 @@
+name: USIE scan
+description: Analyse code with USIE's quality, security and data-flow rules, without a server, and write a SARIF report for code scanning.
+author: USIE
+branding:
+  icon: shield
+  color: blue
+inputs:
+  path:
+    description: Directory to scan, relative to the repository root.
+    default: "."
+  fail-on:
+    description: Fail when a bug or vulnerability has this severity or worse. One of blocker, critical, major, minor, info, none.
+    default: critical
+  sarif:
+    description: Where to write the SARIF report, relative to the repository root.
+    default: usie.sarif
+  offline:
+    description: Set to "true" to skip the dependency check, which sends package names and versions (never code) to the OSV database.
+    default: "false"
+runs:
+  using: docker
+  # Published by .github/workflows/scanner-image.yml.
+  image: docker://ghcr.io/ammarkarimi/usie/scanner:latest
+  entrypoint: /usr/local/bin/usie-action
+  args:
+    - ${{ inputs.path }}
+    - ${{ inputs.fail-on }}
+    - ${{ inputs.sarif }}
+    - ${{ inputs.offline }}

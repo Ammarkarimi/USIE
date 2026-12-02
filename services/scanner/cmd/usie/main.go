@@ -46,8 +46,9 @@ func main() {
 const usage = `usage: usie <command> [flags]
 
 commands:
-  scan [path]   analyse a directory (default: the current directory)
-  rules         print the rule catalog
+  scan [path]     analyse a directory locally (default: the current directory)
+  analyze [path]  upload a directory to a USIE server and wait for its quality gate
+  rules           print the rule catalog
   version       print the version
 
 Run "usie scan -h" for the scan flags.
@@ -63,6 +64,8 @@ func run(ctx context.Context, args []string, stdout, stderr io.Writer) int {
 		return scan(ctx, args[1:], stdout, stderr)
 	case "rules":
 		return rules(ctx, args[1:], stdout, stderr)
+	case "analyze":
+		return analyze(ctx, args[1:], stdout, stderr)
 	case "version", "--version", "-V":
 		fmt.Fprintf(stdout, "usie %s\n", version)
 		return exitOK
@@ -100,6 +103,7 @@ func scan(ctx context.Context, args []string, stdout, stderr io.Writer) int {
 	failOn := fs.String("fail-on", "critical", "exit with 1 when a bug or vulnerability has this severity or worse: blocker, critical, major, minor, info or none")
 	offline := fs.Bool("offline", false, "do not check dependency versions against the OSV vulnerability database")
 	noDataflow := fs.Bool("no-dataflow", false, "use the syntactic rules only, without data-flow analysis")
+	annotations := fs.Bool("annotations", false, "also print GitHub Actions annotations for bugs, vulnerabilities and hotspots")
 	engine := fs.String("engine", "", "path to the usie-engine binary")
 	maxFileBytes := fs.Int64("max-file-bytes", scanner.DefaultLimits.MaxFileBytes, "files larger than this are listed but not analysed")
 	timeout := fs.Duration("parse-timeout", 10*time.Second, "time limit for parsing one file")
@@ -190,7 +194,90 @@ func scan(ctx context.Context, args []string, stdout, stderr io.Writer) int {
 		// Keep the human summary visible in CI logs.
 		_ = report.WriteSummary(stderr)
 	}
+	if *annotations {
+		if err := report.WriteAnnotations(stdout); err != nil {
+			fmt.Fprintf(stderr, "usie scan: write annotations: %v\n", err)
+			return exitError
+		}
+	}
 	if len(scanner.Failing(res.Findings, *failOn)) > 0 {
+		return exitFindings
+	}
+	return exitOK
+}
+
+func analyze(ctx context.Context, args []string, stdout, stderr io.Writer) int {
+	fs := flag.NewFlagSet("analyze", flag.ContinueOnError)
+	fs.SetOutput(stderr)
+	server := fs.String("server", os.Getenv("USIE_SERVER"), "base URL of the USIE server (or USIE_SERVER)")
+	repository := fs.String("repository", os.Getenv("USIE_REPOSITORY"), "id of a repository whose source is ZIP upload (or USIE_REPOSITORY)")
+	sarif := fs.String("sarif", "", "also write the open findings as SARIF to this file")
+	timeout := fs.Duration("timeout", 30*time.Minute, "how long to wait for the analysis")
+	fs.Usage = func() {
+		fmt.Fprint(stderr, "usage: usie analyze --server URL --repository ID [flags] [path]\n\nUpload a directory to a USIE repository, wait for its analysis and exit with the quality gate.\nThe API token (member role or above) is read from USIE_TOKEN.\n\nflags:\n")
+		fs.PrintDefaults()
+		fmt.Fprint(stderr, "\nexit codes: 0 gate passed, 1 gate failed, 2 usage error, 3 the analysis could not run\n")
+	}
+	positional, err := parseInterspersed(fs, args)
+	if errors.Is(err, flag.ErrHelp) {
+		return exitOK
+	}
+	if err != nil {
+		return exitUsage
+	}
+	token := os.Getenv("USIE_TOKEN")
+	if *server == "" || *repository == "" || token == "" || len(positional) > 1 {
+		fmt.Fprintf(stderr, "usie analyze: --server, --repository and the USIE_TOKEN environment variable are required, and one path at most\n")
+		return exitUsage
+	}
+	root := "."
+	if len(positional) == 1 {
+		root = positional[0]
+	}
+	abs, err := filepath.Abs(root)
+	if err != nil {
+		fmt.Fprintf(stderr, "usie analyze: %v\n", err)
+		return exitUsage
+	}
+	if st, err := os.Stat(abs); err != nil || !st.IsDir() {
+		fmt.Fprintf(stderr, "usie analyze: %s is not a directory\n", root)
+		return exitUsage
+	}
+	ctx, cancel := context.WithTimeout(ctx, *timeout)
+	defer cancel()
+	remote := scanner.Remote{Server: *server, Token: token}
+	res, err := remote.Analyze(ctx, abs, *repository, scanner.DefaultLimits, func(s string) { fmt.Fprintf(stderr, "usie analyze: %s\n", s) })
+	if err != nil {
+		fmt.Fprintf(stderr, "usie analyze: %v\n", err)
+		return exitError
+	}
+	if *sarif != "" {
+		f, err := os.Create(*sarif)
+		if err != nil {
+			fmt.Fprintf(stderr, "usie analyze: %v\n", err)
+			return exitError
+		}
+		rep := res.Report(version, "none")
+		rep.Prefix = displayPrefix(abs)
+		werr := rep.WriteSARIF(f)
+		if cerr := f.Close(); werr == nil {
+			werr = cerr
+		}
+		if werr != nil {
+			fmt.Fprintf(stderr, "usie analyze: write SARIF: %v\n", werr)
+			return exitError
+		}
+	}
+	fmt.Fprintf(stdout, "Version %s: %d open findings.\n", res.VersionID, len(res.Findings))
+	for _, c := range res.Gate.Conditions {
+		actual := "n/a"
+		if c.Actual != nil {
+			actual = fmt.Sprintf("%g", *c.Actual)
+		}
+		fmt.Fprintf(stdout, "  %-24s %-10s actual %s, threshold %g\n", c.Metric, c.Status, actual, c.Threshold)
+	}
+	fmt.Fprintf(stdout, "Quality gate: %s.\n", res.Gate.Status)
+	if res.Gate.Status == "failed" {
 		return exitFindings
 	}
 	return exitOK

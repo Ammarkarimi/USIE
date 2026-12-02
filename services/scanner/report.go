@@ -372,3 +372,48 @@ func WriteRules(w io.Writer, rules []quality.Rule, format string) error {
 	}
 	return ew.err
 }
+
+// ---- GitHub Actions annotations -------------------------------------------
+
+// maxAnnotations bounds the workflow commands written; GitHub shows only the
+// first few of each kind on a pull request anyway.
+const maxAnnotations = 50
+
+// WriteAnnotations writes GitHub Actions workflow commands (::error and
+// ::warning) for bugs, vulnerabilities and hotspots, most severe first, so
+// that they appear on the changed lines of a pull request.
+func (r Report) WriteAnnotations(w io.Writer) error {
+	ew := &errWriter{w: w}
+	n := 0
+	for _, f := range r.Findings {
+		if f.Category == "smell" {
+			continue
+		}
+		if n >= maxAnnotations {
+			break
+		}
+		n++
+		kind := "notice"
+		switch f.Severity {
+		case "blocker", "critical":
+			kind = "error"
+		case "major":
+			kind = "warning"
+		}
+		props := fmt.Sprintf("file=%s,line=%d", escapeProperty(r.path(f.Path)), max(f.StartLine, 1))
+		if f.EndLine >= f.StartLine && f.EndLine > 0 {
+			props += fmt.Sprintf(",endLine=%d", f.EndLine)
+		}
+		props += ",title=" + escapeProperty("USIE "+f.Rule)
+		ew.printf("::%s %s::%s\n", kind, props, escapeData(oneLine(f.Message)))
+	}
+	return ew.err
+}
+
+func escapeData(s string) string {
+	return strings.NewReplacer("%", "%25", "\r", "%0D", "\n", "%0A").Replace(s)
+}
+
+func escapeProperty(s string) string {
+	return strings.NewReplacer("%", "%25", "\r", "%0D", "\n", "%0A", ":", "%3A", ",", "%2C").Replace(s)
+}

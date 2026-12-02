@@ -158,6 +158,23 @@ func TestScanAndReports(t *testing.T) {
 	}
 }
 
+func TestAnnotations(t *testing.T) {
+	res := &Result{Findings: []quality.Finding{
+		{Rule: "sql-injection", Category: "vulnerability", Severity: "critical", Path: "app/db.py", StartLine: 5, EndLine: 5, Message: "50% of a query, built: here\nnext"},
+		{Rule: "weak-random", Category: "hotspot", Severity: "major", Path: "app/a,b.py", StartLine: 2, EndLine: 2, Message: "predictable"},
+		{Rule: "function-length", Category: "smell", Severity: "minor", Path: "app/x.py", StartLine: 1, Message: "long"},
+	}}
+	var buf bytes.Buffer
+	if err := (Report{Result: res, Prefix: "svc"}).WriteAnnotations(&buf); err != nil {
+		t.Fatal(err)
+	}
+	want := "::error file=svc/app/db.py,line=5,endLine=5,title=USIE sql-injection::50%25 of a query, built: here next\n" +
+		"::warning file=svc/app/a%2Cb.py,line=2,endLine=2,title=USIE weak-random::predictable\n"
+	if buf.String() != want {
+		t.Errorf("annotations:\n%s\nwant:\n%s", buf.String(), want)
+	}
+}
+
 func contains(list []any, s string) bool {
 	for _, v := range list {
 		if v == s {

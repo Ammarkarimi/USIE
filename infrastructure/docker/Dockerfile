@@ -25,7 +25,8 @@ COPY internal/ internal/
 COPY services/ services/
 ARG VERSION=dev
 RUN go build -trimpath -ldflags "-s -w -X github.com/ammarkarimi/usie/internal/platform/runtime.Version=${VERSION}" \
-      -o /out/ ./services/api-gateway/cmd/usie-api ./services/execution-orchestrator/cmd/usie-worker
+      -o /out/ ./services/api-gateway/cmd/usie-api ./services/execution-orchestrator/cmd/usie-worker \
+ && go build -trimpath -ldflags "-s -w -X main.version=${VERSION}" -o /out/ ./services/scanner/cmd/usie
 
 FROM debian:bookworm-slim AS runtime
 # git is needed by the worker to clone repositories. bubblewrap and
@@ -37,7 +38,7 @@ RUN apt-get update \
  && rm -rf /var/lib/apt/lists/* \
  && useradd --system --uid 10001 --home-dir /var/lib/usie --create-home usie
 COPY --from=engine /src/engines/target/release/usie-engine /usr/local/bin/usie-engine
-COPY --from=services /out/usie-api /out/usie-worker /usr/local/bin/
+COPY --from=services /out/usie-api /out/usie-worker /out/usie /usr/local/bin/
 COPY --from=web /src/apps/web/dist /usr/share/usie/web
 COPY infrastructure/docker/usie-all.sh /usr/local/bin/usie-all
 ENV USIE_ENGINE_BIN=/usr/local/bin/usie-engine \
@@ -60,3 +61,17 @@ RUN apt-get update \
 COPY infrastructure/docker/fly-start.sh /usr/local/bin/fly-start
 ENV USIE_DATA_DIR=/data/usie
 CMD ["fly-start"]
+
+# The CI scanner (ADR 0017): the usie command-line program and the engine,
+# nothing else. It reads the mounted code and never runs it. Used by the
+# GitHub Action in action.yml.
+FROM debian:bookworm-slim AS scanner
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends ca-certificates \
+ && rm -rf /var/lib/apt/lists/*
+COPY --from=engine /src/engines/target/release/usie-engine /usr/local/bin/usie-engine
+COPY --from=services /out/usie /usr/local/bin/usie
+COPY infrastructure/docker/usie-action.sh /usr/local/bin/usie-action
+ENV USIE_ENGINE_BIN=/usr/local/bin/usie-engine
+ENTRYPOINT ["usie"]
+CMD ["scan", "."]

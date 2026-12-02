@@ -81,6 +81,28 @@ jobs:
       - run: pnpm -r run test
       - run: pnpm --filter @usie/web build
 
+  # USIE scans itself with the CI scanner; the SARIF report is kept as an
+  # artifact. Findings do not fail the build.
+  scan:
+    needs: rust
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/download-artifact@v4
+        with:
+          name: usie-engine
+          path: engines/target/release
+      - run: chmod +x engines/target/release/usie-engine
+      - run: go build -o bin/ ./services/scanner/cmd/usie
+      - run: bin/usie scan . --engine engines/target/release/usie-engine --fail-on none --format sarif --output usie.sarif
+      - uses: actions/upload-artifact@v4
+        with:
+          name: usie-sarif
+          path: usie.sarif
+
   evaluation:
     runs-on: ubuntu-latest
     steps:
@@ -93,3 +115,4 @@ jobs:
       - uses: actions/checkout@v4
       - run: docker build -f infrastructure/docker/Dockerfile --target runtime -t usie:ci .
       - run: docker build -f infrastructure/docker/Dockerfile --target single-machine -t usie:ci-single .
+      - run: docker build -f infrastructure/docker/Dockerfile --target scanner -t usie:ci-scanner .
